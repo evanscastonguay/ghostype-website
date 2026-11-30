@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Ghostype: QuickPrompts for ChatGPT</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="policy">
+    <div class="container">
+      <p><a href="./">← Ghostype</a></p>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Ghostype: QuickPrompts for ChatGPT (Chrome extension). Last updated: November 30, 2026.</p>
+
+      <p>Ghostype does not collect, sell or share personal data. It has no servers, no user accounts, no analytics and no advertising. This policy explains what the extension accesses on your device and why.</p>
+
+      <h2>Data stored by the extension</h2>
+      <p>Your QuickPrompts (triggers and prompt text) and your Ghostype settings are saved with Chrome's storage (<code>chrome.storage.sync</code>). If Chrome sync is turned on, Chrome syncs this data between your own browsers through your Google account, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The developer has no access to it. Removing the extension deletes it.</p>
+
+      <h2>Website access</h2>
+      <p>Ghostype runs only on ChatGPT (<code>chatgpt.com</code>). It adds QuickPrompt buttons and message-navigation buttons to the page and inserts your prompts into the message box when you ask it to. It does not read, record or transmit your conversations.</p>
+
+      <h2>Clipboard</h2>
+      <p>The clipboard is read only when a QuickPrompt you expand contains the <code>{clipboard}</code> placeholder, and its content is inserted into the ChatGPT message box. It is not stored or sent anywhere.</p>
+
+      <h2>Web content you request</h2>
+      <p>If a QuickPrompt contains <code>{url-content url:'…'}</code>, Ghostype fetches that web address, which you chose, at the moment you expand it, without cookies, and inserts the result into the message box. No other network requests are made by the extension.</p>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><strong>storage</strong>: save your QuickPrompts and settings.</li>
+        <li><strong>clipboardRead</strong>: the <code>{clipboard}</code> placeholder.</li>
+        <li><strong>activeTab</strong> and access to <code>chatgpt.com</code>: show the buttons and expand prompts in ChatGPT.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>Ghostype is not directed at children and collects no data from anyone.</p>
+
+      <h2>Changes</h2>
+      <p>Any change to this policy will be published on this page with a new "last updated" date.</p>
+
+      <h2>Contact</h2>
+      <p>Questions: use the "Support" tab on the <a href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa">Ghostype Chrome Web Store page</a>.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="container"><p>© 2026 Evans Castonguay</p></div>
+  </footer>
+</body>
+</html>
