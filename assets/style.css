@@ -1,0 +1,34 @@
+:root {
+  --primary: #10a37f;
+  --dark: #1c1c1e;
+  --light: #f2f2f7;
+  --text: #333;
+  --muted: #6a6a6f;
+}
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; line-height: 1.6; color: var(--text); background: #fff;
+}
+.container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { color: var(--dark); font-weight: 700; }
+h1 { font-size: 2.75rem; line-height: 1.1; margin: 0 0 1rem; }
+h2 { font-size: 1.9rem; margin: 0 0 1.5rem; }
+section { padding: 64px 0; }
+.hero { text-align: center; padding: 72px 0 48px; }
+.hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 620px; margin: 0 auto 2rem; }
+.button { display: inline-block; background: var(--primary); color: #fff; text-decoration: none;
+  font-weight: 600; padding: 14px 28px; border-radius: 10px; transition: transform .2s; }
+.button:hover { transform: scale(1.04); }
+.alt { background: var(--light); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.card h3 { margin-top: 0; }
+code { background: var(--light); padding: 2px 6px; border-radius: 6px; font-size: .95em; }
+.alt code { background: #fff; }
+ol li, ul li { margin-bottom: .5rem; }
+footer { text-align: center; color: var(--muted); padding: 40px 0; font-size: .9rem; }
+footer a { color: var(--muted); }
+.policy { padding: 56px 0; }
+.policy h2 { font-size: 1.4rem; margin: 2rem 0 .75rem; }
+.updated { color: var(--muted); }
