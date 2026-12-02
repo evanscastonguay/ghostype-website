@@ -2,7 +2,7 @@
 // Checks that apply to every page. Add new pages to PAGES.
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/', '/privacy.html'];
+const PAGES = ['/', '/tutorial', '/privacy.html'];
 
 /** Visible words: tokens with at least one letter or digit (so "·" and "©" don't count). */
 const words = text => text.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));
@@ -57,26 +57,34 @@ for (const path of PAGES) {
   });
 }
 
-test('glossary terms are explained on first use', async ({ page }) => {
-  await page.goto('/');
-  // Each GLOSSARY term the page uses first appears as a <dfn>, followed by a plain-words explanation.
-  const terms = ['Quickprompt button', 'Quickprompt', 'Trigger', 'Placeholder', 'Skill', 'Undo'];
-  const firstUses = await page.evaluate(terms => {
-    const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
-    const result = {};
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      for (const term of terms) {
-        if (result[term] !== undefined) continue;
-        if (new RegExp(`\\b${term}`).test(n.textContent || '')) result[term] = n.parentElement?.closest('dfn')?.textContent || null;
+// Where each page's prose starts. On the Tutorial page the Chapter titles are headings, not
+// prose, so the check reads the step text.
+const PROSE = { '/': 'main', '/tutorial': '.chapter-text' };
+
+for (const [path, prose] of Object.entries(PROSE)) {
+  test(`${path}: glossary terms are explained on first use`, async ({ page }) => {
+    await page.goto(path);
+    // Each GLOSSARY term the page uses first appears as a <dfn>, followed by a plain-words explanation.
+    const terms = ['Quickprompt button', 'Quickprompt', 'Trigger', 'Description', 'Placeholder', 'Skill', 'Undo'];
+    const firstUses = await page.evaluate(({ terms, prose }) => {
+      const result = {};
+      for (const root of document.querySelectorAll(prose)) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          for (const term of terms) {
+            if (result[term] !== undefined) continue;
+            if (new RegExp(`\\b${term}`).test(n.textContent || '')) result[term] = n.parentElement?.closest('dfn')?.textContent || null;
+          }
+        }
       }
+      return result;
+    }, { terms, prose });
+    for (const [term, dfn] of Object.entries(firstUses)) {
+      expect(dfn, `first use of "${term}"`).toMatch(new RegExp(`^${term}`));
     }
-    return result;
-  }, terms);
-  for (const [term, dfn] of Object.entries(firstUses)) {
-    expect(dfn, `first use of "${term}"`).toMatch(new RegExp(`^${term}`));
-  }
-  expect(Object.keys(firstUses).length).toBeGreaterThan(0);
-});
+    expect(Object.keys(firstUses).length).toBeGreaterThan(0);
+  });
+}
 
 test('the three steps sit side by side on desktop and stack on a phone', async ({ page }, testInfo) => {
   await page.goto('/');

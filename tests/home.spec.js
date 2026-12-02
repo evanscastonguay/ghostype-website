@@ -12,8 +12,8 @@ test('home page leads with the gesture headline over a still of it', async ({ pa
   expect(await still.evaluate(img => /** @type {HTMLImageElement} */ (img).naturalWidth)).toBeGreaterThan(0);
 });
 
-test('"Add to Chrome" is the only call to action', async ({ page }) => {
-  await page.goto('/');
+for (const path of ['/', '/tutorial']) test(`${path}: "Add to Chrome" is the only call to action`, async ({ page }) => {
+  await page.goto(path);
   // A call to action is anything styled as a button, plus any real <button> outside the video player.
   const ctas = page.locator('.cta, button:not(.player *), [role="button"]');
   const count = await ctas.count();
