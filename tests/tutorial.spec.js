@@ -11,7 +11,7 @@ const YOUTUBE_CHAPTERS = [
   { anchor: 'organise', time: '1:08', start: 68, title: 'Organise and Undo' },
   { anchor: 'skills', time: '1:22', start: 82, title: 'Agent Skills and privacy' }
 ];
-const TUTORIAL_ID = '2qiVqZklxGI';
+const TUTORIAL_ID = 'fVaxd65NPG4';
 
 test('/tutorial shows the five Chapters as steps, titled and timed as on YouTube', async ({ page }) => {
   await page.goto('/tutorial');
