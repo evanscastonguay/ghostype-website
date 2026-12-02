@@ -3,6 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+const { currentTime } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const KB = 1024;
@@ -33,7 +34,7 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
       await expect(video).toHaveJSProperty('loop', true);
       await expect(video).toHaveAttribute('playsinline', '');
       await expect(video).toHaveAttribute('aria-label', /.{20,}/);
-      await expect.poll(() => video.evaluate(v => /** @type {HTMLVideoElement} */ (v).currentTime)).toBeGreaterThan(0.3);
+      await expect.poll(() => currentTime(video)).toBeGreaterThan(0.3);
       await expect(video).toHaveJSProperty('paused', false);
     });
 
@@ -45,9 +46,9 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
       await expect(video).toHaveJSProperty('paused', false);
       await loop.getByRole('button', { name: 'Pause the animation' }).click();
       await expect(video).toHaveJSProperty('paused', true);
-      const at = await video.evaluate(v => /** @type {HTMLVideoElement} */ (v).currentTime);
+      const at = await currentTime(video);
       await page.waitForTimeout(400);
-      expect(await video.evaluate(v => /** @type {HTMLVideoElement} */ (v).currentTime)).toBe(at);
+      expect(await currentTime(video)).toBe(at);
       await loop.getByRole('button', { name: 'Play the animation' }).click();
       await expect(video).toHaveJSProperty('paused', false);
     });
@@ -63,7 +64,7 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
     await expect(videos).toHaveCount(places.length);
     for (const video of await videos.all()) {
       await expect(video).toHaveJSProperty('paused', true);
-      expect(await video.evaluate(v => /** @type {HTMLVideoElement} */ (v).currentTime)).toBe(0);
+      expect(await currentTime(video)).toBe(0);
       const poster = await video.getAttribute('poster');
       expect(poster).toBeTruthy();
       const response = await page.request.get(String(poster));
@@ -80,7 +81,7 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
     for (const place of places) {
       const loop = page.locator(`${place} .loop`);
       await loop.scrollIntoViewIfNeeded();
-      await expect.poll(() => loop.locator('video').evaluate(v => /** @type {HTMLVideoElement} */ (v).currentTime)).toBeGreaterThan(0);
+      await expect.poll(() => currentTime(loop.locator('video'))).toBeGreaterThan(0);
     }
     // Chromium plays AV1, so it fetches the AV1 file of each loop and never the H.264 one.
     expect([...fetched].every(u => u.endsWith('.av1.mp4')), [...fetched].join(', ')).toBe(true);
@@ -137,11 +138,4 @@ test('/tutorial: the Tab, hotkey and Undo steps use loops; the other steps keep 
     await expect(page.locator(`${place} .chapter-picture img`)).toHaveCount(1);
     await expect(page.locator(`${place} .chapter-picture video`)).toHaveCount(0);
   }
-});
-
-test('the home loop is legible at this screen size', async ({ page }) => {
-  await page.goto('/');
-  const video = page.locator('.hero .loop video');
-  const shown = await video.evaluate(el => el.getBoundingClientRect().width / Number(el.getAttribute('width')) * Number(el.getAttribute('data-text-px')));
-  expect(shown).toBeGreaterThanOrEqual(10);
 });

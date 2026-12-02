@@ -1,28 +1,8 @@
 // @ts-check
+// The shared click-to-play player (assets/player.js), seen through the home page's Promo and
+// the Tutorial page's player.
 const { test, expect } = require('@playwright/test');
-
-const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|doubleclick|youtube|youtube-nocookie|ytimg|ggpht)\.[a-z.]+$/;
-
-/** Records every request host, and keeps the tests offline: anything not on localhost is aborted. */
-async function recordRequests(page) {
-  const hosts = [];
-  await page.route('**/*', route => {
-    const { hostname } = new URL(route.request().url());
-    hosts.push(hostname);
-    return hostname === 'localhost' ? route.continue() : route.abort();
-  });
-  return hosts;
-}
-
-for (const path of ['/', '/tutorial']) test(`${path} makes no Google or YouTube request until a player is clicked`, async ({ page }) => {
-  const hosts = await recordRequests(page);
-  await page.goto(path);
-  // Scroll to the bottom so lazy images (the thumbnail) load, then give stragglers a moment.
-  await page.locator('.site-footer').scrollIntoViewIfNeeded();
-  await page.waitForLoadState('networkidle');
-  expect(hosts.filter(h => GOOGLE.test(h))).toEqual([]);
-  await expect(page.locator('iframe')).toHaveCount(0);
-});
+const { offline } = require('./helpers');
 
 test('the Promo preview is our own thumbnail, with a YouTube note and link', async ({ page }) => {
   await page.goto('/');
@@ -37,7 +17,7 @@ test('the Promo preview is our own thumbnail, with a YouTube note and link', asy
 });
 
 test('clicking the player loads the Promo from youtube-nocookie with autoplay and captions on', async ({ page }) => {
-  const hosts = await recordRequests(page);
+  const hosts = await offline(page);
   await page.goto('/');
   await page.getByRole('button', { name: /Play the 41-second tour/ }).click();
   const iframe = page.locator('#promo iframe');

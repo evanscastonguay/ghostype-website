@@ -8,7 +8,8 @@
 // Nothing loads from Google or YouTube until the visitor clicks. The click swaps the preview
 // for the youtube-nocookie player, with autoplay and English captions on.
 // Other scripts can start a player at a given second with ghostypePlayer.play(playerElement, seconds),
-// or set data-start="SECONDS" on the player so that clicking it starts there.
+// or set data-start="SECONDS" on the player so that clicking it starts there. This module owns the
+// YouTube URLs: ghostypePlayer.watchUrl(playerElement, seconds) is the player's video on YouTube.
 (() => {
   function embedUrl(id, start) {
     const params = new URLSearchParams({
@@ -20,6 +21,12 @@
     });
     if (start > 0) params.set('start', String(Math.floor(start)));
     return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?${params}`;
+  }
+
+  function watchUrl(player, start = 0) {
+    const params = new URLSearchParams({ v: player.dataset.youtubeId || '' });
+    if (start > 0) params.set('t', `${Math.floor(start)}s`);
+    return `https://www.youtube.com/watch?${params}`;
   }
 
   function play(player, start = 0) {
@@ -37,5 +44,5 @@
     if (button) button.addEventListener('click', () => play(player, Number(player.dataset.start) || 0));
   });
 
-  window.ghostypePlayer = { play };
+  window.ghostypePlayer = { play, watchUrl };
 })();

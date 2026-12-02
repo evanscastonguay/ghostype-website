@@ -7,7 +7,7 @@ Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and 
 ## Shared parts
 
 - **Header and footer**: copied into every page. Change them on all pages at once; a test checks that they match.
-- **Video player**: a `<div class="player" data-youtube-id="...">` holding a `<button class="player-play">` with our own thumbnail. Nothing loads from Google or YouTube until a visitor clicks. Then the youtube-nocookie player loads with autoplay and captions on. Put a "Plays from YouTube" note and an "Open on YouTube" link next to it. To start a player at a given second from another script, call `ghostypePlayer.play(playerElement, seconds)`, or set `data-start="seconds"` on the player so that clicking it starts there.
+- **Video player**: a `<div class="player" data-youtube-id="...">` holding a `<button class="player-play">` with our own thumbnail. Nothing loads from Google or YouTube until a visitor clicks. Then the youtube-nocookie player loads with autoplay and captions on. Put a "Plays from YouTube" note and an "Open on YouTube" link next to it. To start a player at a given second from another script, call `ghostypePlayer.play(playerElement, seconds)`, or set `data-start="seconds"` on the player so that clicking it starts there. `player.js` owns the YouTube URLs: `ghostypePlayer.watchUrl(playerElement, seconds)` gives the video's YouTube link at that second.
 
 ## The Tutorial page and its Chapter list
 
@@ -33,17 +33,25 @@ The video pipeline in ghostype-chrome (`npm run tutorial-video`) prints this blo
 
 Each step is an `<article class="chapter" data-chapter="<id>">` and holds the site-side part: the step text (`.chapter-text`, at most 25 words) and its picture (`.chapter-picture`). `assets/chapters.js` joins the steps to the list by id and fills in each step's anchor, heading, time and "▶ Watch this part" link (which plays the Tutorial from that Chapter). Opening `/tutorial#<id>` scrolls to the step and makes the player start at that Chapter. Adding a Chapter means adding both a list entry and a step with the same id; a mismatch is logged in the browser console and fails the tests.
 
-Step screenshots are crops of real captures. Each `<img>` carries `data-text-px`: the size of its UI text in image pixels. The tests use it to check the text shows at 10 CSS px or more on desktop and phone, so crop tightly (about 900 image pixels wide at most for the popup captures).
+Step screenshots (on the Tutorial and the home page's three steps) are crops of real captures. Each `<img>` carries `data-text-px`: the size of its UI text in image pixels. The tests use it to check the text shows at 10 CSS px or more on desktop and phone, so crop tightly: at most about 1000 image pixels wide for a 2x capture with 13 px text (see Silent loops for the sources).
 
 ## Silent loops
 
 The home page and the Tutorial's motion steps (Tab, hotkey, Undo) show short muted loops of the real gesture instead of a screenshot. Each is a `<figure class="loop">` holding a `<video muted loop playsinline preload="none">` with an AV1 source first, an H.264 fallback, a poster (the loop's last frame, so the still shows the result) and a `.loop-toggle` pause button; see the comment at the top of `assets/loops.js`. A loop plays while it is on screen. Visitors who prefer reduced motion see only the poster, and nothing downloads until they press play. `data-text-px` works as for screenshots, measured against the video's `width`.
 
-| Loop | Used on | Source |
+The loops and step pictures are cut from captures made at a narrow window, so the whole message box or panel fits at a size that stays readable on a 390 px phone. chatgpt.com is captured signed out, at 540×860 CSS px at 2x (its message box then spans the frame); the popup at 800×600 at 2x, and at a 500 px wide window for the editor and the Marketplace (their dialogs take 90% of the window). The capture scripts reuse ghostype-chrome's `tests/e2e/store` helpers (`launch`, `showcaseQuickprompts`, `CURSOR`, `KEYCAPS`, `pressOption`), recording with Playwright screenshots at 2x.
+
+| Picture | Used on | Source and cut |
 | --- | --- | --- |
-| `loop-tab` | home, `#what` | raw chatgpt.com capture `expansion.mp4` (ghostype-chrome `store-assets/raw/video/`), 0–5.2 s, crop 1280×420+30+276 |
-| `loop-hotkey` | `#triggers` | published 0.3.3 Tutorial, 26.3–31.1 s, crop 1056×584+140+306 (below the caption band; the ⌥ R keycaps are part of the footage) |
-| `loop-undo` | `#organise` | published 0.3.3 Tutorial, 76.35–78.1 s, crop 1120×720+72+330, last frame held 1.2 s |
+| `loop-tab` | home, `#what` | chatgpt.com, `/rew` typed, then <kbd>Tab</kbd>: 1.1–7.7 s, crop 1080×540+0+520 |
+| `loop-hotkey` | `#triggers` | chatgpt.com, the ⌥ R hotkey shown as keycaps: 0.8–6.5 s, crop 1080×542+0+506 |
+| `loop-undo` | `#organise` | the popup: delete /reply-email, then Undo above the list. Two bands stacked: the toolbar's buttons (crop 676×84+870+162, padded white on the left to 1014) over the first two rows (crop 1014×236+76+390). The popup's title (its old name) and the toast sit above the bands, so they are not shown. |
+| `tutorial-create.png` | `#create` | the editor at a 500 px window, its top 900×580 |
+| `step-trigger.png` | home step 1 | chatgpt.com with `/rew` and its grey suggestion, crop 792×528+20+610 |
+| `step-buttons.png` | home step 2 | ghostype-chrome `store-assets/raw/video/expansion.mp4` at 0.5 s, crop 540×360+1450+60 |
+| `step-skills.png` | home step 3 | the Marketplace at a 500 px window, crop 780×520+110+556 |
+
+Never show the word "QuickPrompt" (the popup's old title and button labels): crop it out.
 
 To re-cut one (no audio, 30 fps, fast start):
 
@@ -68,7 +76,8 @@ npm test
 
 - `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`). Run `npm run serve` to browse it at http://localhost:4173.
 - `playwright.config.js` starts that server and defines the desktop and phone projects.
-- `tests/site.spec.js` holds checks for every page; add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js`.
+- `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops).
+- `tests/helpers.js` holds the few helpers the specs share: the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
 - `.github/workflows/site-checks.yml` runs the tests on every push and pull request.
 
 `package.json` holds development tools only; the site never loads anything from `node_modules`.

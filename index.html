@@ -25,14 +25,14 @@
 
   <main>
     <section class="hero wrap">
-      <h1>Type <code>/rew</code>. Press <kbd>Tab</kbd>. Done.</h1>
+      <h1><span class="phrase">Type <code>/rew</code>.</span> <span class="phrase">Press <kbd>Tab</kbd>.</span> <span class="phrase">Done.</span></h1>
       <p class="sub">Ghostype turns short commands into your full ChatGPT prompts.</p>
       <!-- Silent loop (assets/loops.js), cut from a raw chatgpt.com capture. -->
       <figure class="loop hero-media">
-        <video muted loop playsinline preload="none" width="1280" height="420" poster="assets/loop-tab.webp" data-text-px="32"
+        <video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32"
                aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the box with the full rewrite prompt">
           <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
-          <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.64002A"'>
+          <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'>
         </video>
         <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
       </figure>
@@ -44,17 +44,17 @@
         <h2 class="center">Three things it does</h2>
         <ol class="steps">
           <li class="step">
-            <img src="assets/chat-ghost.png" width="1440" height="900" loading="lazy" alt="A grey suggestion completes the command as you type">
+            <img src="assets/step-trigger.png" width="792" height="528" loading="lazy" data-text-px="32" alt="ChatGPT's message box: typing /rew shows a grey suggestion, /rewrite">
             <h3><span class="n" aria-hidden="true">1</span>Type a short command, press <kbd>Tab</kbd></h3>
             <p>That command is a <dfn>Trigger</dfn>, like <code>/rew</code>. Your <dfn>Quickprompt</dfn>, the saved prompt, fills the message box.</p>
           </li>
           <li class="step">
-            <img src="assets/popup-editor.png" width="1000" height="750" loading="lazy" alt="Ghostype's editor with buttons to add copied text, the date or the time">
+            <img src="assets/step-buttons.png" width="540" height="360" loading="lazy" data-text-px="24" alt="Quickprompt buttons on the right of ChatGPT: /rewrite, /reply-email and /tldr">
             <h3><span class="n" aria-hidden="true">2</span>Click instead of typing</h3>
             <p>A <dfn>Quickprompt button</dfn> on the page inserts its prompt in one click. <dfn>Placeholders</dfn> add your copied text or today's date.</p>
           </li>
           <li class="step">
-            <img src="assets/popup-marketplace.png" width="1000" height="750" loading="lazy" alt="Choosing ready-made prompts to import from GitHub">
+            <img src="assets/step-skills.png" width="780" height="520" loading="lazy" data-text-px="26" alt="Ready-made Plugins in Anthropic's Marketplace, each with its Skills to import">
             <h3><span class="n" aria-hidden="true">3</span>Add ready-made prompts</h3>
             <p><dfn>Skills</dfn> are prompt files you can import from GitHub. <dfn>Undo</dfn> reverses your last 20 changes.</p>
           </li>
