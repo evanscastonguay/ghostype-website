@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/player.js" defer></script>
   <script src="assets/chapters.js" defer></script>
+  <script src="assets/loops.js" defer></script>
 </head>
 <body>
   <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
@@ -61,9 +62,13 @@
           <p class="chapter-text">Type a short command in ChatGPT and press <kbd>Tab</kbd>. Your <dfn>Quickprompt</dfn>, a prompt you saved once, appears in full, with your copied text inside.</p>
           <a class="watch">▶ Watch this part</a>
         </div>
-        <figure class="chapter-picture">
-          <img src="assets/tutorial-what.png" width="1118" height="300" loading="lazy" data-text-px="32"
-               alt="ChatGPT's message box holding the full rewrite prompt, with the copied text below it">
+        <figure class="loop chapter-picture">
+          <video muted loop playsinline preload="none" width="1280" height="420" poster="assets/loop-tab.webp" data-text-px="32"
+                 aria-label="Typing /rew in ChatGPT and pressing Tab: the full rewrite prompt appears, with the copied text below it">
+            <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+            <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.64002A"'>
+          </video>
+          <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
         </figure>
       </article>
 
@@ -74,9 +79,13 @@
           <p class="chapter-text">The short command is a <dfn>Trigger</dfn>, like <code>/rewrite</code>; a grey hint finishes it. A hotkey or a <dfn>Quickprompt button</dfn> on the right skips typing.</p>
           <a class="watch">▶ Watch this part</a>
         </div>
-        <figure class="chapter-picture">
-          <img src="assets/tutorial-triggers.png" width="1050" height="270" loading="lazy" data-text-px="32"
-               alt="Typing /rew in ChatGPT: a grey hint completes it to /rewrite">
+        <figure class="loop chapter-picture">
+          <video muted loop playsinline preload="none" width="1056" height="584" poster="assets/loop-hotkey.webp" data-text-px="26"
+                 aria-label="Pressing the hotkey Option R in an empty ChatGPT message box fills it with the full rewrite prompt">
+            <source src="assets/loop-hotkey.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+            <source src="assets/loop-hotkey.mp4" type='video/mp4; codecs="avc1.640032"'>
+          </video>
+          <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
         </figure>
       </article>
 
@@ -100,9 +109,13 @@
           <p class="chapter-text">Search by Trigger or Description, and drag rows to reorder. <dfn>Undo</dfn> takes back your last 20 changes, even deletes and imports.</p>
           <a class="watch">▶ Watch this part</a>
         </div>
-        <figure class="chapter-picture">
-          <img src="assets/tutorial-organise.png" width="860" height="600" loading="lazy" data-text-px="24"
-               alt="Ghostype's list after deleting /tldr, with an Undo link in the notice and the search box below">
+        <figure class="loop chapter-picture">
+          <video muted loop playsinline preload="none" width="1120" height="720" poster="assets/loop-undo.webp" data-text-px="28"
+                 aria-label="Ghostype after deleting /tldr: clicking Undo in the notice brings it back, and the notice says Undid">
+            <source src="assets/loop-undo.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+            <source src="assets/loop-undo.mp4" type='video/mp4; codecs="avc1.640032"'>
+          </video>
+          <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
         </figure>
       </article>
 

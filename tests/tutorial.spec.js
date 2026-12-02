@@ -109,18 +109,21 @@ test('every step has at most 25 words', async ({ page }) => {
   }
 });
 
-// Legible: the UI text inside each screenshot shows at 10 CSS px or more. Each image records the
-// size of its UI text, in image pixels, as data-text-px.
-test('step screenshots are legible at this screen size', async ({ page }) => {
+// Legible: the UI text inside each step picture (screenshot or loop) shows at 10 CSS px or more.
+// Each picture records the size of its UI text, in image pixels, as data-text-px. A loop's image
+// size is its width attribute (its poster and video are that wide).
+test('step pictures are legible at this screen size', async ({ page }) => {
   await page.goto('/tutorial');
-  const pictures = page.locator('.chapter-picture img');
+  const pictures = page.locator('.chapter-picture img, .chapter-picture video');
   await expect(pictures).toHaveCount(5);
-  for (const img of await pictures.all()) {
-    await img.scrollIntoViewIfNeeded();
-    await expect.poll(() => img.evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth)).toBeGreaterThan(0);
-    const { src, shown } = await img.evaluate(i => {
-      const el = /** @type {HTMLImageElement} */ (i);
-      return { src: el.getAttribute('src'), shown: el.getBoundingClientRect().width / el.naturalWidth * Number(el.dataset.textPx) };
+  for (const picture of await pictures.all()) {
+    await picture.scrollIntoViewIfNeeded();
+    if (await picture.evaluate(el => el.tagName === 'IMG')) {
+      await expect.poll(() => picture.evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth)).toBeGreaterThan(0);
+    }
+    const { src, shown } = await picture.evaluate(el => {
+      const width = el instanceof HTMLImageElement ? el.naturalWidth : Number(el.getAttribute('width'));
+      return { src: el.getAttribute('src') || el.getAttribute('poster'), shown: el.getBoundingClientRect().width / width * Number(el.getAttribute('data-text-px')) };
     });
     expect(shown, `UI text size in ${src}`).toBeGreaterThanOrEqual(10);
   }
