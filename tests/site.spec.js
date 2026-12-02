@@ -10,13 +10,12 @@ const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|d
  * Each page, with:
  * - wording: the part whose wording the site owns (checked for old or banned terms);
  * - prose: where its prose starts, for the glossary check (null: no glossary terms to explain).
- * The privacy policy's own wording is out of scope here (#72 rewrites it), so only its header and
- * footer are checked. On the Tutorial page the Chapter titles are headings, not prose.
+ * On the Tutorial page the Chapter titles are headings, not prose.
  */
 const PAGES = [
   { path: '/', wording: 'body', prose: 'main' },
   { path: '/tutorial', wording: 'body', prose: '.chapter-text' },
-  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null }
+  { path: '/privacy.html', wording: 'body', prose: null }
 ];
 
 for (const { path, wording, prose } of PAGES) {
