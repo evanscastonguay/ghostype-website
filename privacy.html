@@ -12,31 +12,46 @@
     <div class="container">
       <p><a href="./">← Ghostype</a></p>
       <h1>Privacy Policy</h1>
-      <p class="updated">Ghostype: QuickPrompts for ChatGPT (Chrome extension). Last updated: November 30, 2026.</p>
+      <p class="updated">Ghostype: QuickPrompts for ChatGPT (Chrome extension), version 0.3.2. Last updated: December 2, 2026.</p>
 
-      <p>Ghostype does not collect, sell or share personal data. It has no servers, no user accounts, no analytics and no advertising. This policy explains what the extension accesses on your device and why.</p>
+      <p>Ghostype does not sell or share personal data. It has no user accounts, no analytics, no tracking and no advertising, and the developer receives no data from it. This policy explains what the extension stores, reads and downloads, and why.</p>
 
       <h2>Data stored by the extension</h2>
-      <p>Your QuickPrompts (triggers and prompt text) and your Ghostype settings are saved with Chrome's storage (<code>chrome.storage.sync</code>). If Chrome sync is turned on, Chrome syncs this data between your own browsers through your Google account, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The developer has no access to it. Removing the extension deletes it.</p>
+      <ul>
+        <li>Your QuickPrompts (triggers, descriptions and prompt text) are saved with <code>chrome.storage.local</code>, on this device only. They are not synced between computers; to move them, use Export and Import.</li>
+        <li>Your Undo history (your last 20 changes to your QuickPrompts) is saved with <code>chrome.storage.local</code>, on this device only.</li>
+        <li>Two display settings (expansion sound and confetti on/off) are saved with <code>chrome.storage.sync</code>. If Chrome sync is turned on, Chrome syncs them between your own browsers through your Google account, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</li>
+        <li>Whether you dismissed the Getting Started tip is saved in the popup's local storage on this device.</li>
+      </ul>
+      <p>The developer has no access to any of this. Removing the extension deletes it.</p>
 
       <h2>Website access</h2>
-      <p>Ghostype runs only on ChatGPT (<code>chatgpt.com</code>). It adds QuickPrompt buttons and message-navigation buttons to the page and inserts your prompts into the message box when you ask it to. It does not read, record or transmit your conversations.</p>
+      <p>Ghostype runs only on ChatGPT (<code>chatgpt.com</code>). It reads the text you type in the message box to detect triggers, replaces a trigger with your QuickPrompt, and adds QuickPrompt buttons and message-navigation buttons to the page. It does not store or transmit your messages or conversations, and adds no requests of its own to OpenAI.</p>
 
       <h2>Clipboard</h2>
-      <p>The clipboard is read only when a QuickPrompt you expand contains the <code>{clipboard}</code> placeholder, and its content is inserted into the ChatGPT message box. It is not stored or sent anywhere.</p>
+      <p>The clipboard is read only when a QuickPrompt you expand contains the <code>{clipboard}</code> placeholder: its text is read once and inserted into the ChatGPT message box. It is not stored or sent anywhere.</p>
 
-      <h2>Web content you request</h2>
-      <p>If a QuickPrompt contains <code>{url-content url:'…'}</code>, Ghostype fetches that web address, which you chose, at the moment you expand it, without cookies, and inserts the result into the message box. No other network requests are made by the extension.</p>
+      <h2>Network requests</h2>
+      <p>Ghostype makes network requests only in these cases:</p>
+      <ul>
+        <li><strong>Importing Skills from GitHub or a Marketplace</strong>: if you import Skills from a GitHub link or from a Marketplace (including Anthropic's public plugin Marketplace), Ghostype first asks for your permission, then downloads the public files from <code>codeload.github.com</code> and <code>raw.githubusercontent.com</code>, without cookies and without any of your data. GitHub receives the request (such as your IP address and browser user agent) under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. The list of Anthropic Marketplace plugins ships inside the extension; importing one of its plugins downloads from GitHub the same way. Downloaded content is treated as text and never executed. Importing from a local file makes no network request.</li>
+        <li><strong>Web content you request</strong>: if a QuickPrompt contains <code>{url-content}</code> with a web address you wrote, Ghostype fetches that address at the moment you expand it, without cookies, and inserts the result into the message box as text.</li>
+      </ul>
+      <p>Nothing is ever sent to the developer.</p>
 
       <h2>Permissions</h2>
       <ul>
-        <li><strong>storage</strong>: save your QuickPrompts and settings.</li>
-        <li><strong>clipboardRead</strong>: the <code>{clipboard}</code> placeholder.</li>
-        <li><strong>activeTab</strong> and access to <code>chatgpt.com</code>: show the buttons and expand prompts in ChatGPT.</li>
+        <li><strong>storage</strong>: save your QuickPrompts and Undo history on this device, and your two display settings with Chrome sync.</li>
+        <li><strong>clipboardRead</strong>: the <code>{clipboard}</code> placeholder, only when you expand a QuickPrompt that contains it.</li>
+        <li><strong>Access to <code>chatgpt.com</code></strong>: detect triggers, expand QuickPrompts and show the buttons in ChatGPT.</li>
+        <li><strong>Optional access to <code>codeload.github.com</code> and <code>raw.githubusercontent.com</code></strong>: requested only when you click to import Skills from GitHub or a Marketplace, to download those public files.</li>
       </ul>
 
+      <h2>Sharing</h2>
+      <p>Ghostype does not sell, share or transfer any data, and uses none of it for advertising, profiling or creditworthiness. Ghostype is an independent project, not affiliated with OpenAI or Anthropic.</p>
+
       <h2>Children</h2>
-      <p>Ghostype is not directed at children and collects no data from anyone.</p>
+      <p>Ghostype is not directed at children and the developer collects no data from anyone.</p>
 
       <h2>Changes</h2>
       <p>Any change to this policy will be published on this page with a new "last updated" date.</p>
