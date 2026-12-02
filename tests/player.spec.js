@@ -14,9 +14,9 @@ async function recordRequests(page) {
   return hosts;
 }
 
-test('the home page makes no Google or YouTube request until the player is clicked', async ({ page }) => {
+for (const path of ['/', '/tutorial']) test(`${path} makes no Google or YouTube request until a player is clicked`, async ({ page }) => {
   const hosts = await recordRequests(page);
-  await page.goto('/');
+  await page.goto(path);
   // Scroll to the bottom so lazy images (the thumbnail) load, then give stragglers a moment.
   await page.locator('.site-footer').scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
@@ -50,18 +50,22 @@ test('clicking the player loads the Promo from youtube-nocookie with autoplay an
   await expect.poll(() => hosts).toContain('www.youtube-nocookie.com');
 });
 
-test('the player is at least 960 CSS px wide on desktop', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'desktop', 'desktop size only');
-  await page.goto('/');
-  const box = await page.locator('#promo').boundingBox();
-  expect(box?.width).toBeGreaterThanOrEqual(960);
-});
+const PLAYERS = { '/': '#promo', '/tutorial': '#tutorial' };
 
-test('the player fits the screen on a phone', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'phone', 'phone size only');
-  await page.goto('/');
-  const box = await page.locator('#promo').boundingBox();
-  const width = page.viewportSize()?.width || 0;
-  expect(box?.x).toBeGreaterThanOrEqual(0);
-  expect((box?.x || 0) + (box?.width || 0)).toBeLessThanOrEqual(width);
-});
+for (const [path, player] of Object.entries(PLAYERS)) {
+  test(`${path}: the player is at least 960 CSS px wide on desktop`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'desktop size only');
+    await page.goto(path);
+    const box = await page.locator(player).boundingBox();
+    expect(box?.width).toBeGreaterThanOrEqual(960);
+  });
+
+  test(`${path}: the player fits the screen on a phone`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'phone', 'phone size only');
+    await page.goto(path);
+    const box = await page.locator(player).boundingBox();
+    const width = page.viewportSize()?.width || 0;
+    expect(box?.x).toBeGreaterThanOrEqual(0);
+    expect((box?.x || 0) + (box?.width || 0)).toBeLessThanOrEqual(width);
+  });
+}
