@@ -1,0 +1,40 @@
+// Silent loops: short muted clips of the real gesture, with a pause control.
+//
+// Markup:
+//   <figure class="loop">
+//     <video muted loop playsinline preload="none" width="W" height="H" poster="assets/loop-x.webp" aria-label="...">
+//       <source src="assets/loop-x.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+//       <source src="assets/loop-x.mp4" type='video/mp4; codecs="avc1.640028"'>
+//     </video>
+//     <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
+//   </figure>
+//
+// A loop plays while it is on screen. Nothing downloads or moves for visitors who prefer reduced
+// motion: they see the poster, and the button offers to play it. A loop the visitor paused stays paused.
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('.loop').forEach(loop => {
+    const video = loop.querySelector('video');
+    const button = loop.querySelector('.loop-toggle');
+    if (!video || !button) return;
+    video.muted = true; // Autoplay needs the property, not only the attribute.
+    let chosen = !reduced.matches; // Whether the loop should be playing when on screen.
+    let onScreen = false;
+
+    function update() {
+      if (chosen && onScreen) video.play().catch(() => {});
+      else video.pause();
+      button.setAttribute('aria-label', chosen ? 'Pause the animation' : 'Play the animation');
+      loop.classList.toggle('is-paused', !chosen);
+    }
+
+    button.addEventListener('click', () => { chosen = !chosen; update(); });
+    reduced.addEventListener('change', () => { chosen = !reduced.matches; update(); });
+    new IntersectionObserver(entries => {
+      onScreen = entries.some(e => e.isIntersecting);
+      update();
+    }, { rootMargin: '200px 0px' }).observe(loop);
+    update();
+  });
+})();

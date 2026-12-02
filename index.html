@@ -7,7 +7,9 @@
   <meta name="description" content="Ghostype is a Chrome extension for ChatGPT. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="preload" as="image" href="assets/loop-tab.webp" fetchpriority="high">
   <script src="assets/player.js" defer></script>
+  <script src="assets/loops.js" defer></script>
 </head>
 <body>
   <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
@@ -25,10 +27,15 @@
     <section class="hero wrap">
       <h1>Type <code>/rew</code>. Press <kbd>Tab</kbd>. Done.</h1>
       <p class="sub">Ghostype turns short commands into your full ChatGPT prompts.</p>
-      <div class="hero-media">
-        <img src="assets/chat-expanded.png" width="1440" height="900" fetchpriority="high"
-             alt="ChatGPT's message box after typing /rew and pressing Tab: the full rewrite prompt fills the box">
-      </div>
+      <!-- Silent loop (assets/loops.js), cut from a raw chatgpt.com capture. -->
+      <figure class="loop hero-media">
+        <video muted loop playsinline preload="none" width="1280" height="420" poster="assets/loop-tab.webp" data-text-px="32"
+               aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the box with the full rewrite prompt">
+          <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+          <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.64002A"'>
+        </video>
+        <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
+      </figure>
       <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa">Add to Chrome</a>
     </section>
 

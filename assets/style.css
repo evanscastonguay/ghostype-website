@@ -42,7 +42,17 @@ section { padding: 64px 0; }
 .hero { text-align: center; padding-top: 48px; padding-bottom: 64px; }
 .sub { font-size: 1.2rem; color: var(--muted); max-width: 620px; margin: 0 auto 26px; }
 .hero-media { max-width: 880px; margin: 32px auto 28px; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.18); background: #000; }
-.hero-media img { display: block; width: 100%; }
+
+/* Silent loops (assets/loops.js): a muted clip with a pause control in its corner. */
+.loop { position: relative; }
+.loop video { display: block; width: 100%; height: auto; background: #000; }
+.loop-toggle { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); box-shadow: 0 0 0 1px rgba(255,255,255,.4); cursor: pointer; }
+.loop-toggle:hover { background: rgba(0,0,0,.8); }
+.loop-toggle:focus-visible { outline: 3px solid var(--g); outline-offset: 2px; }
+/* Pause icon: two bars. */
+.loop-toggle::before { content: ""; position: absolute; left: 13px; top: 12px; width: 10px; height: 12px; border-left: 3px solid #fff; border-right: 3px solid #fff; }
+/* Play icon: a triangle. */
+.loop.is-paused .loop-toggle::before { left: 14px; width: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
 .steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .step img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line); aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 .step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: .9rem; margin-right: 8px; vertical-align: 2px; }
@@ -74,7 +84,7 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
 .watch { font-weight: 600; text-decoration: none; white-space: nowrap; }
 .watch:hover, .watch:focus-visible { text-decoration: underline; }
 .chapter-picture { margin: 0; }
-.chapter-picture img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.chapter-picture img, .chapter-picture video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .also { padding: 32px 0; text-align: center; }
 .also p { margin: 0 auto; }
 
@@ -91,7 +101,8 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
   .chapter:nth-child(even) .chapter-picture { order: 0; }
   /* Pictures run edge to edge on a phone, so their UI text stays readable. */
   .chapter-picture { margin: 0 -24px; }
-  .chapter-picture img { border-radius: 0; border-width: 1px 0; }
+  .chapter-picture img, .chapter-picture video { border-radius: 0; border-width: 1px 0; }
+  .hero-media { margin-left: -24px; margin-right: -24px; border-radius: 0; }
   .tutorial-top { padding-top: 24px; padding-bottom: 36px; }
   .nav-link { display: none; }
   .hero { padding-top: 24px; padding-bottom: 48px; }
