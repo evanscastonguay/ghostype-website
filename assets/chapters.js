@@ -12,18 +12,16 @@
 // For each Chapter it sets the step's anchor (id), heading, time and "Watch this part" link. The link
 // plays the player from that Chapter. Opening the page at #<id> makes the player start at that Chapter.
 (() => {
-  const list = document.getElementById('chapters');
-  const container = document.querySelector('.chapters[data-player]');
-  if (!list || !container) return;
-  const chapters = JSON.parse(list.textContent || '[]');
-  const player = document.getElementById(container.dataset.player || '');
+  const chapterList = document.getElementById('chapters');
+  const stepsContainer = document.querySelector('.chapters[data-player]');
+  if (!chapterList || !stepsContainer) return;
+  const chapters = JSON.parse(chapterList.textContent || '[]');
+  const player = document.getElementById(stepsContainer.dataset.player || '');
   if (!player) return;
 
-  const clock = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-  const youtubeUrl = start =>
-    `https://www.youtube.com/watch?v=${encodeURIComponent(player.dataset.youtubeId || '')}${start > 0 ? `&t=${start}s` : ''}`;
+  const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 
-  const steps = new Map([...container.querySelectorAll('.chapter')].map(step => [step.dataset.chapter, step]));
+  const steps = new Map([...stepsContainer.querySelectorAll('.chapter')].map(step => [step.dataset.chapter, step]));
   for (const { id, title, start } of chapters) {
     const step = steps.get(id);
     if (!step) {
@@ -34,9 +32,9 @@
     step.id = id;
     step.querySelector('h2').textContent = title;
     const time = step.querySelector('.chapter-time');
-    time.textContent = clock(start);
+    time.textContent = formatTime(start);
     const watch = step.querySelector('.watch');
-    watch.href = youtubeUrl(start);
+    watch.href = window.ghostypePlayer.watchUrl(player, start);
     watch.addEventListener('click', event => {
       event.preventDefault();
       player.scrollIntoView({ behavior: 'smooth', block: 'center' });

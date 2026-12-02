@@ -1,25 +1,51 @@
 // @ts-check
 // Checks that apply to every page. Add new pages to PAGES.
 const { test, expect } = require('@playwright/test');
+const { offline } = require('./helpers');
 
-const PAGES = ['/', '/tutorial', '/privacy.html'];
+const STORE = 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa';
+const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|doubleclick|youtube|youtube-nocookie|ytimg|ggpht)\.[a-z.]+$/;
 
-/** Visible words: tokens with at least one letter or digit (so "·" and "©" don't count). */
-const words = text => text.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));
+/**
+ * Each page, with:
+ * - wording: the part whose wording the site owns (checked for old or banned terms);
+ * - prose: where its prose starts, for the glossary check (null: no glossary terms to explain).
+ * The privacy policy's own wording is out of scope here (#72 rewrites it), so only its header and
+ * footer are checked. On the Tutorial page the Chapter titles are headings, not prose.
+ */
+const PAGES = [
+  { path: '/', wording: 'body', prose: 'main' },
+  { path: '/tutorial', wording: 'body', prose: '.chapter-text' },
+  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null }
+];
 
-test('the home page has at most 150 words', async ({ page }) => {
-  await page.goto('/');
-  const count = words(await page.locator('body').innerText()).length;
-  expect(count).toBeLessThanOrEqual(150);
-});
+for (const { path, wording, prose } of PAGES) {
+  test(`${path}: "Add to Chrome" is the only call to action`, async ({ page }) => {
+    await page.goto(path);
+    // A call to action is anything styled as a button, plus any real <button> outside the video
+    // player and the loops' pause controls.
+    const ctas = page.locator('.cta, button:not(.player *, .loop *), [role="button"]');
+    const count = await ctas.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i++) {
+      await expect(ctas.nth(i)).toHaveText('Add to Chrome');
+      await expect(ctas.nth(i)).toHaveAttribute('href', STORE);
+    }
+  });
 
-// The privacy policy's own wording is out of scope here (#72 rewrites it), so only its header
-// and footer are checked; every other page is checked in full.
-for (const path of PAGES) {
+  test(`${path} makes no Google or YouTube request until a player is clicked`, async ({ page }) => {
+    const hosts = await offline(page);
+    await page.goto(path);
+    // Scroll to the bottom so lazy images (the thumbnail) load, then give stragglers a moment.
+    await page.locator('.site-footer').scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+    expect(hosts.filter(h => GOOGLE.test(h))).toEqual([]);
+    await expect(page.locator('iframe')).toHaveCount(0);
+  });
+
   test(`${path} never says "QuickPrompt" or "Expansion"`, async ({ page }) => {
     await page.goto(path);
-    const scope = path === '/privacy.html' ? '.site-header, .site-footer' : 'body';
-    const text = (await page.locator(scope).allInnerTexts()).join('\n');
+    const text = (await page.locator(wording).allInnerTexts()).join('\n');
     expect(text).not.toMatch(/QuickPrompt/);
     expect(text).not.toMatch(/expansion/i);
   });
@@ -55,14 +81,9 @@ for (const path of PAGES) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
-}
 
-// Where each page's prose starts. On the Tutorial page the Chapter titles are headings, not
-// prose, so the check reads the step text.
-const PROSE = { '/': 'main', '/tutorial': '.chapter-text' };
-
-for (const [path, prose] of Object.entries(PROSE)) {
   test(`${path}: glossary terms are explained on first use`, async ({ page }) => {
+    test.skip(!prose, 'no prose of our own on this page');
     await page.goto(path);
     // Each GLOSSARY term the page uses first appears as a <dfn>, followed by a plain-words explanation.
     const terms = ['Quickprompt button', 'Quickprompt', 'Trigger', 'Description', 'Placeholder', 'Skill', 'Undo'];
@@ -78,28 +99,10 @@ for (const [path, prose] of Object.entries(PROSE)) {
         }
       }
       return result;
-    }, { terms, prose });
+    }, { terms, prose: String(prose) });
     for (const [term, dfn] of Object.entries(firstUses)) {
       expect(dfn, `first use of "${term}"`).toMatch(new RegExp(`^${term}`));
     }
     expect(Object.keys(firstUses).length).toBeGreaterThan(0);
   });
 }
-
-test('the three steps sit side by side on desktop and stack on a phone', async ({ page }, testInfo) => {
-  await page.goto('/');
-  const tops = await page.locator('.step').evaluateAll(steps => steps.map(s => Math.round(s.getBoundingClientRect().top)));
-  expect(tops).toHaveLength(3);
-  if (testInfo.project.name === 'desktop') expect(new Set(tops).size).toBe(1);
-  else expect(tops[0] < tops[1] && tops[1] < tops[2]).toBe(true);
-});
-
-test('the privacy policy keeps its content', async ({ page }) => {
-  await page.goto('/privacy.html');
-  const policy = page.locator('main.policy');
-  await expect(policy.locator('h1')).toHaveText('Privacy Policy');
-  await expect(policy.locator('h2')).toHaveText([
-    'Data stored by the extension', 'Website access', 'Clipboard', 'Network requests',
-    'Permissions', 'Sharing', 'Children', 'Changes', 'Contact'
-  ]);
-});

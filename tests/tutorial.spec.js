@@ -1,5 +1,6 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
+const { words, offline, shownTextPx } = require('./helpers');
 
 // The Tutorial's YouTube Chapters, copied from its YouTube description
 // (ghostype-chrome store-assets/video/youtube-tutorial.md). The page must match them.
@@ -21,17 +22,25 @@ test('/tutorial shows the five Chapters as steps, titled and timed as on YouTube
   expect(await steps.evaluateAll(els => els.map(e => e.id))).toEqual(YOUTUBE_CHAPTERS.map(c => c.anchor));
 });
 
-/** Keeps the tests offline: anything not on localhost is aborted. */
-async function offline(page) {
-  await page.route(url => url.hostname !== 'localhost', route => route.abort());
-}
-
 /** The iframe's embed URL once the Tutorial player has loaded. */
 async function embedUrl(page) {
   const iframe = page.locator('#tutorial iframe');
   await expect(iframe).toHaveCount(1);
   return new URL(await iframe.getAttribute('src') || '');
 }
+
+test('the Tutorial preview shows its length, 1:48 (108.2 s)', async ({ page }) => {
+  await page.goto('/tutorial');
+  await expect(page.locator('#tutorial .len')).toHaveText('1:48');
+});
+
+test('the Triggers step shows the hotkey as keycaps, for Mac and Windows', async ({ page }) => {
+  await page.goto('/tutorial');
+  const text = page.locator('#triggers .chapter-text');
+  await expect(text).toContainText('⌥R on a Mac');
+  await expect(text).toContainText('Alt+R on Windows');
+  expect(await text.locator('kbd').allInnerTexts()).toEqual(['⌥', 'R', 'Alt', 'R']);
+});
 
 test('"Watch this part" plays the Tutorial from that Chapter, with captions on', async ({ page }) => {
   await offline(page);
@@ -80,7 +89,9 @@ test('following a step link on the page also sets where play starts', async ({ p
 });
 
 test('the Chapter list is the one place a title or start time is set', async ({ page }) => {
-  // Re-time and rename one Chapter in the list only, as a re-cut would.
+  await offline(page);
+  // Re-time and rename one Chapter in the list only, as a re-cut would. (Registered after
+  // offline(), so this route answers the page request first.)
   await page.route('**/tutorial', async route => {
     const response = await route.fetch();
     const html = (await response.text())
@@ -88,7 +99,6 @@ test('the Chapter list is the one place a title or start time is set', async ({ 
                '{ "id": "create", "title": "Make a Quickprompt", "start": 45 }');
     await route.fulfill({ response, body: html });
   });
-  await offline(page);
   await page.goto('/tutorial#create');
   const step = page.locator('#create');
   await expect(step.locator('h2')).toHaveText('Make a Quickprompt');
@@ -104,8 +114,7 @@ test('every step has at most 25 words', async ({ page }) => {
   const texts = await page.locator('.chapter-text').allInnerTexts();
   expect(texts).toHaveLength(5);
   for (const text of texts) {
-    const count = text.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
-    expect(count, text).toBeLessThanOrEqual(25);
+    expect(words(text).length, text).toBeLessThanOrEqual(25);
   }
 });
 
@@ -121,11 +130,8 @@ test('step pictures are legible at this screen size', async ({ page }) => {
     if (await picture.evaluate(el => el.tagName === 'IMG')) {
       await expect.poll(() => picture.evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth)).toBeGreaterThan(0);
     }
-    const { src, shown } = await picture.evaluate(el => {
-      const width = el instanceof HTMLImageElement ? el.naturalWidth : Number(el.getAttribute('width'));
-      return { src: el.getAttribute('src') || el.getAttribute('poster'), shown: el.getBoundingClientRect().width / width * Number(el.getAttribute('data-text-px')) };
-    });
-    expect(shown, `UI text size in ${src}`).toBeGreaterThanOrEqual(10);
+    const src = await picture.evaluate(el => el.getAttribute('src') || el.getAttribute('poster'));
+    expect(await shownTextPx(picture), `UI text size in ${src}`).toBeGreaterThanOrEqual(10);
   }
 });
 

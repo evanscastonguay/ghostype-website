@@ -19,18 +19,18 @@
     const button = loop.querySelector('.loop-toggle');
     if (!video || !button) return;
     video.muted = true; // Autoplay needs the property, not only the attribute.
-    let chosen = !reduced.matches; // Whether the loop should be playing when on screen.
+    let wantsToPlay = !reduced.matches; // Whether the loop plays when on screen (the visitor's choice).
     let onScreen = false;
 
     function update() {
-      if (chosen && onScreen) video.play().catch(() => {});
+      if (wantsToPlay && onScreen) video.play().catch(() => {});
       else video.pause();
-      button.setAttribute('aria-label', chosen ? 'Pause the animation' : 'Play the animation');
-      loop.classList.toggle('is-paused', !chosen);
+      button.setAttribute('aria-label', wantsToPlay ? 'Pause the animation' : 'Play the animation');
+      loop.classList.toggle('is-paused', !wantsToPlay);
     }
 
-    button.addEventListener('click', () => { chosen = !chosen; update(); });
-    reduced.addEventListener('change', () => { chosen = !reduced.matches; update(); });
+    button.addEventListener('click', () => { wantsToPlay = !wantsToPlay; update(); });
+    reduced.addEventListener('change', () => { wantsToPlay = !reduced.matches; update(); });
     new IntersectionObserver(entries => {
       onScreen = entries.some(e => e.isIntersecting);
       update();
