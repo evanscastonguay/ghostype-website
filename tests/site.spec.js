@@ -6,21 +6,32 @@ const { offline } = require('./helpers');
 const STORE = 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa';
 const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|doubleclick|youtube|youtube-nocookie|ytimg|ggpht)\.[a-z.]+$/;
 
+const LISTING = 'https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa';
+const SITE_INSTALL = { text: 'Add to Chrome', href: STORE };
+
 /**
  * Each page, with:
  * - wording: the part whose wording the site owns (checked for old or banned terms);
- * - prose: where its prose starts, for the glossary check (null: no glossary terms to explain).
+ * - prose: where its prose starts, for the glossary check (null: no glossary terms to explain);
+ * - install: the text and address of its call to action;
+ * - talk: a Walkthrough page, opened from the talk's QR code. It has exactly one install button,
+ *   tagged for the talk, so its header leaves out the shared "Add to Chrome" button.
  * The privacy policy's own wording is out of scope here (#72 rewrites it), so only its header and
  * footer are checked. On the Tutorial page the Chapter titles are headings, not prose.
  */
 const PAGES = [
-  { path: '/', wording: 'body', prose: 'main' },
-  { path: '/tutorial', wording: 'body', prose: '.chapter-text' },
-  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null }
+  { path: '/', wording: 'body', prose: 'main', install: SITE_INSTALL, talk: false },
+  { path: '/tutorial', wording: 'body', prose: '.chapter-text', install: SITE_INSTALL, talk: false },
+  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null, install: SITE_INSTALL, talk: false },
+  { path: '/exemple', wording: 'body', prose: 'main', install: { text: 'Ajouter à Chrome', href: `${LISTING}?utm_source=talk&utm_campaign=fr` }, talk: true },
+  { path: '/example', wording: 'body', prose: 'main', install: { text: 'Add to Chrome', href: `${LISTING}?utm_source=talk&utm_campaign=en` }, talk: true }
 ];
 
-for (const { path, wording, prose } of PAGES) {
-  test(`${path}: "Add to Chrome" is the only call to action`, async ({ page }) => {
+/** An element's HTML with the whitespace between tags dropped. */
+const html = el => el.evaluate(e => e.innerHTML.replace(/>\s+</g, '><').trim());
+
+for (const { path, wording, prose, install, talk } of PAGES) {
+  test(`${path}: "${install.text}" is the only call to action`, async ({ page }) => {
     await page.goto(path);
     // A call to action is anything styled as a button, plus any real <button> outside the video
     // player and the loops' pause controls.
@@ -28,8 +39,8 @@ for (const { path, wording, prose } of PAGES) {
     const count = await ctas.count();
     expect(count).toBeGreaterThan(0);
     for (let i = 0; i < count; i++) {
-      await expect(ctas.nth(i)).toHaveText('Add to Chrome');
-      await expect(ctas.nth(i)).toHaveAttribute('href', STORE);
+      await expect(ctas.nth(i)).toHaveText(install.text);
+      await expect(ctas.nth(i)).toHaveAttribute('href', install.href);
     }
   });
 
@@ -67,13 +78,15 @@ for (const { path, wording, prose } of PAGES) {
 
   test(`${path} uses the shared header and footer`, async ({ page }) => {
     await page.goto('/');
-    const header = await page.locator('.site-header').innerHTML();
-    const footer = await page.locator('.site-footer').innerHTML();
+    // A Walkthrough's header is the shared one without its install button.
+    if (talk) await page.locator('.site-header .cta').evaluate(cta => cta.remove());
+    const header = await html(page.locator('.site-header'));
+    const footer = await html(page.locator('.site-footer'));
     await page.goto(path);
-    expect(await page.locator('.site-header').innerHTML()).toBe(header);
-    expect(await page.locator('.site-footer').innerHTML()).toBe(footer);
+    expect(await html(page.locator('.site-header'))).toBe(header);
+    expect(await html(page.locator('.site-footer'))).toBe(footer);
     await expect(page.locator('.site-header').getByRole('link', { name: 'Ghostype' })).toBeVisible();
-    await expect(page.locator('.site-header').getByRole('link', { name: 'Add to Chrome' })).toBeVisible();
+    if (!talk) await expect(page.locator('.site-header').getByRole('link', { name: 'Add to Chrome' })).toBeVisible();
   });
 
   test(`${path} fits the screen without sideways scrolling`, async ({ page }) => {

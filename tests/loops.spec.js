@@ -11,7 +11,13 @@ const LOOP_BUDGET = 400 * KB; // per loop file, and per page for the one encodin
 const POSTER_BUDGET = 60 * KB;
 
 // Where the loops go. The other Tutorial steps keep their screenshots.
-const LOOPS = { '/': ['.hero'], '/tutorial': ['#what', '#triggers', '#organise'] };
+const LOOPS = { '/': ['.hero'], '/tutorial': ['#what', '#triggers', '#organise'], '/exemple': ['.hero'], '/example': ['.hero'] };
+// The pause control speaks the page's language.
+const LABELS = {
+  en: { pause: 'Pause the animation', play: 'Play the animation' },
+  fr: { pause: "Mettre l'animation en pause", play: "Lire l'animation" }
+};
+const labels = pagePath => LABELS[pagePath === '/exemple' ? 'fr' : 'en'];
 const STILLS = ['#create', '#skills'];
 
 /** Records the loop files (.mp4) the page fetches. */
@@ -44,12 +50,12 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
       await loop.scrollIntoViewIfNeeded();
       const video = loop.locator('video');
       await expect(video).toHaveJSProperty('paused', false);
-      await loop.getByRole('button', { name: 'Pause the animation' }).click();
+      await loop.getByRole('button', { name: labels(pagePath).pause }).click();
       await expect(video).toHaveJSProperty('paused', true);
       const at = await currentTime(video);
       await page.waitForTimeout(400);
       expect(await currentTime(video)).toBe(at);
-      await loop.getByRole('button', { name: 'Play the animation' }).click();
+      await loop.getByRole('button', { name: labels(pagePath).play }).click();
       await expect(video).toHaveJSProperty('paused', false);
     });
   }
@@ -87,7 +93,7 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
     expect([...fetched].every(u => u.endsWith('.av1.mp4')), [...fetched].join(', ')).toBe(true);
     const sources = await page.locator('.loop video').evaluateAll(vs => vs.map(v => new URL(/** @type {HTMLVideoElement} */ (v).currentSrc).pathname));
     expect([...fetched].sort()).toEqual([...new Set(sources)].sort());
-    const perPageBudget = pagePath === '/' ? LOOP_BUDGET : places.length * LOOP_BUDGET;
+    const perPageBudget = places.length === 1 ? LOOP_BUDGET : places.length * LOOP_BUDGET;
     expect([...fetched].reduce((sum, u) => sum + bytes(u), 0)).toBeLessThanOrEqual(perPageBudget);
   });
 }
