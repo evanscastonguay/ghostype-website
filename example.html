@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Example: the six steps in ChatGPT, with Ghostype</title>
-  <meta name="description" content="The six steps, /s1-explore to /s6-implement, applied in ChatGPT to one real task: summarising a presentation on one page. For now, abridged excerpts of a real conversation. At each step, you decide.">
+  <meta name="description" content="The six steps, /s1-explore to /s6-implement, applied in one real ChatGPT conversation to one task: summarising a presentation on one page. At each step, you decide.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="alternate" hreflang="fr" href="https://docs.ghostype.ca/exemple">
@@ -41,116 +41,122 @@
     </section>
 
     <section class="silent soft">
-      <p class="silent-decisions wrap">Without step 2, the AI would have chosen on its own <strong>the format, the level of detail, the audience, the language and the place of examples.</strong></p>
+      <p class="silent-decisions wrap">Without step 2, the AI would have chosen on its own <strong>the goal, the audience, the place of the method, the technical depth, the human oversight and the format.</strong></p>
     </section>
 
     <!--
-      PLACEHOLDER CONTENT (spec #89, ticket #95 replaces it with Evans's complete run).
-      Steps 2, 3, 4 and 6 (data-source="earlier-run") are abridged excerpts of a real, earlier,
-      partial ChatGPT conversation on the talk's deck. That run had no step 1 or 5 and ran step 6
-      before step 4. Steps 1 and 5 (data-source="placeholder") describe what the step does; they are
-      not ChatGPT output, and their full answer says so.
+      The English translation of exemple.html: one complete, real ChatGPT run (ticket #95), held in
+      French on 2026-12-03. Quotes are translated from French; the full conversation, in French, is
+      runs/2026-12-03-walkthrough-fr.md. Never put invented ChatGPT output on this page.
     -->
     <section class="walk wrap">
       <h2 class="center">The conversation, step by step</h2>
-      <!-- Placeholder note: ticket #95 deletes this paragraph when the complete run arrives. -->
-      <p class="placeholder-note">These are abridged excerpts of a real conversation. Steps 1 and 5 will be added from a complete run. In the original conversation, step 6 came before step 4.</p>
+      <p class="run-note">A real conversation, held in free ChatGPT, signed out, in French. The answers are quoted in translated excerpts. <a href="https://github.com/evanscastonguay/ghostype-website/blob/main/runs/2026-12-03-walkthrough-fr.md">Read the full conversation (French)</a></p>
       <ol class="walk-steps">
-        <li class="walk-step" data-source="placeholder">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">1</span><h3>Explore</h3><code class="trigger">/s1-explore</code></div>
-          <p class="gist">ChatGPT describes the presentation: its purpose, structure and key ideas.</p>
-          <p class="decide"><strong>You decide</strong> You confirm what it understood, or you correct it.</p>
+          <p class="gist">ChatGPT summarises the presentation and asks if it understood it.</p>
+          <p class="decide"><strong>You decide</strong> You confirm its reading: a method for directing AI, not a technical course on agents.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
             <div class="answer-body">
-              <p class="note">This step was missing from the original conversation. Its real answer will be added here.</p>
+              <p class="note">Excerpts, translated from French. To give it the presentation, its text was copied: <code>/s1-explore</code> pastes it in place of <code>{clipboard}</code>.</p>
+              <p>A summary in seven parts: the purpose, the three pillars, the six-step method, how an agent is built, the decision principles, the tools, the conclusion.</p>
+              <p>“The presentation is not mainly a technical course on ChatGPT. It is a method for managing work and delegating it to artificial intelligence.”</p>
+              <p>“AI user → Director of the AI's work → Supervisor of autonomous agents.”</p>
+              <p>“Is this the interpretation you want to keep as the sheet's common thread, or would you rather the focus be on the technical architecture and how AI agents actually work?”</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">2</span><h3>Clarify</h3><code class="trigger">/s2-clarify</code></div>
-          <p class="gist">Before it starts, ChatGPT asks 5 multiple-choice questions.</p>
-          <p class="decide"><strong>You decide</strong> You answer “1D 2B 3A 4B”: a one-page sheet, concise but complete, for beginners, in French. ChatGPT asks question 5 again, since it was left unanswered.</p>
+          <p class="gist">Before it starts, ChatGPT asks 6 multiple-choice questions.</p>
+          <p class="decide"><strong>You decide</strong> You answer “1B 2C 3C 4A 5B 6B”: a practical method for a professional, built on the six steps and an example, with little theory and evidence required.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
             <div class="answer-body">
-              <p class="note">Abridged answer.</p>
+              <p class="note">Excerpts, translated from French. The chosen answers are in bold.</p>
               <ol>
-                <li>What should the final output be? A) Executive summary B) Structured notes C) Study guide <strong>D) One-page cheat sheet</strong> E) All of the above</li>
-                <li>How much information should I retain? A) Ultra concise <strong>B) Concise but complete</strong> C) Detailed extraction D) You choose</li>
-                <li>Who is the intended audience? <strong>A) General audience with little AI knowledge</strong> B) Professionals C) Technical D) Management E) Mixed</li>
-                <li>What language? A) English <strong>B) French</strong> C) Bilingual</li>
-                <li>How should I handle examples, anecdotes and the six-step framework? A) Concepts only B) Most representative examples C) Preserve examples and the six-step framework D) Prioritise actionable methods and reusable prompts <em>(left blank)</em></li>
+                <li>What is the sheet's main goal? A. Understand and remember the key ideas <strong>B. Have a practical method for directing AI better, day to day</strong> C. Pass the method on to a team D. Turn it into a method for managing and delegating work</li>
+                <li>Who is the sheet mainly for? A. A general ChatGPT user B. A manager or executive <strong>C. A professional who uses AI at work</strong> D. A team bringing AI agents into its processes</li>
+                <li>What place should the six-step method have? A. Brief B. Detailed <strong>C. The heart of the sheet, with a concrete example</strong> D. An operational checklist</li>
+                <li>How much technical detail should it keep? <strong>A. Very little: only what you need to understand AI's limits</strong> B. Moderate C. In depth</li>
+                <li>How much weight should human oversight get? A. Check the answers <strong>B. Insist on evidence, sources and validating the results</strong> C. Autonomy levels and stopping points D. A core principle of the whole method</li>
+                <li>What final format do you want? A. A very visual page <strong>B. A structured page: goal, method, principles and conclusion</strong> C. A practical sheet D. A reference sheet</li>
               </ol>
-              <p>Question 5 was left blank. ChatGPT asked it again, in French: “<span lang="fr">A) concepts uniquement B) exemples représentatifs C) méthode complète D) pratique et actionnable</span>” (concepts only, representative examples, the complete method, practical and actionable).</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">3</span><h3>Define</h3><code class="trigger">/s3-define</code></div>
           <p class="gist">ChatGPT states the problem, its constraints and its success criteria.</p>
-          <p class="decide"><strong>You decide</strong> You check the statement and the criteria before any work starts, and correct them if needed.</p>
+          <p class="decide"><strong>You decide</strong> You correct it: it defined the audience's problem, not the task. The problem is the sheet itself. You keep its criteria.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
             <div class="answer-body">
-              <p class="note">Abridged answer.</p>
-              <ul>
-                <li><strong>The problem in one sentence:</strong> extract from the presentation a concise, clear and representative summary of the essential concepts for understanding AI and learning to direct it well when solving problems.</li>
-                <li><strong>Why it matters:</strong> a focused summary helps you remember the essential principles and apply them, without getting lost in the details.</li>
-                <li><strong>Constraints:</strong> source = Evans Castonguay's presentation; beginner audience; French; one page; concise but covering the major concepts; no outside knowledge.</li>
-                <li><strong>Success criteria:</strong> concepts explained simply; ChatGPT's 3 training stages understandable; limits and risks clear; the 6-step method in order; advice you can apply; short and faithful.</li>
-                <li><strong>Assumptions and unknowns:</strong> the anecdotes can be cut down; practical understanding comes first; the exact one-page format depends on the layout.</li>
-              </ul>
+              <p class="note">Excerpts, translated from French.</p>
+              <p><strong>The problem in one sentence:</strong> “Professional users know how to ask AI questions, but don't always know how to give it enough context, structure the work and check its results to get help that is truly useful and reliable day to day.”</p>
+              <p><strong>Success criteria:</strong> a professional can state the expected result, provide the context, have ambiguities clarified, compare solutions, delegate with explicit criteria and “check results against evidence rather than how credible they look”.</p>
+              <p><strong>Your correction:</strong> “The problem to solve is the sheet itself. Fit the six-step method on one page, clearly enough for a professional to apply it tomorrow.”</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">4</span><h3>Compare</h3><code class="trigger">/s4-solutions</code></div>
-          <p class="gist">ChatGPT weighs the pros and cons of three solutions, and recommends one.</p>
-          <p class="decide"><strong>You decide</strong> You choose the solution: here the recommended one, a one-page sheet built around the 6-step method. Or you ask for another.</p>
+          <p class="gist">ChatGPT compares three sheets and recommends A, enriched with B and C.</p>
+          <p class="decide"><strong>You decide</strong> You take its recommendation, not its example: it advised a generic one; you keep the talk's Q3 budget variances.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
             <div class="answer-body">
-              <p class="note">Abridged answer.</p>
-              <p><strong>The core problem:</strong> “How do you turn dense content about AI into a summary that is simple, faithful, memorable and immediately usable by a beginner?”</p>
+              <p class="note">Excerpts, translated from French.</p>
+              <p><strong>The core of the problem:</strong> “turning six conceptual steps into six concrete actions that are understandable and immediately usable”.</p>
               <ul>
-                <li><strong>A. One-page visual sheet.</strong> For: quick to read, easy to remember, handy to share. Against: little depth, few explanations.</li>
-                <li><strong>B. Structured notes.</strong> For: better understanding, faithful, reusable. Against: longer, less visual.</li>
-                <li><strong>C. Action-oriented practical guide</strong> (6 steps, an example, prompts). For: actionable, transferable. Against: less complete on theory, more demanding.</li>
+                <li><strong>A. The six-step method sheet.</strong> For: “Very faithful to the talk.” Against: “Can look like a plain to-do list.”</li>
+                <li><strong>B. The visual delegation path.</strong> For: “Makes the overall logic visible at once.” Against: “Less room to explain the instructions.”</li>
+                <li><strong>C. The practical sheet with a running example.</strong> For: “Very concrete and educational.” Against: “Takes more space.”</li>
               </ul>
-              <p><strong>Recommendation:</strong> A, enriched with the practical part of C.</p>
+              <p><strong>Recommendation:</strong> “Solution A enriched with elements of solutions B and C.” Then a question: which running example? “My advice: D”, a deliberately generic example.</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="placeholder">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">5</span><h3>Plan</h3><code class="trigger">/s5-plan</code></div>
-          <p class="gist">ChatGPT writes the plan: scope, phases, checks, first action.</p>
-          <p class="decide"><strong>You decide</strong> You approve the plan before anything is produced.</p>
+          <p class="gist">ChatGPT plans five phases, each with its test, and their risks.</p>
+          <p class="decide"><strong>You decide</strong> You approve the plan, with one change: the sheet delivered here, as text, with no layout and no PDF.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
             <div class="answer-body">
-              <p class="note">This step was missing from the original conversation. Its real answer will be added here.</p>
+              <p class="note">Excerpts, translated from French.</p>
+              <ol>
+                <li>Structure the content. Test: “can the six steps be understood without the original presentation?”</li>
+                <li>Build the running example. Test: “each step must produce an identifiable result that lets you move on to the next”.</li>
+                <li>Design the sheet. Test: “the document fits on one page and stays readable on screen and in print”.</li>
+                <li>Check the content: faithfulness, order of the steps, consistent instructions, evidence.</li>
+                <li>Finish and deliver, including “Produce a printable PDF version.”</li>
+              </ol>
+              <p><strong>One risk:</strong> “Too much content for one page”. The fix: “Limit each step to three short items.”</p>
+              <p><strong>First action:</strong> “Start by writing the content of the six steps before working on the design.”</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">6</span><h3>Implement and verify</h3><code class="trigger">/s6-implement</code></div>
-          <p class="gist">ChatGPT writes the sheet and checks it: a validation checklist and edge cases.</p>
-          <p class="decide"><strong>You decide</strong> You examine the evidence and the doubts before using the result.</p>
+          <p class="gist">ChatGPT writes the sheet, validates it and flags a doubt itself.</p>
+          <p class="decide"><strong>You decide</strong> You review its checklist and its doubt: does the sheet really fit on one A4 page? That is yours to check before you use it.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
             <div class="answer-body">
-              <p class="note">Abridged answer.</p>
-              <p><strong>Approach:</strong> understand, implement, validate, summarise.</p>
-              <p><strong>Checks:</strong> the 4 categories of AI ✓; AI doesn't always learn ✓; the 3 training stages ✓; training and inference ✓; hallucinations ✓; context ✓; the 6 steps in order ✓; levels of delegation ✓; human responsibility ✓.</p>
-              <p><strong>Edge cases checked:</strong> a simple, ambiguous, complex or risky task, missing data (“the AI must flag unknowns instead of inventing”), an automated result.</p>
-              <p><strong>Added example:</strong> “Explain the Q3 variances.” becomes “Analyse the variances between the budget and the actual results for the third quarter… flag any missing information… Don't conclude on causes that aren't shown.”</p>
-              <p><strong>Closing principle:</strong> “Pass on your understanding. Get results.” The final responsibility stays human.</p>
+              <p class="note">Excerpts of the delivered sheet, translated from French.</p>
+              <p><strong>“Directing AI in 6 steps”:</strong> for each step, what you do and what you ask the AI. Step 2: “Before you start, what questions should you ask me?” Step 6: “For each result, give the source and the calculation. Flag your doubts and your limits.”</p>
+              <p><strong>The Q3 example:</strong> “Implement and verify: produce the explanations, document the sources and recalculate the three largest variances yourself.”</p>
+              <p><strong>Remember:</strong> “Delegating the work does not transfer the responsibility. You direct, the AI contributes, you validate.”</p>
+              <p><strong>Validation:</strong> six steps faithful to the talk, order respected, one instruction per step, budget example included, evidence and human responsibility: “Validated”.</p>
+              <p><strong>The doubt it flagged:</strong> “The physical page count still has to be checked in a word processor.”</p>
             </div>
           </details>
         </li>

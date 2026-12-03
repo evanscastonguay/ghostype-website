@@ -21,19 +21,27 @@ for (const w of WALKTHROUGHS) {
       }
     });
 
-    test('the headline promises one real task, not one complete conversation', async ({ page }) => {
+    test('the headline promises one real task, and the description one real conversation', async ({ page }) => {
       await page.goto(w.path);
       await expect(page.locator('h1')).toHaveText(w.headline);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', w.description);
     });
 
-    test('a note near the steps says the content is abridged excerpts of an earlier, partial run', async ({ page }) => {
+    test('every step comes from the one complete run: no placeholder is left', async ({ page }) => {
       await page.goto(w.path);
-      const note = page.locator('.placeholder-note');
+      await expect(page.locator('.walk-step')).toHaveCount(6);
+      await expect(page.locator('.walk-step:not([data-source="run"])')).toHaveCount(0);
+      await expect(page.locator('.placeholder-note')).toHaveCount(0);
+    });
+
+    test('a note above the steps says where the conversation comes from and links to all of it', async ({ page }) => {
+      await page.goto(w.path);
+      const note = page.locator('.run-note');
       await expect(note).toHaveCount(1);
       await expect(note).toBeVisible();
-      for (const phrase of w.placeholderNote) await expect(note).toContainText(phrase);
-      // Near the steps: after the section heading, before the first step.
+      for (const phrase of w.runNote) await expect(note).toContainText(phrase);
+      const link = note.getByRole('link', { name: w.transcriptLink });
+      await expect(link).toHaveAttribute('href', 'https://github.com/evanscastonguay/ghostype-website/blob/main/runs/2026-12-03-walkthrough-fr.md');
       const [noteTop, firstStep] = await Promise.all([
         note.evaluate(el => el.getBoundingClientRect().top),
         page.locator('.walk-step').first().evaluate(el => el.getBoundingClientRect().top)
@@ -41,24 +49,16 @@ for (const w of WALKTHROUGHS) {
       expect(noteTop).toBeLessThan(firstStep);
     });
 
-    test('the placeholder steps (1 and 5) say their answer is missing', async ({ page }) => {
-      await page.goto(w.path);
-      const placeholders = page.locator('.walk-step[data-source="placeholder"]');
-      await expect(placeholders.locator('.trigger')).toHaveText(['/s1-explore', '/s5-plan']);
-      for (const step of await placeholders.all()) {
-        await step.locator('.answer summary').click();
-        await expect(step.locator('.answer-body')).toContainText(w.missingAnswer);
-      }
-    });
-
-    test('step 2 shows the questions as asked, and question 5 asked again in French', async ({ page }) => {
+    test('step 2 shows the questions as asked, and the answer typed before /s3-define', async ({ page }) => {
       await page.goto(w.path);
       const step = page.locator('.walk-step').nth(1);
+      await expect(step.locator('.decide')).toContainText(w.answer);
       await step.locator('.answer summary').click();
+      await expect(step.locator('.answer-body li')).toHaveCount(6);
       for (const phrase of w.clarify) await expect(step.locator('.answer-body')).toContainText(phrase);
     });
 
-    test('step 6 says only what the run shows: a validation checklist and edge cases', async ({ page }) => {
+    test('step 6 says only what the run shows: its own validation and the doubt it flagged', async ({ page }) => {
       await page.goto(w.path);
       const gist = page.locator('.walk-step').nth(5).locator('.gist');
       for (const phrase of w.check) await expect(gist).toContainText(phrase);
