@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example: the six steps in ChatGPT, with Ghostype</title>
+  <meta name="description" content="A real ChatGPT conversation that applies the six steps, /s1-explore to /s6-implement, to summarise a presentation on one page. At each step, you decide.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="alternate" hreflang="fr" href="https://docs.ghostype.ca/exemple">
+  <link rel="preload" as="image" href="assets/loop-tab.webp" fetchpriority="high">
+  <script src="assets/loops.js" defer></script>
+</head>
+<body>
+  <!-- Shared header, without its "Add to Chrome" button: a Walkthrough has exactly one install
+       button, tagged for the talk (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="walkthrough">
+    <section class="hero wrap">
+      <p class="lang-switch"><a href="exemple" hreflang="fr" lang="fr">Français</a></p>
+      <h1>Six steps. One real conversation.</h1>
+      <p class="sub">Ghostype's six <dfn>Quickprompts</dfn>, requests already written for you, applied in ChatGPT to one task: summarising a presentation on one page.</p>
+      <!-- Silent loop (assets/loops.js), the same clip as the home page. -->
+      <figure class="loop hero-media">
+        <video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32"
+               aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full request">
+          <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+          <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'>
+        </video>
+        <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
+      </figure>
+      <p class="loop-caption">Type a command, press <kbd>Tab</kbd>: the full request appears.</p>
+    </section>
+
+    <section class="silent soft">
+      <p class="silent-decisions wrap">Without step 2, the AI would have chosen on its own <strong>the format, the level of detail, the audience, the language and the place of examples.</strong></p>
+    </section>
+
+    <!--
+      PLACEHOLDER CONTENT (spec #89, ticket #95 replaces it with Evans's complete run).
+      Steps 2, 3, 4 and 6 (data-source="earlier-run") are abridged excerpts of a real, earlier,
+      partial ChatGPT conversation on the talk's deck. That run had no step 1 or 5 and ran step 6
+      before step 4. Steps 1 and 5 (data-source="placeholder") describe what the step does; they are
+      not ChatGPT output, and their full answer says so.
+    -->
+    <section class="walk wrap">
+      <h2 class="center">The conversation, step by step</h2>
+      <ol class="walk-steps">
+        <li class="walk-step" data-source="placeholder">
+          <div class="walk-head"><span class="n" aria-hidden="true">1</span><h3>Explore</h3><code class="trigger">/s1-explore</code></div>
+          <p class="gist">ChatGPT describes what the presentation contains: its purpose, its structure, its key ideas.</p>
+          <p class="decide"><strong>You decide</strong> You confirm what it understood, or you correct it.</p>
+          <details class="answer">
+            <summary>See ChatGPT's answer</summary>
+            <div class="answer-body">
+              <p class="note">This step was missing from the original conversation. Its real answer will be added here.</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">2</span><h3>Clarify</h3><code class="trigger">/s2-clarify</code></div>
+          <p class="gist">Before it starts, ChatGPT asks 5 multiple-choice questions.</p>
+          <p class="decide"><strong>You decide</strong> You answer “1D 2B 3A 4B”: a one-page sheet, concise but complete, for beginners, in French. ChatGPT asks question 5 again, since it was left unanswered.</p>
+          <details class="answer">
+            <summary>See ChatGPT's answer</summary>
+            <div class="answer-body">
+              <p class="note">Abridged answer.</p>
+              <ol>
+                <li>What should the final output be? A) Executive summary B) Structured notes C) Study guide <strong>D) One-page cheat sheet</strong> E) All of the above</li>
+                <li>How much information should I retain? A) Ultra concise <strong>B) Concise but complete</strong> C) Detailed extraction D) You choose</li>
+                <li>Who is the intended audience? <strong>A) General audience with little AI knowledge</strong> B) Professionals C) Technical D) Management E) Mixed</li>
+                <li>What language? A) English <strong>B) French</strong> C) Bilingual</li>
+                <li>How should I handle examples, anecdotes and the six-step framework? A) Concepts only B) Most representative examples C) Preserve examples and the six-step framework D) Prioritise actionable methods and reusable prompts</li>
+              </ol>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">3</span><h3>Define</h3><code class="trigger">/s3-define</code></div>
+          <p class="gist">ChatGPT states the problem in one sentence, with its constraints and its success criteria.</p>
+          <p class="decide"><strong>You decide</strong> You check the statement and the criteria before any work starts, and correct them if needed.</p>
+          <details class="answer">
+            <summary>See ChatGPT's answer</summary>
+            <div class="answer-body">
+              <p class="note">Abridged answer.</p>
+              <ul>
+                <li><strong>The problem in one sentence:</strong> extract from the presentation a concise, clear and representative summary of the essential concepts for understanding AI and learning to direct it well when solving problems.</li>
+                <li><strong>Why it matters:</strong> a focused summary helps you remember the essential principles and apply them, without getting lost in the details.</li>
+                <li><strong>Constraints:</strong> source = Evans Castonguay's presentation; beginner audience; French; one page; concise but covering the major concepts; no outside knowledge.</li>
+                <li><strong>Success criteria:</strong> concepts explained simply; ChatGPT's 3 training stages understandable; limits and risks clear; the 6-step method in order; advice you can apply; short and faithful.</li>
+                <li><strong>Assumptions and unknowns:</strong> the anecdotes can be cut down; practical understanding comes first; the exact one-page format depends on the layout.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">4</span><h3>Compare</h3><code class="trigger">/s4-solutions</code></div>
+          <p class="gist">ChatGPT offers three solutions, with their strengths and limits, and recommends one.</p>
+          <p class="decide"><strong>You decide</strong> You choose the solution: here the recommended one, a one-page sheet built around the 6-step method. Or you ask for another.</p>
+          <details class="answer">
+            <summary>See ChatGPT's answer</summary>
+            <div class="answer-body">
+              <p class="note">Abridged answer.</p>
+              <p><strong>The core problem:</strong> “How do you turn dense content about AI into a summary that is simple, faithful, memorable and immediately usable by a beginner?”</p>
+              <ul>
+                <li><strong>A. One-page visual sheet.</strong> For: quick to read, easy to remember, handy to share. Against: little depth, few explanations.</li>
+                <li><strong>B. Structured notes.</strong> For: better understanding, faithful, reusable. Against: longer, less visual.</li>
+                <li><strong>C. Action-oriented practical guide</strong> (6 steps, an example, prompts). For: actionable, transferable. Against: less complete on theory, more demanding.</li>
+              </ul>
+              <p><strong>Recommendation:</strong> A, enriched with the practical part of C.</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="placeholder">
+          <div class="walk-head"><span class="n" aria-hidden="true">5</span><h3>Plan</h3><code class="trigger">/s5-plan</code></div>
+          <p class="gist">ChatGPT writes the plan: the scope, the phases, the checks and the first action.</p>
+          <p class="decide"><strong>You decide</strong> You approve the plan before anything is produced.</p>
+          <details class="answer">
+            <summary>See ChatGPT's answer</summary>
+            <div class="answer-body">
+              <p class="note">This step was missing from the original conversation. Its real answer will be added here.</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">6</span><h3>Implement and verify</h3><code class="trigger">/s6-implement</code></div>
+          <p class="gist">ChatGPT writes the sheet, then checks it point by point against the presentation.</p>
+          <p class="decide"><strong>You decide</strong> You examine the evidence and the doubts before using the result.</p>
+          <details class="answer">
+            <summary>See ChatGPT's answer</summary>
+            <div class="answer-body">
+              <p class="note">Abridged answer.</p>
+              <p><strong>Approach:</strong> understand, implement, validate, summarise.</p>
+              <p><strong>Checks:</strong> the 4 categories of AI ✓; AI doesn't always learn ✓; the 3 training stages ✓; training and inference ✓; hallucinations ✓; context ✓; the 6 steps in order ✓; levels of delegation ✓; human responsibility ✓.</p>
+              <p><strong>Edge cases checked:</strong> a simple, ambiguous, complex or risky task, missing data (“the AI must flag unknowns instead of inventing”), an automated result.</p>
+              <p><strong>Added example:</strong> “Explain the Q3 variances.” becomes “Analyse the variances between the budget and the actual results for the third quarter… flag any missing information… Don't conclude on causes that aren't shown.”</p>
+              <p><strong>Closing principle:</strong> “Pass on your understanding. Get results.” The final responsibility stays human.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="pitch soft">
+      <div class="wrap center">
+        <h2>Try it in your ChatGPT</h2>
+        <ul class="pitch-points">
+          <li>A <strong>free</strong> Chrome extension.</li>
+          <li>The six steps are <strong>already installed</strong>: type <code>/s1-explore</code> to <code>/s6-implement</code>.</li>
+          <li>It works on <strong>every ChatGPT plan, including the free one</strong>. ChatGPT's own <dfn>Skills</dfn>, reusable instructions, come only with the Business, Enterprise and Edu plans.</li>
+          <li>The requests are in English. Ask ChatGPT to answer in your language, and it will.</li>
+        </ul>
+        <a class="cta" href="https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=talk&amp;utm_campaign=en">Add to Chrome</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI or Anthropic.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

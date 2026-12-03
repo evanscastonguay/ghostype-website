@@ -11,8 +11,12 @@
 //
 // A loop plays while it is on screen. Nothing downloads or moves for visitors who prefer reduced
 // motion: they see the poster, and the button offers to play it. A loop the visitor paused stays paused.
+// The button's label follows the page's language (<html lang>): English, or French on French pages.
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const label = document.documentElement.lang.startsWith('fr')
+    ? { pause: "Mettre l'animation en pause", play: "Lire l'animation" }
+    : { pause: 'Pause the animation', play: 'Play the animation' };
 
   document.querySelectorAll('.loop').forEach(loop => {
     const video = loop.querySelector('video');
@@ -25,7 +29,7 @@
     function update() {
       if (wantsToPlay && onScreen) video.play().catch(() => {});
       else video.pause();
-      button.setAttribute('aria-label', wantsToPlay ? 'Pause the animation' : 'Play the animation');
+      button.setAttribute('aria-label', wantsToPlay ? label.pause : label.play);
       loop.classList.toggle('is-paused', !wantsToPlay);
     }
 

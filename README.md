@@ -35,6 +35,18 @@ Each step is an `<article class="chapter" data-chapter="<id>">` and holds the si
 
 Step screenshots (on the Tutorial and the home page's three steps) are crops of real captures. Each `<img>` carries `data-text-px`: the size of its UI text in image pixels. The tests use it to check the text shows at 10 CSS px or more on desktop and phone, so crop tightly: at most about 1000 image pixels wide for a 2x capture with 13 px text (see Silent loops for the sources).
 
+## The Walkthrough (`/exemple` and `/example`)
+
+The **Walkthrough** shows one real ChatGPT conversation that applies the six Default quickprompts, `/s1-explore` to `/s6-implement`, in order, to one task: turning the talk's deck into a one-page summary. The talk's closing QR code opens it. `exemple.html` (French, the primary page, served at `/exemple`) and `example.html` (English, a faithful translation, at `/example`) have the same structure and link to each other; edit both together. The home and Tutorial pages link to `/example` ("See an example").
+
+- **Top:** the headline, the `loop-tab` silent loop (a Trigger turning into the full request), then one line listing the decisions the AI would otherwise have made silently (from the step-2 questions).
+- **Steps:** each `.walk-step` holds its name and Trigger chip (`.trigger`), a 1–2 line summary (`.gist`), the "Vous décidez" / "You decide" callout (`.decide`), and ChatGPT's full answer, folded in `<details class="answer">`.
+- **Pitch:** free, Chrome, the six steps preinstalled, every ChatGPT plan, answers in your language. ChatGPT's own Skills come only with the Business, Enterprise and Edu plans ([OpenAI Help: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)); recheck that before changing the line.
+- **One install button:** the page's only store link, `…?utm_source=talk&utm_campaign=fr` (or `en`), so the Chrome Web Store dashboard counts installs from the talk. The header is the shared one without its "Add to Chrome" button.
+- **Placeholder content:** until Evans's complete run arrives, steps 2, 3, 4 and 6 (`data-source="earlier-run"`) are abridged excerpts of an earlier, partial real run, and steps 1 and 5 (`data-source="placeholder"`) describe the step and say their answer is missing. Never put invented ChatGPT output on these pages.
+- The French page uses no-break spaces inside « » and before : ; ? so a line never starts with punctuation.
+- `assets/loops.js` labels the loop's pause button in French on pages with `<html lang="fr">`.
+
 ## Silent loops
 
 The home page and the Tutorial's motion steps (Tab, hotkey, Undo) show short muted loops of the real gesture instead of a screenshot. Each is a `<figure class="loop">` holding a `<video muted loop playsinline preload="none">` with an AV1 source first, an H.264 fallback, a poster (the loop's last frame, so the still shows the result) and a `.loop-toggle` pause button; see the comment at the top of `assets/loops.js`. A loop plays while it is on screen. Visitors who prefer reduced motion see only the poster, and nothing downloads until they press play. `data-text-px` works as for screenshots, measured against the video's `width`.
@@ -74,9 +86,9 @@ npx playwright install chromium   # first time only
 npm test
 ```
 
-- `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`). Run `npm run serve` to browse it at http://localhost:4173.
+- `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`, `/exemple` serves `exemple.html`). Run `npm run serve` to browse it at http://localhost:4173.
 - `playwright.config.js` starts that server and defines the desktop and phone projects.
-- `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops).
+- `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`, `walkthrough`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops).
 - `tests/helpers.js` holds the few helpers the specs share: the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
 - `.github/workflows/site-checks.yml` runs the tests on every push and pull request.
 
