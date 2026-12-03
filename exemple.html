@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Exemple : les six étapes dans ChatGPT, avec Ghostype</title>
-  <meta name="description" content="Les six étapes, de /s1-explore à /s6-implement, appliquées dans ChatGPT à une vraie tâche : résumer une présentation en une page. Pour l'instant, des extraits abrégés d'une vraie conversation. À chaque étape, vous décidez.">
+  <meta name="description" content="Les six étapes, de /s1-explore à /s6-implement, appliquées dans une vraie conversation ChatGPT à une tâche : résumer une présentation en une page. À chaque étape, vous décidez.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="alternate" hreflang="en" href="https://docs.ghostype.ca/example">
@@ -41,116 +41,124 @@
     </section>
 
     <section class="silent soft">
-      <p class="silent-decisions wrap">Sans l'étape 2, l'IA aurait choisi seule <strong>le format, le niveau de détail, le public, la langue et la place des exemples.</strong></p>
+      <p class="silent-decisions wrap">Sans l'étape 2, l'IA aurait choisi seule <strong>l'objectif, le public, la place de la méthode, le niveau de technique, la supervision humaine et le format.</strong></p>
     </section>
 
     <!--
-      PLACEHOLDER CONTENT (spec #89, ticket #95 replaces it with Evans's complete run).
-      Steps 2, 3, 4 and 6 (data-source="earlier-run") are abridged excerpts of a real, earlier,
-      partial ChatGPT conversation on the talk's deck. That run had no step 1 or 5 and ran step 6
-      before step 4. Steps 1 and 5 (data-source="placeholder") describe what the step does; they are
-      not ChatGPT output, and their full answer says so.
+      One complete, real ChatGPT run (ticket #95), on 2026-12-03: signed out, Ghostype 0.3.3, the
+      deck's text pasted by /s1-explore's {clipboard}. Each "Vous décidez" is the answer typed before
+      the next Trigger (step 6: what the reader checks). Quotes in the answers are verbatim excerpts;
+      the full conversation is runs/2026-12-03-walkthrough-fr.md. Never put invented ChatGPT output
+      on this page. example.html is its English translation: edit both together.
     -->
     <section class="walk wrap">
       <h2 class="center">La conversation, étape par étape</h2>
-      <!-- Placeholder note: ticket #95 deletes this paragraph when the complete run arrives. -->
-      <p class="placeholder-note">Ce sont des extraits abrégés d'une vraie conversation. Les étapes 1 et 5 seront ajoutées à partir d'une conversation complète. Dans la conversation d'origine, l'étape 6 est venue avant l'étape 4.</p>
+      <p class="run-note">Une vraie conversation, menée dans ChatGPT gratuit, sans compte. Les réponses sont citées en extraits. <a href="https://github.com/evanscastonguay/ghostype-website/blob/main/runs/2026-12-03-walkthrough-fr.md">Lire la conversation complète</a></p>
       <ol class="walk-steps">
-        <li class="walk-step" data-source="placeholder">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">1</span><h3>Explorer</h3><code class="trigger">/s1-explore</code></div>
-          <p class="gist">ChatGPT décrit la présentation : son but, sa structure, ses idées clés.</p>
-          <p class="decide"><strong>Vous décidez</strong> Vous confirmez ce qu'il a compris, ou vous le corrigez.</p>
+          <p class="gist">ChatGPT résume la présentation et demande s'il l'a bien comprise.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous confirmez sa lecture : une méthode pour diriger l'IA, pas un cours technique sur les agents.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Cette étape manquait dans la conversation d'origine. Sa réponse réelle sera ajoutée ici.</p>
+              <p class="note">Extraits. Pour lui donner la présentation, on a copié son texte : <code>/s1-explore</code> le colle à la place de <code>{clipboard}</code>.</p>
+              <p>Un résumé en sept parties : l'objectif, les trois piliers, la méthode en six étapes, l'architecture d'un agent, les principes de décision, les outils, la conclusion.</p>
+              <p>« La présentation n'est pas principalement un cours technique sur ChatGPT. C'est une méthode de gestion et de délégation du travail à l'intelligence artificielle. »</p>
+              <p>« Utilisateur de l'IA → Directeur du travail de l'IA → Superviseur d'agents autonomes. »</p>
+              <p>« Est-ce bien cette interprétation que tu souhaites retenir comme fil conducteur de la fiche, ou veux-tu que l'accent soit davantage mis sur l'architecture technique et le fonctionnement concret des agents IA ? »</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">2</span><h3>Clarifier</h3><code class="trigger">/s2-clarify</code></div>
-          <p class="gist">Avant de commencer, ChatGPT pose 5 questions à choix multiples.</p>
-          <p class="decide"><strong>Vous décidez</strong> Vous répondez « 1D 2B 3A 4B » : une fiche d'une page, concise mais complète, pour débutants, en français. ChatGPT repose la question 5, restée sans réponse.</p>
+          <p class="gist">Avant de commencer, ChatGPT pose 6 questions à choix multiples.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous répondez « 1B 2C 3C 4A 5B 6B » : une méthode concrète pour un professionnel, bâtie sur les six étapes et un exemple, avec peu de technique et des preuves exigées.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Réponse abrégée. Texte traduit de l'anglais.</p>
+              <p class="note">Extraits. En gras, les réponses choisies.</p>
               <ol>
-                <li>Quel résultat final ? A) Résumé exécutif B) Notes structurées C) Guide d'étude <strong>D) Fiche d'une page</strong> E) Tout cela</li>
-                <li>Combien d'information garder ? A) Ultra concis <strong>B) Concis mais complet</strong> C) Extraction détaillée D) À vous de choisir</li>
-                <li>Pour quel public ? <strong>A) Grand public, peu de connaissances en IA</strong> B) Professionnels C) Technique D) Direction E) Mixte</li>
-                <li>Quelle langue ? A) Anglais <strong>B) Français</strong> C) Bilingue</li>
-                <li>Que faire des exemples, des anecdotes et de la méthode en six étapes ? A) Concepts seulement B) Exemples les plus représentatifs C) Exemples et méthode complète D) Méthodes pratiques et demandes réutilisables <em>(sans réponse)</em></li>
+                <li>Quel est l'objectif principal de la fiche ? A. Comprendre et mémoriser les idées essentielles <strong>B. Disposer d'une méthode concrète pour mieux diriger l'IA au quotidien</strong> C. Transmettre et enseigner la méthode à une équipe D. En faire une méthode de gestion et de délégation du travail</li>
+                <li>À qui s'adresse principalement la fiche ? A. À un utilisateur général de ChatGPT B. À un gestionnaire ou dirigeant <strong>C. À un professionnel qui utilise l'IA dans son travail</strong> D. À une équipe qui intègre des agents IA</li>
+                <li>Quelle place donner à la méthode des six étapes ? A. Brève B. Détaillée <strong>C. En faire le cœur de la fiche, avec un exemple concret d'application</strong> D. Une checklist opérationnelle</li>
+                <li>Quel niveau de détail conserver sur les aspects techniques ? <strong>A. Très peu : expliquer uniquement ce qui est nécessaire pour comprendre les limites de l'IA</strong> B. Modéré C. Approfondi</li>
+                <li>Quelle importance accorder à la supervision humaine ? A. Vérifier les réponses <strong>B. Insister sur les preuves, les sources et la validation des résultats</strong> C. Les niveaux d'autonomie et les points d'arrêt D. Un principe central de toute la méthode</li>
+                <li>Quel format final souhaites-tu ? A. Une page très visuelle <strong>B. Une page structurée : objectif, méthode, principes et conclusion</strong> C. Une fiche pratique D. Une fiche de référence</li>
               </ol>
-              <p>La question 5 est restée sans réponse. ChatGPT l'a reposée, en français : « A) concepts uniquement B) exemples représentatifs C) méthode complète D) pratique et actionnable ».</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">3</span><h3>Définir</h3><code class="trigger">/s3-define</code></div>
           <p class="gist">ChatGPT énonce le problème, ses contraintes et ses critères de réussite.</p>
-          <p class="decide"><strong>Vous décidez</strong> Vous vérifiez l'énoncé et les critères avant tout travail, et vous les corrigez au besoin.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous corrigez : il a défini le problème du public, pas la tâche. Le problème, c'est la fiche elle-même. Vous gardez ses critères.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Réponse abrégée.</p>
-              <ul>
-                <li><strong>Problème en une phrase :</strong> extraire de la présentation une synthèse concise, claire et représentative des concepts essentiels pour comprendre l'IA et apprendre à bien la diriger dans la résolution de problèmes.</li>
-                <li><strong>Pourquoi c'est important :</strong> une synthèse ciblée permet de retenir les principes essentiels et de les appliquer, sans se perdre dans les détails.</li>
-                <li><strong>Contraintes :</strong> source = la présentation d'Evans Castonguay ; public débutant ; français ; une page ; concis mais couvrant les concepts majeurs ; pas de connaissances externes.</li>
-                <li><strong>Critères de réussite :</strong> concepts expliqués simplement ; les 3 étapes d'entraînement de ChatGPT compréhensibles ; limites et risques clairs ; méthode en 6 étapes dans l'ordre ; conseils applicables ; court et fidèle.</li>
-                <li><strong>Hypothèses et inconnues :</strong> les anecdotes peuvent être réduites ; la priorité est la compréhension pratique ; le format exact d'une page dépend de la mise en page.</li>
-              </ul>
+              <p class="note">Extraits.</p>
+              <p><strong>Problème en une phrase :</strong> « Les utilisateurs professionnels savent interroger l'IA, mais ne savent pas toujours lui transmettre suffisamment de contexte, structurer le travail à réaliser et vérifier ses résultats pour obtenir une aide réellement utile et fiable au quotidien. »</p>
+              <p><strong>Critères de réussite :</strong> un professionnel est capable de formuler le résultat attendu, de fournir le contexte, de faire clarifier les ambiguïtés, de comparer les solutions, de déléguer avec des critères explicites et de « vérifier les résultats à partir de preuves plutôt que de leur apparente crédibilité ».</p>
+              <p><strong>Votre correction :</strong> « Le problème à résoudre, c'est la fiche elle-même. Faire tenir sur une page la méthode en six étapes, de façon assez claire pour qu'un professionnel puisse l'appliquer dès demain. »</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">4</span><h3>Comparer</h3><code class="trigger">/s4-solutions</code></div>
-          <p class="gist">ChatGPT pèse le pour et le contre de trois solutions, et en recommande une.</p>
-          <p class="decide"><strong>Vous décidez</strong> Vous choisissez la solution : ici la recommandée, une fiche d'une page bâtie autour de la méthode en 6 étapes. Ou vous en demandez une autre.</p>
+          <p class="gist">ChatGPT compare trois fiches et recommande la A, enrichie de B et C.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous retenez sa recommandation, pas son exemple : il conseillait un exemple générique, vous gardez les écarts budgétaires du T3 de la conférence.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Réponse abrégée.</p>
-              <p><strong>Le problème de fond :</strong> « Comment transformer un contenu dense sur l'IA en une synthèse simple, fidèle, mémorable et immédiatement applicable par un débutant ? »</p>
+              <p class="note">Extraits.</p>
+              <p><strong>Le cœur du problème :</strong> « transformer six étapes conceptuelles en six actions concrètes, compréhensibles et immédiatement utilisables ».</p>
               <ul>
-                <li><strong>A. Fiche visuelle d'une page.</strong> Pour : rapide à consulter, facile à mémoriser, pratique à partager. Contre : peu de profondeur, peu d'explications.</li>
-                <li><strong>B. Notes structurées.</strong> Pour : meilleure compréhension, fidèle, réutilisable. Contre : plus longue, moins visuelle.</li>
-                <li><strong>C. Guide pratique orienté action</strong> (6 étapes, un exemple, des demandes). Pour : actionnable, transférable. Contre : moins complet sur la théorie, plus exigeant.</li>
+                <li><strong>A. La fiche méthodologique en six étapes.</strong> Pour : « Très fidèle à la conférence. » Contre : « Peut ressembler à une simple liste de tâches. »</li>
+                <li><strong>B. Le parcours visuel de délégation.</strong> Pour : « Rend la logique globale immédiatement visible. » Contre : « Moins d'espace pour expliquer les consignes. »</li>
+                <li><strong>C. La fiche pratique avec un exemple fil rouge.</strong> Pour : « Très concrète et pédagogique. » Contre : « Prend davantage de place. »</li>
               </ul>
-              <p><strong>Recommandation :</strong> A, enrichie de l'élément pratique de C.</p>
+              <p><strong>Recommandation :</strong> « Solution A enrichie d'éléments des solutions B et C. » Puis une question : quel exemple fil rouge ? « Mon conseil : D », un exemple volontairement générique.</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="placeholder">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">5</span><h3>Planifier</h3><code class="trigger">/s5-plan</code></div>
-          <p class="gist">ChatGPT écrit le plan : portée, phases, vérifications, première action.</p>
-          <p class="decide"><strong>Vous décidez</strong> Vous approuvez le plan avant que quoi que ce soit ne soit produit.</p>
+          <p class="gist">ChatGPT planifie cinq phases, chacune avec son test, et leurs risques.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous approuvez le plan, avec une modification : la fiche livrée ici, en texte, sans mise en page ni PDF.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Cette étape manquait dans la conversation d'origine. Sa réponse réelle sera ajoutée ici.</p>
+              <p class="note">Extraits.</p>
+              <ol>
+                <li>Structurer le contenu. Test : « les six étapes sont-elles compréhensibles sans consulter la présentation originale ? »</li>
+                <li>Construire l'exemple fil rouge. Test : « chaque étape doit produire un résultat identifiable qui permet de passer à la suivante ».</li>
+                <li>Concevoir la fiche. Test : « le document tient sur une page et reste lisible à l'écran et à l'impression ».</li>
+                <li>Vérifier le contenu : fidélité, ordre des étapes, cohérence des consignes, preuves.</li>
+                <li>Finaliser et livrer, dont « Produire une version PDF imprimable. »</li>
+              </ol>
+              <p><strong>Un risque :</strong> « Trop de contenu pour une page ». La parade : « Limiter chaque étape à trois éléments courts. »</p>
+              <p><strong>Première action :</strong> « Commencer par rédiger le contenu éditorial des six étapes avant de travailler le graphisme. »</p>
             </div>
           </details>
         </li>
 
-        <li class="walk-step" data-source="earlier-run">
+        <li class="walk-step" data-source="run">
           <div class="walk-head"><span class="n" aria-hidden="true">6</span><h3>Mettre en œuvre et vérifier</h3><code class="trigger">/s6-implement</code></div>
-          <p class="gist">ChatGPT rédige la fiche et la vérifie : liste de vérification et cas limites.</p>
-          <p class="decide"><strong>Vous décidez</strong> Vous examinez les preuves et les doutes avant d'utiliser le résultat.</p>
+          <p class="gist">ChatGPT rédige la fiche, la valide et signale lui-même un doute.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous examinez sa grille et son doute : la fiche tient-elle vraiment sur une page A4 ? C'est à vous de le vérifier avant de l'utiliser.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Réponse abrégée.</p>
-              <p><strong>Démarche :</strong> comprendre, réaliser, valider, résumer.</p>
-              <p><strong>Vérification :</strong> les 4 catégories d'IA ✓ ; l'IA n'apprend pas toujours ✓ ; les 3 étapes d'entraînement ✓ ; entraînement et inférence ✓ ; hallucinations ✓ ; contexte ✓ ; les 6 étapes dans l'ordre ✓ ; niveaux de délégation ✓ ; responsabilité humaine ✓.</p>
-              <p><strong>Cas limites vérifiés :</strong> tâche simple, ambiguë, complexe, à risque, données manquantes (« l'IA doit signaler les inconnues au lieu d'inventer »), résultat automatisé.</p>
-              <p><strong>Exemple ajouté :</strong> « Explique les écarts du T3. » devient « Analyse les écarts entre le budget et les résultats réels du troisième trimestre… signale les informations manquantes… Ne conclus pas sur des causes non démontrées. »</p>
-              <p><strong>Principe final :</strong> « Transmettez votre compréhension. Obtenez des résultats. » La responsabilité finale reste humaine.</p>
+              <p class="note">Extraits de la fiche livrée.</p>
+              <p><strong>« Diriger l'IA en 6 étapes » :</strong> pour chaque étape, ce que vous faites et ce que vous demandez à l'IA. Étape 2 : « Avant de commencer, quelles questions dois-tu me poser ? » Étape 6 : « Pour chaque résultat, indique la source et le calcul. Signale tes doutes et tes limites. »</p>
+              <p><strong>L'exemple du T3 :</strong> « Exécuter et vérifier : produire les explications, documenter les sources et recalculer soi-même les trois plus grands écarts. »</p>
+              <p><strong>À retenir :</strong> « Déléguer le travail ne transfère pas la responsabilité. Vous dirigez, l'IA contribue, vous validez. »</p>
+              <p><strong>Validation :</strong> six étapes fidèles à la conférence, ordre respecté, une consigne par étape, exemple budgétaire intégré, preuves et responsabilité humaine : « Validé ».</p>
+              <p><strong>Le doute signalé :</strong> « La pagination physique reste à vérifier dans un logiciel de traitement de texte. »</p>
             </div>
           </details>
         </li>

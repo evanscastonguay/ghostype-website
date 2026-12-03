@@ -45,16 +45,19 @@ const WALKTHROUGHS = [
     headline: 'Six étapes. Une vraie tâche.',
     decide: 'Vous décidez',
     install: 'Ajouter à Chrome',
-    decisions: ['format', 'détail', 'public', 'langue', 'exemples'],
+    // The six step-2 questions of the run (ticket #95).
+    decisions: ['objectif', 'public', 'méthode', 'technique', 'supervision', 'format'],
     pitch: [/gratuite/, /Chrome/, /déjà installées/, /tous les forfaits ChatGPT, même le gratuit/,
       /forfaits Business, Enterprise, Healthcare et Edu/, /Réponds en français/],
-    description: /extraits abrégés d'une vraie conversation/,
-    // The note shown while the content is a placeholder (ticket #95 removes it).
-    placeholderNote: [/extraits abrégés d'une vraie conversation/, /étapes 1 et 5/, /l'étape 6 est venue avant l'étape 4/],
-    missingAnswer: /Cette étape manquait/,
-    // Step 2: the questions are translated, question 5 was left blank and asked again in French.
-    clarify: [/traduit de l'anglais/, /sans réponse/, /en français/, /A\) concepts uniquement B\) exemples représentatifs C\) méthode complète D\) pratique et actionnable/],
-    check: [/liste de vérification/, /cas limites/],
+    description: /une vraie conversation ChatGPT/,
+    // The note above the steps: one real conversation, quoted in excerpts, and a link to all of it.
+    runNote: [/vraie conversation/, /extraits/],
+    transcriptLink: 'Lire la conversation complète',
+    // Step 2: the six questions, and the answer typed before /s3-define.
+    clarify: [/Quel est l'objectif principal de la fiche/, /Quel format final/],
+    answer: '1B 2C 3C 4A 5B 6B',
+    // Step 6: the run's own validation and the doubt it flagged.
+    check: [/valide/, /doute/],
     loop: { pause: "Mettre l'animation en pause", play: "Lire l'animation" }
   },
   {
@@ -62,14 +65,15 @@ const WALKTHROUGHS = [
     headline: 'Six steps. One real task.',
     decide: 'You decide',
     install: 'Add to Chrome',
-    decisions: ['format', 'detail', 'audience', 'language', 'examples'],
+    decisions: ['goal', 'audience', 'method', 'technical', 'oversight', 'format'],
     pitch: [/free/i, /Chrome/, /already installed/, /every ChatGPT plan, including the free one/,
       /Business, Enterprise, Healthcare and Edu plans/, /in your language/],
-    description: /abridged excerpts of a real conversation/,
-    placeholderNote: [/abridged excerpts of a real conversation/, /Steps 1 and 5/, /step 6 came before step 4/],
-    missingAnswer: /This step was missing/,
-    clarify: [/left blank/, /in French/, /A\) concepts uniquement B\) exemples représentatifs C\) méthode complète D\) pratique et actionnable/],
-    check: [/validation checklist/, /edge cases/],
+    description: /one real ChatGPT conversation/,
+    runNote: [/real conversation/, /in French/, /translated excerpts/],
+    transcriptLink: 'Read the full conversation (French)',
+    clarify: [/What is the sheet's main goal/, /What final format/],
+    answer: '1B 2C 3C 4A 5B 6B',
+    check: [/validates/, /doubt/],
     loop: { pause: 'Pause the animation', play: 'Play the animation' }
   }
 ];

@@ -111,8 +111,9 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
 .silent { padding: 36px 0; }
 .silent-decisions { margin: 0 auto; max-width: 860px; text-align: center; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.4; }
 .walk { padding-top: 56px; padding-bottom: 32px; }
-/* Shown while the steps are placeholder excerpts (ticket #95 removes the note). */
-.placeholder-note { margin: -8px auto 32px; max-width: 760px; text-align: center; font-size: .95rem; color: var(--muted); font-style: italic; }
+/* Above the steps: where the conversation comes from, and the link to all of it. */
+.run-note { margin: -8px auto 32px; max-width: 760px; text-align: center; font-size: .95rem; color: var(--muted); }
+.run-note a { font-weight: 600; white-space: nowrap; }
 .walk-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; }
 .walk-step { position: relative; padding: 0 0 44px 60px; }
 /* The timeline: a line joining the step numbers. */
