@@ -53,7 +53,7 @@ const WALKTHROUGHS = [
     placeholderNote: [/extraits abrégés d'une vraie conversation/, /étapes 1 et 5/, /l'étape 6 est venue avant l'étape 4/],
     missingAnswer: /Cette étape manquait/,
     // Step 2: the questions are translated, question 5 was left blank and asked again in French.
-    clarify: [/traduit de l'anglais/, /sans réponse/, /en français/, /A\) concepts only B\) exemples représentatifs C\) méthode complète D\) pratique et actionnable/],
+    clarify: [/traduit de l'anglais/, /sans réponse/, /en français/, /A\) concepts uniquement B\) exemples représentatifs C\) méthode complète D\) pratique et actionnable/],
     check: [/liste de vérification/, /cas limites/],
     loop: { pause: "Mettre l'animation en pause", play: "Lire l'animation" }
   },
@@ -68,7 +68,7 @@ const WALKTHROUGHS = [
     description: /abridged excerpts of a real conversation/,
     placeholderNote: [/abridged excerpts of a real conversation/, /Steps 1 and 5/, /step 6 came before step 4/],
     missingAnswer: /This step was missing/,
-    clarify: [/left blank/, /in French/, /A\) concepts only B\) exemples représentatifs C\) méthode complète D\) pratique et actionnable/],
+    clarify: [/left blank/, /in French/, /A\) concepts uniquement B\) exemples représentatifs C\) méthode complète D\) pratique et actionnable/],
     check: [/validation checklist/, /edge cases/],
     loop: { pause: 'Pause the animation', play: 'Play the animation' }
   }
