@@ -1,12 +1,11 @@
 // @ts-check
 // Checks that apply to every page. Add new pages to PAGES.
 const { test, expect } = require('@playwright/test');
-const { offline } = require('./helpers');
+const { offline, LISTING, WALKTHROUGHS } = require('./helpers');
 
 const STORE = 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa';
 const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|doubleclick|youtube|youtube-nocookie|ytimg|ggpht)\.[a-z.]+$/;
 
-const LISTING = 'https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa';
 const SITE_INSTALL = { text: 'Add to Chrome', href: STORE };
 
 /**
@@ -23,8 +22,9 @@ const PAGES = [
   { path: '/', wording: 'body', prose: 'main', install: SITE_INSTALL, talk: false },
   { path: '/tutorial', wording: 'body', prose: '.chapter-text', install: SITE_INSTALL, talk: false },
   { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null, install: SITE_INSTALL, talk: false },
-  { path: '/exemple', wording: 'body', prose: 'main', install: { text: 'Ajouter à Chrome', href: `${LISTING}?utm_source=talk&utm_campaign=fr` }, talk: true },
-  { path: '/example', wording: 'body', prose: 'main', install: { text: 'Add to Chrome', href: `${LISTING}?utm_source=talk&utm_campaign=en` }, talk: true }
+  ...WALKTHROUGHS.map(w => ({
+    path: w.path, wording: 'body', prose: 'main', install: { text: w.install, href: `${LISTING}?utm_source=talk&utm_campaign=${w.lang}` }, talk: true
+  }))
 ];
 
 /** An element's HTML with the whitespace between tags dropped. */

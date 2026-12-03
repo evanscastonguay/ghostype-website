@@ -77,3 +77,12 @@ test('the three step pictures are legible at this screen size', async ({ page })
     expect(await shownTextPx(picture), `UI text size in ${await picture.getAttribute('src')}`).toBeGreaterThanOrEqual(10);
   }
 });
+
+test('/ links to the Walkthrough with "See an example"', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('main').getByRole('link', { name: /See an example/ });
+  await expect(link).toHaveCount(1);
+  await link.click();
+  await expect(page).toHaveURL(/\/example$/);
+  await expect(page.locator('.walk-step')).toHaveCount(6);
+});

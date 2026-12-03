@@ -142,3 +142,12 @@ test('an "Also in Ghostype" note mentions the message navigation buttons', async
   await expect(note).toContainText('Also in Ghostype');
   await expect(note).toContainText(/buttons .* jump between your messages/);
 });
+
+test('/tutorial links to the Walkthrough with "See an example"', async ({ page }) => {
+  await page.goto('/tutorial');
+  const link = page.locator('main').getByRole('link', { name: /See an example/ });
+  await expect(link).toHaveCount(1);
+  await link.click();
+  await expect(page).toHaveURL(/\/example$/);
+  await expect(page.locator('.walk-step')).toHaveCount(6);
+});

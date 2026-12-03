@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Exemple : les six étapes dans ChatGPT, avec Ghostype</title>
-  <meta name="description" content="Une vraie conversation ChatGPT qui applique les six étapes, de /s1-explore à /s6-implement, pour résumer une présentation en une page. À chaque étape, vous décidez.">
+  <title>Exemple : les six étapes dans ChatGPT, avec Ghostype</title>
+  <meta name="description" content="Les six étapes, de /s1-explore à /s6-implement, appliquées dans ChatGPT à une vraie tâche : résumer une présentation en une page. Pour l'instant, des extraits abrégés d'une vraie conversation. À chaque étape, vous décidez.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="alternate" hreflang="en" href="https://docs.ghostype.ca/example">
@@ -14,7 +14,7 @@
 <body>
   <!-- Shared header, without its "Add to Chrome" button: a Walkthrough has exactly one install
        button, tagged for the talk (tests/site.spec.js checks it). -->
-  <header class="site-header">
+  <header class="site-header" lang="en">
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
       <nav aria-label="Site">
@@ -26,12 +26,12 @@
   <main class="walkthrough">
     <section class="hero wrap">
       <p class="lang-switch"><a href="example" hreflang="en" lang="en">English</a></p>
-      <h1>Six étapes. Une vraie conversation.</h1>
+      <h1>Six étapes. Une vraie tâche.</h1>
       <p class="sub">Les six <dfn>Quickprompts</dfn> de Ghostype, des demandes déjà rédigées, appliqués dans ChatGPT à une tâche : résumer une présentation en une page.</p>
       <!-- Silent loop (assets/loops.js), the same clip as the home page. -->
       <figure class="loop hero-media">
         <video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32"
-               aria-label="On tape /rew dans ChatGPT, une suggestion grise le complète en /rewrite ; la touche Tab remplit la zone de message avec la demande complète">
+               aria-label="On tape /rew dans ChatGPT, une suggestion grise le complète en /rewrite ; la touche Tab remplit la zone de message avec la demande complète">
           <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
           <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'>
         </video>
@@ -53,10 +53,12 @@
     -->
     <section class="walk wrap">
       <h2 class="center">La conversation, étape par étape</h2>
+      <!-- Placeholder note: ticket #95 deletes this paragraph when the complete run arrives. -->
+      <p class="placeholder-note">Ce sont des extraits abrégés d'une vraie conversation. Les étapes 1 et 5 seront ajoutées à partir d'une conversation complète. Dans la conversation d'origine, l'étape 6 est venue avant l'étape 4.</p>
       <ol class="walk-steps">
         <li class="walk-step" data-source="placeholder">
           <div class="walk-head"><span class="n" aria-hidden="true">1</span><h3>Explorer</h3><code class="trigger">/s1-explore</code></div>
-          <p class="gist">ChatGPT décrit ce que contient la présentation : son but, sa structure, ses idées clés.</p>
+          <p class="gist">ChatGPT décrit la présentation : son but, sa structure, ses idées clés.</p>
           <p class="decide"><strong>Vous décidez</strong> Vous confirmez ce qu'il a compris, ou vous le corrigez.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
@@ -73,21 +75,22 @@
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
             <div class="answer-body">
-              <p class="note">Réponse abrégée.</p>
+              <p class="note">Réponse abrégée. Texte traduit de l'anglais.</p>
               <ol>
                 <li>Quel résultat final ? A) Résumé exécutif B) Notes structurées C) Guide d'étude <strong>D) Fiche d'une page</strong> E) Tout cela</li>
                 <li>Combien d'information garder ? A) Ultra concis <strong>B) Concis mais complet</strong> C) Extraction détaillée D) À vous de choisir</li>
                 <li>Pour quel public ? <strong>A) Grand public, peu de connaissances en IA</strong> B) Professionnels C) Technique D) Direction E) Mixte</li>
                 <li>Quelle langue ? A) Anglais <strong>B) Français</strong> C) Bilingue</li>
-                <li>Que faire des exemples, des anecdotes et de la méthode en six étapes ? A) Concepts seulement B) Exemples les plus représentatifs C) Exemples et méthode complète D) Méthodes pratiques et demandes réutilisables</li>
+                <li>Que faire des exemples, des anecdotes et de la méthode en six étapes ? A) Concepts seulement B) Exemples les plus représentatifs C) Exemples et méthode complète D) Méthodes pratiques et demandes réutilisables <em>(sans réponse)</em></li>
               </ol>
+              <p>La question 5 est restée sans réponse. ChatGPT l'a reposée, en français : « A) concepts only B) exemples représentatifs C) méthode complète D) pratique et actionnable ».</p>
             </div>
           </details>
         </li>
 
         <li class="walk-step" data-source="earlier-run">
           <div class="walk-head"><span class="n" aria-hidden="true">3</span><h3>Définir</h3><code class="trigger">/s3-define</code></div>
-          <p class="gist">ChatGPT énonce le problème en une phrase, avec ses contraintes et ses critères de réussite.</p>
+          <p class="gist">ChatGPT énonce le problème, ses contraintes et ses critères de réussite.</p>
           <p class="decide"><strong>Vous décidez</strong> Vous vérifiez l'énoncé et les critères avant tout travail, et vous les corrigez au besoin.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
@@ -106,7 +109,7 @@
 
         <li class="walk-step" data-source="earlier-run">
           <div class="walk-head"><span class="n" aria-hidden="true">4</span><h3>Comparer</h3><code class="trigger">/s4-solutions</code></div>
-          <p class="gist">ChatGPT propose trois solutions, avec leurs forces et leurs limites, et en recommande une.</p>
+          <p class="gist">ChatGPT pèse le pour et le contre de trois solutions, et en recommande une.</p>
           <p class="decide"><strong>Vous décidez</strong> Vous choisissez la solution : ici la recommandée, une fiche d'une page bâtie autour de la méthode en 6 étapes. Ou vous en demandez une autre.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
@@ -125,7 +128,7 @@
 
         <li class="walk-step" data-source="placeholder">
           <div class="walk-head"><span class="n" aria-hidden="true">5</span><h3>Planifier</h3><code class="trigger">/s5-plan</code></div>
-          <p class="gist">ChatGPT écrit le plan : la portée, les phases, les vérifications et la première action.</p>
+          <p class="gist">ChatGPT écrit le plan : portée, phases, vérifications, première action.</p>
           <p class="decide"><strong>Vous décidez</strong> Vous approuvez le plan avant que quoi que ce soit ne soit produit.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
@@ -137,7 +140,7 @@
 
         <li class="walk-step" data-source="earlier-run">
           <div class="walk-head"><span class="n" aria-hidden="true">6</span><h3>Mettre en œuvre et vérifier</h3><code class="trigger">/s6-implement</code></div>
-          <p class="gist">ChatGPT rédige la fiche, puis la vérifie point par point contre la présentation.</p>
+          <p class="gist">ChatGPT rédige la fiche et la vérifie : liste de vérification et cas limites.</p>
           <p class="decide"><strong>Vous décidez</strong> Vous examinez les preuves et les doutes avant d'utiliser le résultat.</p>
           <details class="answer">
             <summary>Voir la réponse de ChatGPT</summary>
@@ -160,7 +163,7 @@
         <ul class="pitch-points">
           <li>Une extension Chrome <strong>gratuite</strong>.</li>
           <li>Les six étapes sont <strong>déjà installées</strong> : tapez <code>/s1-explore</code> à <code>/s6-implement</code>.</li>
-          <li>Ça marche avec <strong>tous les forfaits ChatGPT, même le gratuit</strong>. Les <dfn>Skills</dfn> de ChatGPT, des instructions réutilisables, sont réservés aux forfaits Business, Enterprise et Edu.</li>
+          <li>Ça marche avec <strong>tous les forfaits ChatGPT, même le gratuit</strong>. Les <dfn>Skills</dfn> de ChatGPT, des instructions réutilisables, sont réservés aux forfaits Business, Enterprise, Healthcare et Edu.</li>
           <li>Les demandes sont en anglais. Écrivez « Réponds en français » et ChatGPT vous répond en français.</li>
         </ul>
         <a class="cta" href="https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=talk&amp;utm_campaign=fr">Ajouter à Chrome</a>
@@ -169,7 +172,7 @@
   </main>
 
   <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
-  <footer class="site-footer">
+  <footer class="site-footer" lang="en">
     <div class="wrap">
       <span>© 2026 Ghostype · Not affiliated with OpenAI or Anthropic.</span>
       <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>

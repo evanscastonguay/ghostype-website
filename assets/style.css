@@ -5,6 +5,8 @@
   --muted: #5d6370;
   --line: #e6e8ec;
   --soft: #f5f7f8;
+  --mint: #e8f6f1;      /* green tint: Trigger chips and "You decide" callouts */
+  --mint-edge: #bfe6d8;
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 17px/1.55 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #fff; }
@@ -109,6 +111,8 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
 .silent { padding: 36px 0; }
 .silent-decisions { margin: 0 auto; max-width: 860px; text-align: center; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.4; }
 .walk { padding-top: 56px; padding-bottom: 32px; }
+/* Shown while the steps are placeholder excerpts (ticket #95 removes the note). */
+.placeholder-note { margin: -8px auto 32px; max-width: 760px; text-align: center; font-size: .95rem; color: var(--muted); font-style: italic; }
 .walk-steps { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; }
 .walk-step { position: relative; padding: 0 0 44px 60px; }
 /* The timeline: a line joining the step numbers. */
@@ -117,9 +121,9 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
 .walk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; }
 .walk-head .n { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: 1.1rem; }
 .walk-head h3 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.7rem); line-height: 40px; }
-.trigger { font-size: 1.05rem; font-weight: 600; color: var(--gd); background: #e8f6f1; border-color: #bfe6d8; border-radius: 999px; padding: 3px 14px; }
+.trigger { font-size: 1.05rem; font-weight: 600; color: var(--gd); background: var(--mint); border-color: var(--mint-edge); border-radius: 999px; padding: 3px 14px; }
 .gist { margin: 0 0 14px; color: var(--muted); }
-.decide { margin: 0 0 12px; padding: 16px 20px; border-left: 5px solid var(--g); border-radius: 10px; background: #e8f6f1; font-size: 1.15rem; line-height: 1.45; }
+.decide { margin: 0 0 12px; padding: 16px 20px; border-left: 5px solid var(--g); border-radius: 10px; background: var(--mint); font-size: 1.15rem; line-height: 1.45; }
 .decide strong { display: block; margin-bottom: 2px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gd); }
 .answer summary { cursor: pointer; color: var(--gd); font-weight: 600; font-size: .95rem; width: fit-content; }
 .answer summary:hover, .answer summary:focus-visible { text-decoration: underline; }

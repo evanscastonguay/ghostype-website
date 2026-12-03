@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { currentTime } = require('./helpers');
+const { currentTime, WALKTHROUGHS } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const KB = 1024;
@@ -11,13 +11,11 @@ const LOOP_BUDGET = 400 * KB; // per loop file, and per page for the one encodin
 const POSTER_BUDGET = 60 * KB;
 
 // Where the loops go. The other Tutorial steps keep their screenshots.
-const LOOPS = { '/': ['.hero'], '/tutorial': ['#what', '#triggers', '#organise'], '/exemple': ['.hero'], '/example': ['.hero'] };
-// The pause control speaks the page's language.
-const LABELS = {
-  en: { pause: 'Pause the animation', play: 'Play the animation' },
-  fr: { pause: "Mettre l'animation en pause", play: "Lire l'animation" }
-};
-const labels = pagePath => LABELS[pagePath === '/exemple' ? 'fr' : 'en'];
+const LOOPS = { '/': ['.hero'], '/tutorial': ['#what', '#triggers', '#organise'] };
+for (const w of WALKTHROUGHS) LOOPS[w.path] = ['.hero'];
+// The pause control speaks the page's language: English, or the Walkthrough's own.
+const ENGLISH_LABELS = { pause: 'Pause the animation', play: 'Play the animation' };
+const labels = pagePath => WALKTHROUGHS.find(w => w.path === pagePath)?.loop ?? ENGLISH_LABELS;
 const STILLS = ['#create', '#skills'];
 
 /** Records the loop files (.mp4) the page fetches. */
@@ -93,8 +91,7 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
     expect([...fetched].every(u => u.endsWith('.av1.mp4')), [...fetched].join(', ')).toBe(true);
     const sources = await page.locator('.loop video').evaluateAll(vs => vs.map(v => new URL(/** @type {HTMLVideoElement} */ (v).currentSrc).pathname));
     expect([...fetched].sort()).toEqual([...new Set(sources)].sort());
-    const perPageBudget = places.length === 1 ? LOOP_BUDGET : places.length * LOOP_BUDGET;
-    expect([...fetched].reduce((sum, u) => sum + bytes(u), 0)).toBeLessThanOrEqual(perPageBudget);
+    expect([...fetched].reduce((sum, u) => sum + bytes(u), 0)).toBeLessThanOrEqual(places.length * LOOP_BUDGET);
   });
 }
 
