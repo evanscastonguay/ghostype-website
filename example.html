@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Example: the six steps in ChatGPT, with Ghostype</title>
-  <meta name="description" content="A real ChatGPT conversation that applies the six steps, /s1-explore to /s6-implement, to summarise a presentation on one page. At each step, you decide.">
+  <meta name="description" content="The six steps, /s1-explore to /s6-implement, applied in ChatGPT to one real task: summarising a presentation on one page. For now, abridged excerpts of a real conversation. At each step, you decide.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="alternate" hreflang="fr" href="https://docs.ghostype.ca/exemple">
@@ -26,7 +26,7 @@
   <main class="walkthrough">
     <section class="hero wrap">
       <p class="lang-switch"><a href="exemple" hreflang="fr" lang="fr">Français</a></p>
-      <h1>Six steps. One real conversation.</h1>
+      <h1>Six steps. One real task.</h1>
       <p class="sub">Ghostype's six <dfn>Quickprompts</dfn>, requests already written for you, applied in ChatGPT to one task: summarising a presentation on one page.</p>
       <!-- Silent loop (assets/loops.js), the same clip as the home page. -->
       <figure class="loop hero-media">
@@ -53,10 +53,12 @@
     -->
     <section class="walk wrap">
       <h2 class="center">The conversation, step by step</h2>
+      <!-- Placeholder note: ticket #95 deletes this paragraph when the complete run arrives. -->
+      <p class="placeholder-note">These are abridged excerpts of a real conversation. Steps 1 and 5 will be added from a complete run. In the original conversation, step 6 came before step 4.</p>
       <ol class="walk-steps">
         <li class="walk-step" data-source="placeholder">
           <div class="walk-head"><span class="n" aria-hidden="true">1</span><h3>Explore</h3><code class="trigger">/s1-explore</code></div>
-          <p class="gist">ChatGPT describes what the presentation contains: its purpose, its structure, its key ideas.</p>
+          <p class="gist">ChatGPT describes the presentation: its purpose, structure and key ideas.</p>
           <p class="decide"><strong>You decide</strong> You confirm what it understood, or you correct it.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
@@ -79,15 +81,16 @@
                 <li>How much information should I retain? A) Ultra concise <strong>B) Concise but complete</strong> C) Detailed extraction D) You choose</li>
                 <li>Who is the intended audience? <strong>A) General audience with little AI knowledge</strong> B) Professionals C) Technical D) Management E) Mixed</li>
                 <li>What language? A) English <strong>B) French</strong> C) Bilingual</li>
-                <li>How should I handle examples, anecdotes and the six-step framework? A) Concepts only B) Most representative examples C) Preserve examples and the six-step framework D) Prioritise actionable methods and reusable prompts</li>
+                <li>How should I handle examples, anecdotes and the six-step framework? A) Concepts only B) Most representative examples C) Preserve examples and the six-step framework D) Prioritise actionable methods and reusable prompts <em>(left blank)</em></li>
               </ol>
+              <p>Question 5 was left blank. ChatGPT asked it again, in French: “<span lang="fr">A) concepts only B) exemples représentatifs C) méthode complète D) pratique et actionnable</span>” (concepts only, representative examples, the complete method, practical and actionable).</p>
             </div>
           </details>
         </li>
 
         <li class="walk-step" data-source="earlier-run">
           <div class="walk-head"><span class="n" aria-hidden="true">3</span><h3>Define</h3><code class="trigger">/s3-define</code></div>
-          <p class="gist">ChatGPT states the problem in one sentence, with its constraints and its success criteria.</p>
+          <p class="gist">ChatGPT states the problem, its constraints and its success criteria.</p>
           <p class="decide"><strong>You decide</strong> You check the statement and the criteria before any work starts, and correct them if needed.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
@@ -106,7 +109,7 @@
 
         <li class="walk-step" data-source="earlier-run">
           <div class="walk-head"><span class="n" aria-hidden="true">4</span><h3>Compare</h3><code class="trigger">/s4-solutions</code></div>
-          <p class="gist">ChatGPT offers three solutions, with their strengths and limits, and recommends one.</p>
+          <p class="gist">ChatGPT weighs the pros and cons of three solutions, and recommends one.</p>
           <p class="decide"><strong>You decide</strong> You choose the solution: here the recommended one, a one-page sheet built around the 6-step method. Or you ask for another.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
@@ -125,7 +128,7 @@
 
         <li class="walk-step" data-source="placeholder">
           <div class="walk-head"><span class="n" aria-hidden="true">5</span><h3>Plan</h3><code class="trigger">/s5-plan</code></div>
-          <p class="gist">ChatGPT writes the plan: the scope, the phases, the checks and the first action.</p>
+          <p class="gist">ChatGPT writes the plan: scope, phases, checks, first action.</p>
           <p class="decide"><strong>You decide</strong> You approve the plan before anything is produced.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
@@ -137,7 +140,7 @@
 
         <li class="walk-step" data-source="earlier-run">
           <div class="walk-head"><span class="n" aria-hidden="true">6</span><h3>Implement and verify</h3><code class="trigger">/s6-implement</code></div>
-          <p class="gist">ChatGPT writes the sheet, then checks it point by point against the presentation.</p>
+          <p class="gist">ChatGPT writes the sheet and checks it: a validation checklist and edge cases.</p>
           <p class="decide"><strong>You decide</strong> You examine the evidence and the doubts before using the result.</p>
           <details class="answer">
             <summary>See ChatGPT's answer</summary>
@@ -160,7 +163,7 @@
         <ul class="pitch-points">
           <li>A <strong>free</strong> Chrome extension.</li>
           <li>The six steps are <strong>already installed</strong>: type <code>/s1-explore</code> to <code>/s6-implement</code>.</li>
-          <li>It works on <strong>every ChatGPT plan, including the free one</strong>. ChatGPT's own <dfn>Skills</dfn>, reusable instructions, come only with the Business, Enterprise and Edu plans.</li>
+          <li>It works on <strong>every ChatGPT plan, including the free one</strong>. ChatGPT's own <dfn>Skills</dfn>, reusable instructions, come only with the Business, Enterprise, Healthcare and Edu plans.</li>
           <li>The requests are in English. Ask ChatGPT to answer in your language, and it will.</li>
         </ul>
         <a class="cta" href="https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=talk&amp;utm_campaign=en">Add to Chrome</a>

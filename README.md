@@ -41,10 +41,10 @@ The **Walkthrough** shows one real ChatGPT conversation that applies the six Def
 
 - **Top:** the headline, the `loop-tab` silent loop (a Trigger turning into the full request), then one line listing the decisions the AI would otherwise have made silently (from the step-2 questions).
 - **Steps:** each `.walk-step` holds its name and Trigger chip (`.trigger`), a 1–2 line summary (`.gist`), the "Vous décidez" / "You decide" callout (`.decide`), and ChatGPT's full answer, folded in `<details class="answer">`.
-- **Pitch:** free, Chrome, the six steps preinstalled, every ChatGPT plan, answers in your language. ChatGPT's own Skills come only with the Business, Enterprise and Edu plans ([OpenAI Help: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)); recheck that before changing the line.
+- **Pitch:** free, Chrome, the six steps preinstalled, every ChatGPT plan, answers in your language. ChatGPT's own Skills come only with the Business, Enterprise, Healthcare and Edu plans ([OpenAI Help: Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)); recheck that before changing the line.
 - **One install button:** the page's only store link, `…?utm_source=talk&utm_campaign=fr` (or `en`), so the Chrome Web Store dashboard counts installs from the talk. The header is the shared one without its "Add to Chrome" button.
-- **Placeholder content:** until Evans's complete run arrives, steps 2, 3, 4 and 6 (`data-source="earlier-run"`) are abridged excerpts of an earlier, partial real run, and steps 1 and 5 (`data-source="placeholder"`) describe the step and say their answer is missing. Never put invented ChatGPT output on these pages.
-- The French page uses no-break spaces inside « » and before : ; ? so a line never starts with punctuation.
+- **Placeholder content:** until Evans's complete run arrives, steps 2, 3, 4 and 6 (`data-source="earlier-run"`) are abridged excerpts of an earlier, partial real run, and steps 1 and 5 (`data-source="placeholder"`) describe the step and say their answer is missing. Never put invented ChatGPT output on these pages. While this lasts, the headline promises "one real task", not one conversation, and a `<p class="placeholder-note">` above the steps says the steps are excerpts, that 1 and 5 are missing and that step 6 ran before step 4. Ticket #95 replaces the content and removes that note (and its test in `tests/walkthrough.spec.js`, and the `placeholderNote` entries in `tests/helpers.js`).
+- The French page uses no-break spaces inside « » and before : ; ? so a line never starts with punctuation, in its text, `<title>` and attributes (a test checks the whole page). The shared header and footer stay in English and carry `lang="en"` there.
 - `assets/loops.js` labels the loop's pause button in French on pages with `<html lang="fr">`.
 
 ## Silent loops
@@ -89,7 +89,7 @@ npm test
 - `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`, `/exemple` serves `exemple.html`). Run `npm run serve` to browse it at http://localhost:4173.
 - `playwright.config.js` starts that server and defines the desktop and phone projects.
 - `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`, `walkthrough`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops).
-- `tests/helpers.js` holds the few helpers the specs share: the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
+- `tests/helpers.js` holds the few helpers the specs share: the store `LISTING` address, `WALKTHROUGHS` (the Walkthrough pages and their per-language wording, the one list of them), the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
 - `.github/workflows/site-checks.yml` runs the tests on every push and pull request.
 
 `package.json` holds development tools only; the site never loads anything from `node_modules`.
