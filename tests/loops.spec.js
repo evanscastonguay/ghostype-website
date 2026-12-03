@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { currentTime } = require('./helpers');
+const { currentTime, WALKTHROUGHS } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const KB = 1024;
@@ -12,6 +12,10 @@ const POSTER_BUDGET = 60 * KB;
 
 // Where the loops go. The other Tutorial steps keep their screenshots.
 const LOOPS = { '/': ['.hero'], '/tutorial': ['#what', '#triggers', '#organise'] };
+for (const w of WALKTHROUGHS) LOOPS[w.path] = ['.hero'];
+// The pause control speaks the page's language: English, or the Walkthrough's own.
+const ENGLISH_LABELS = { pause: 'Pause the animation', play: 'Play the animation' };
+const labels = pagePath => WALKTHROUGHS.find(w => w.path === pagePath)?.loop ?? ENGLISH_LABELS;
 const STILLS = ['#create', '#skills'];
 
 /** Records the loop files (.mp4) the page fetches. */
@@ -44,12 +48,12 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
       await loop.scrollIntoViewIfNeeded();
       const video = loop.locator('video');
       await expect(video).toHaveJSProperty('paused', false);
-      await loop.getByRole('button', { name: 'Pause the animation' }).click();
+      await loop.getByRole('button', { name: labels(pagePath).pause }).click();
       await expect(video).toHaveJSProperty('paused', true);
       const at = await currentTime(video);
       await page.waitForTimeout(400);
       expect(await currentTime(video)).toBe(at);
-      await loop.getByRole('button', { name: 'Play the animation' }).click();
+      await loop.getByRole('button', { name: labels(pagePath).play }).click();
       await expect(video).toHaveJSProperty('paused', false);
     });
   }
@@ -87,8 +91,7 @@ for (const [pagePath, places] of Object.entries(LOOPS)) {
     expect([...fetched].every(u => u.endsWith('.av1.mp4')), [...fetched].join(', ')).toBe(true);
     const sources = await page.locator('.loop video').evaluateAll(vs => vs.map(v => new URL(/** @type {HTMLVideoElement} */ (v).currentSrc).pathname));
     expect([...fetched].sort()).toEqual([...new Set(sources)].sort());
-    const perPageBudget = pagePath === '/' ? LOOP_BUDGET : places.length * LOOP_BUDGET;
-    expect([...fetched].reduce((sum, u) => sum + bytes(u), 0)).toBeLessThanOrEqual(perPageBudget);
+    expect([...fetched].reduce((sum, u) => sum + bytes(u), 0)).toBeLessThanOrEqual(places.length * LOOP_BUDGET);
   });
 }
 

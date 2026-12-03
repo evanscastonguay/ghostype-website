@@ -1,5 +1,5 @@
 // Tiny static server for the tests. Serves the repo root the way GitHub Pages does:
-// "/" -> index.html, "/tutorial" -> tutorial.html, any other path as a file, else 404.
+// "/" -> index.html, "/tutorial" -> tutorial.html (likewise /exemple, /example), any other path as a file, else 404.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

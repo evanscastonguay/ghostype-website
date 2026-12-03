@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exemple : les six étapes dans ChatGPT, avec Ghostype</title>
+  <meta name="description" content="Les six étapes, de /s1-explore à /s6-implement, appliquées dans ChatGPT à une vraie tâche : résumer une présentation en une page. Pour l'instant, des extraits abrégés d'une vraie conversation. À chaque étape, vous décidez.">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="alternate" hreflang="en" href="https://docs.ghostype.ca/example">
+  <link rel="preload" as="image" href="assets/loop-tab.webp" fetchpriority="high">
+  <script src="assets/loops.js" defer></script>
+</head>
+<body>
+  <!-- Shared header, without its "Add to Chrome" button: a Walkthrough has exactly one install
+       button, tagged for the talk (tests/site.spec.js checks it). -->
+  <header class="site-header" lang="en">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="walkthrough">
+    <section class="hero wrap">
+      <p class="lang-switch"><a href="example" hreflang="en" lang="en">English</a></p>
+      <h1>Six étapes. Une vraie tâche.</h1>
+      <p class="sub">Les six <dfn>Quickprompts</dfn> de Ghostype, des demandes déjà rédigées, appliqués dans ChatGPT à une tâche : résumer une présentation en une page.</p>
+      <!-- Silent loop (assets/loops.js), the same clip as the home page. -->
+      <figure class="loop hero-media">
+        <video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32"
+               aria-label="On tape /rew dans ChatGPT, une suggestion grise le complète en /rewrite ; la touche Tab remplit la zone de message avec la demande complète">
+          <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+          <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'>
+        </video>
+        <button class="loop-toggle" type="button" aria-label="Mettre l'animation en pause"></button>
+      </figure>
+      <p class="loop-caption">Tapez une commande, appuyez sur <kbd>Tab</kbd> : la demande complète apparaît.</p>
+    </section>
+
+    <section class="silent soft">
+      <p class="silent-decisions wrap">Sans l'étape 2, l'IA aurait choisi seule <strong>le format, le niveau de détail, le public, la langue et la place des exemples.</strong></p>
+    </section>
+
+    <!--
+      PLACEHOLDER CONTENT (spec #89, ticket #95 replaces it with Evans's complete run).
+      Steps 2, 3, 4 and 6 (data-source="earlier-run") are abridged excerpts of a real, earlier,
+      partial ChatGPT conversation on the talk's deck. That run had no step 1 or 5 and ran step 6
+      before step 4. Steps 1 and 5 (data-source="placeholder") describe what the step does; they are
+      not ChatGPT output, and their full answer says so.
+    -->
+    <section class="walk wrap">
+      <h2 class="center">La conversation, étape par étape</h2>
+      <!-- Placeholder note: ticket #95 deletes this paragraph when the complete run arrives. -->
+      <p class="placeholder-note">Ce sont des extraits abrégés d'une vraie conversation. Les étapes 1 et 5 seront ajoutées à partir d'une conversation complète. Dans la conversation d'origine, l'étape 6 est venue avant l'étape 4.</p>
+      <ol class="walk-steps">
+        <li class="walk-step" data-source="placeholder">
+          <div class="walk-head"><span class="n" aria-hidden="true">1</span><h3>Explorer</h3><code class="trigger">/s1-explore</code></div>
+          <p class="gist">ChatGPT décrit la présentation : son but, sa structure, ses idées clés.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous confirmez ce qu'il a compris, ou vous le corrigez.</p>
+          <details class="answer">
+            <summary>Voir la réponse de ChatGPT</summary>
+            <div class="answer-body">
+              <p class="note">Cette étape manquait dans la conversation d'origine. Sa réponse réelle sera ajoutée ici.</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">2</span><h3>Clarifier</h3><code class="trigger">/s2-clarify</code></div>
+          <p class="gist">Avant de commencer, ChatGPT pose 5 questions à choix multiples.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous répondez « 1D 2B 3A 4B » : une fiche d'une page, concise mais complète, pour débutants, en français. ChatGPT repose la question 5, restée sans réponse.</p>
+          <details class="answer">
+            <summary>Voir la réponse de ChatGPT</summary>
+            <div class="answer-body">
+              <p class="note">Réponse abrégée. Texte traduit de l'anglais.</p>
+              <ol>
+                <li>Quel résultat final ? A) Résumé exécutif B) Notes structurées C) Guide d'étude <strong>D) Fiche d'une page</strong> E) Tout cela</li>
+                <li>Combien d'information garder ? A) Ultra concis <strong>B) Concis mais complet</strong> C) Extraction détaillée D) À vous de choisir</li>
+                <li>Pour quel public ? <strong>A) Grand public, peu de connaissances en IA</strong> B) Professionnels C) Technique D) Direction E) Mixte</li>
+                <li>Quelle langue ? A) Anglais <strong>B) Français</strong> C) Bilingue</li>
+                <li>Que faire des exemples, des anecdotes et de la méthode en six étapes ? A) Concepts seulement B) Exemples les plus représentatifs C) Exemples et méthode complète D) Méthodes pratiques et demandes réutilisables <em>(sans réponse)</em></li>
+              </ol>
+              <p>La question 5 est restée sans réponse. ChatGPT l'a reposée, en français : « A) concepts uniquement B) exemples représentatifs C) méthode complète D) pratique et actionnable ».</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">3</span><h3>Définir</h3><code class="trigger">/s3-define</code></div>
+          <p class="gist">ChatGPT énonce le problème, ses contraintes et ses critères de réussite.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous vérifiez l'énoncé et les critères avant tout travail, et vous les corrigez au besoin.</p>
+          <details class="answer">
+            <summary>Voir la réponse de ChatGPT</summary>
+            <div class="answer-body">
+              <p class="note">Réponse abrégée.</p>
+              <ul>
+                <li><strong>Problème en une phrase :</strong> extraire de la présentation une synthèse concise, claire et représentative des concepts essentiels pour comprendre l'IA et apprendre à bien la diriger dans la résolution de problèmes.</li>
+                <li><strong>Pourquoi c'est important :</strong> une synthèse ciblée permet de retenir les principes essentiels et de les appliquer, sans se perdre dans les détails.</li>
+                <li><strong>Contraintes :</strong> source = la présentation d'Evans Castonguay ; public débutant ; français ; une page ; concis mais couvrant les concepts majeurs ; pas de connaissances externes.</li>
+                <li><strong>Critères de réussite :</strong> concepts expliqués simplement ; les 3 étapes d'entraînement de ChatGPT compréhensibles ; limites et risques clairs ; méthode en 6 étapes dans l'ordre ; conseils applicables ; court et fidèle.</li>
+                <li><strong>Hypothèses et inconnues :</strong> les anecdotes peuvent être réduites ; la priorité est la compréhension pratique ; le format exact d'une page dépend de la mise en page.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">4</span><h3>Comparer</h3><code class="trigger">/s4-solutions</code></div>
+          <p class="gist">ChatGPT pèse le pour et le contre de trois solutions, et en recommande une.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous choisissez la solution : ici la recommandée, une fiche d'une page bâtie autour de la méthode en 6 étapes. Ou vous en demandez une autre.</p>
+          <details class="answer">
+            <summary>Voir la réponse de ChatGPT</summary>
+            <div class="answer-body">
+              <p class="note">Réponse abrégée.</p>
+              <p><strong>Le problème de fond :</strong> « Comment transformer un contenu dense sur l'IA en une synthèse simple, fidèle, mémorable et immédiatement applicable par un débutant ? »</p>
+              <ul>
+                <li><strong>A. Fiche visuelle d'une page.</strong> Pour : rapide à consulter, facile à mémoriser, pratique à partager. Contre : peu de profondeur, peu d'explications.</li>
+                <li><strong>B. Notes structurées.</strong> Pour : meilleure compréhension, fidèle, réutilisable. Contre : plus longue, moins visuelle.</li>
+                <li><strong>C. Guide pratique orienté action</strong> (6 étapes, un exemple, des demandes). Pour : actionnable, transférable. Contre : moins complet sur la théorie, plus exigeant.</li>
+              </ul>
+              <p><strong>Recommandation :</strong> A, enrichie de l'élément pratique de C.</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="placeholder">
+          <div class="walk-head"><span class="n" aria-hidden="true">5</span><h3>Planifier</h3><code class="trigger">/s5-plan</code></div>
+          <p class="gist">ChatGPT écrit le plan : portée, phases, vérifications, première action.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous approuvez le plan avant que quoi que ce soit ne soit produit.</p>
+          <details class="answer">
+            <summary>Voir la réponse de ChatGPT</summary>
+            <div class="answer-body">
+              <p class="note">Cette étape manquait dans la conversation d'origine. Sa réponse réelle sera ajoutée ici.</p>
+            </div>
+          </details>
+        </li>
+
+        <li class="walk-step" data-source="earlier-run">
+          <div class="walk-head"><span class="n" aria-hidden="true">6</span><h3>Mettre en œuvre et vérifier</h3><code class="trigger">/s6-implement</code></div>
+          <p class="gist">ChatGPT rédige la fiche et la vérifie : liste de vérification et cas limites.</p>
+          <p class="decide"><strong>Vous décidez</strong> Vous examinez les preuves et les doutes avant d'utiliser le résultat.</p>
+          <details class="answer">
+            <summary>Voir la réponse de ChatGPT</summary>
+            <div class="answer-body">
+              <p class="note">Réponse abrégée.</p>
+              <p><strong>Démarche :</strong> comprendre, réaliser, valider, résumer.</p>
+              <p><strong>Vérification :</strong> les 4 catégories d'IA ✓ ; l'IA n'apprend pas toujours ✓ ; les 3 étapes d'entraînement ✓ ; entraînement et inférence ✓ ; hallucinations ✓ ; contexte ✓ ; les 6 étapes dans l'ordre ✓ ; niveaux de délégation ✓ ; responsabilité humaine ✓.</p>
+              <p><strong>Cas limites vérifiés :</strong> tâche simple, ambiguë, complexe, à risque, données manquantes (« l'IA doit signaler les inconnues au lieu d'inventer »), résultat automatisé.</p>
+              <p><strong>Exemple ajouté :</strong> « Explique les écarts du T3. » devient « Analyse les écarts entre le budget et les résultats réels du troisième trimestre… signale les informations manquantes… Ne conclus pas sur des causes non démontrées. »</p>
+              <p><strong>Principe final :</strong> « Transmettez votre compréhension. Obtenez des résultats. » La responsabilité finale reste humaine.</p>
+            </div>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="pitch soft">
+      <div class="wrap center">
+        <h2>Essayez-le dans votre ChatGPT</h2>
+        <ul class="pitch-points">
+          <li>Une extension Chrome <strong>gratuite</strong>.</li>
+          <li>Les six étapes sont <strong>déjà installées</strong> : tapez <code>/s1-explore</code> à <code>/s6-implement</code>.</li>
+          <li>Ça marche avec <strong>tous les forfaits ChatGPT, même le gratuit</strong>. Les <dfn>Skills</dfn> de ChatGPT, des instructions réutilisables, sont réservés aux forfaits Business, Enterprise, Healthcare et Edu.</li>
+          <li>Les demandes sont en anglais. Écrivez « Réponds en français » et ChatGPT vous répond en français.</li>
+        </ul>
+        <a class="cta" href="https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=talk&amp;utm_campaign=fr">Ajouter à Chrome</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer" lang="en">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI or Anthropic.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
