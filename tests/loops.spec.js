@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { currentTime, WALKTHROUGHS } = require('./helpers');
+const { currentTime, WALKTHROUGHS, MEDIA } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const KB = 1024;
@@ -141,4 +141,9 @@ test('/tutorial: the Tab, hotkey and Undo steps use loops; the other steps keep 
     await expect(page.locator(`${place} .chapter-picture img`)).toHaveCount(1);
     await expect(page.locator(`${place} .chapter-picture video`)).toHaveCount(0);
   }
+});
+
+test('every Loop file, poster and step image in the Media record is in assets/', () => {
+  const files = [...MEDIA.loops.flatMap(l => [...l.files, l.poster]), ...MEDIA.images, MEDIA.promo.thumbnail, MEDIA.tutorial.thumbnail];
+  for (const file of files) expect(fs.existsSync(path.join(ROOT, 'assets', file)), file).toBe(true);
 });

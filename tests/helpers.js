@@ -78,4 +78,14 @@ const WALKTHROUGHS = [
   }
 ];
 
-module.exports = { words, offline, shownTextPx, currentTime, LISTING, WALKTHROUGHS };
+/**
+ * The Media record: the videos' YouTube IDs, lengths and Chapters, the Loops and step images.
+ * ghostype-chrome's `npm run media -- --step website` copies it here and writes the pages' marked
+ * blocks from it, so the tests read it instead of repeating IDs and Chapters.
+ */
+const MEDIA = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../assets/media.json'), 'utf8'));
+
+/** m:ss, as the site and YouTube show a time in seconds. */
+const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+module.exports = { words, offline, shownTextPx, currentTime, LISTING, WALKTHROUGHS, MEDIA, clock };

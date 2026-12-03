@@ -1,0 +1,89 @@
+{
+  "version": "0.3.3",
+  "promo": {
+    "youtubeId": "2C4WSsdkaPU",
+    "seconds": 41,
+    "label": "0:41",
+    "chapters": [
+      {
+        "seconds": 0,
+        "title": "Type /rew, press Tab, get the full prompt"
+      },
+      {
+        "seconds": 13,
+        "title": "Quickprompt buttons and Placeholders"
+      },
+      {
+        "seconds": 24,
+        "title": "Import Agent Skills, Undo mistakes"
+      }
+    ],
+    "thumbnail": "promo-thumbnail.png"
+  },
+  "tutorial": {
+    "youtubeId": "fVaxd65NPG4",
+    "seconds": 108,
+    "label": "1:48",
+    "chapters": [
+      {
+        "seconds": 0,
+        "title": "What Ghostype does",
+        "id": "what"
+      },
+      {
+        "seconds": 13,
+        "title": "Triggers, hotkeys and buttons",
+        "id": "triggers"
+      },
+      {
+        "seconds": 41,
+        "title": "Create a Quickprompt",
+        "id": "create"
+      },
+      {
+        "seconds": 68,
+        "title": "Organise and Undo",
+        "id": "organise"
+      },
+      {
+        "seconds": 82,
+        "title": "Agent Skills and privacy",
+        "id": "skills"
+      }
+    ],
+    "thumbnail": "tutorial-thumbnail.png"
+  },
+  "loops": [
+    {
+      "name": "loop-tab",
+      "files": [
+        "loop-tab.av1.mp4",
+        "loop-tab.mp4"
+      ],
+      "poster": "loop-tab.webp"
+    },
+    {
+      "name": "loop-hotkey",
+      "files": [
+        "loop-hotkey.av1.mp4",
+        "loop-hotkey.mp4"
+      ],
+      "poster": "loop-hotkey.webp"
+    },
+    {
+      "name": "loop-undo",
+      "files": [
+        "loop-undo.av1.mp4",
+        "loop-undo.mp4"
+      ],
+      "poster": "loop-undo.webp"
+    }
+  ],
+  "images": [
+    "step-trigger.png",
+    "step-buttons.png",
+    "step-skills.png",
+    "tutorial-create.png",
+    "tutorial-skills.png"
+  ]
+}
