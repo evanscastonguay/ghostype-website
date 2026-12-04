@@ -1,0 +1,9 @@
+{
+  "carrier": "fixture-byhand",
+  "needs": "0.5.1",
+  "fields": [
+    { "label": "Website", "value": "https://docs.ghostype.ca/?utm_source=fixture-byhand&utm_campaign=directories" },
+    { "label": "Tagline", "value": "{{claim:dir-ghostype-short}}" }
+  ],
+  "checklist": ["Skip the paid promotion."]
+}

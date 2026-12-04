@@ -1,0 +1,17 @@
+{
+  "carrier": "saashub",
+  "needs": "0.5.1",
+  "fields": [
+    { "label": "Website", "value": "https://docs.ghostype.ca/?utm_source=saashub&utm_campaign=directories" },
+    { "label": "Name", "value": "Ghostype" },
+    { "label": "Tagline", "value": "{{claim:dir-ghostype-short}}" },
+    { "label": "Description", "value": "{{claim:dir-ghostype-long}}" },
+    { "label": "Categories", "value": "Productivity, AI, Browser Extensions" },
+    { "label": "Pricing", "value": "Free" },
+    { "label": "Alternatives", "value": "AIPRM, Text Blaze, AI Prompt Genius" }
+  ],
+  "checklist": [
+    "Search SaaSHub for Ghostype first: if it is already listed (SaaSHub adds products on its own), claim it instead.",
+    "Skip the paid promotion and the domain-email verification."
+  ]
+}

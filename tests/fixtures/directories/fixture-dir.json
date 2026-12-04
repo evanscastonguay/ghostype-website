@@ -1,0 +1,14 @@
+{
+  "carrier": "fixture-dir",
+  "needs": "0.5.1",
+  "fields": [
+    { "label": "Name", "value": "Ghostype" },
+    { "label": "Website", "value": "https://docs.ghostype.ca/", "untagged": "https://example.com/faq" },
+    { "label": "Store link", "value": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=fixture-dir&utm_campaign=directories" },
+    { "label": "Tagline", "value": "{{claim:dir-ghostype-short}}", "max": 120 },
+    { "label": "Description", "value": "{{claim:kit-ghostype-what}}", "noLinks": "https://example.com/rules" },
+    { "label": "Notes", "value": "" },
+    { "label": "Your Email", "value": "{{owner:email}}" }
+  ],
+  "checklist": ["Don't tick the newsletter box."]
+}
