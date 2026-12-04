@@ -171,3 +171,87 @@ test('a claim that is not in the claims list fails the kit check', () => {
   kit.places[1].post.body += ' {{claim:no-such-claim}}';
   expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/no claim "no-such-claim"/)]);
 });
+
+// Thread answers (ghostype-chrome #159): each week's answers are one kit, kits/thread-answers/<YYYY-MM-DD>/,
+// made on the owner's Mac and never committed. Each answer is a comment in someone's thread.
+const WEEK = () => loadKit(path.join(__dirname, 'fixtures', 'kits', 'thread-answers', '2026-12-07'));
+const answerOf = kit => kit.places[0];
+
+test('a thread answer that helps first, names Ghostype once and discloses the affiliation passes the kit check', () => {
+  expect(checkKit(WEEK(), { version: '0.3.3' })).toEqual([]);
+});
+
+test('a thread answer that names Ghostype more than once, besides its disclosure, fails the kit check', () => {
+  const kit = WEEK();
+  answerOf(kit).post.body = answerOf(kit).post.body.replace('\n\nDisclosure:', ' Did I mention Ghostype?\n\nDisclosure:');
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/reddit-chatgpt-20261207-1.*names Ghostype 2 times.*once/)]);
+});
+
+test('a thread answer that leads with Ghostype, before it helps, fails the kit check', () => {
+  const kit = WEEK();
+  answerOf(kit).post.body = 'Try this. {{claim:kit-ghostype-what}} https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-chatgpt-20261207-1&utm_campaign=thread-answers\n\nDisclosure: I made Ghostype.';
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/reddit-chatgpt-20261207-1.*help without Ghostype first.*2 words/)]);
+});
+
+test('a thread in a community that bans promotion or AI-written text fails the kit check, so it gets no answer', () => {
+  for (const [field, value] of [['promotion', 'banned'], ['aiText', 'banned']]) {
+    const kit = WEEK();
+    answerOf(kit).rules[field] = value;
+    expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(new RegExp(`reddit-chatgpt-20261207-1.*${field === 'promotion' ? 'bans promotion' : 'bans AI-written text'}`))]);
+  }
+  const unknown = WEEK();
+  delete answerOf(unknown).rules.promotion;
+  delete answerOf(unknown).rules.disclosedAnswers;
+  expect(checkKit(unknown, { version: '0.3.3' })).toEqual([
+    expect.stringMatching(/rules\.promotion must be allowed or disclosed/),
+    expect.stringMatching(/rules\.disclosedAnswers/)
+  ]);
+});
+
+test('the week\'s issue gives each answer its thread\'s link and date, the community\'s rule on disclosed answers, the answer, its expiry and a Posted line', () => {
+  const body = renderIssue(WEEK(), ISSUE);
+  const answer = body.slice(body.indexOf('## r/ChatGPT: Where do you keep'));
+  expect(answer).toContain('**Thread:** [Where do you keep the prompts you reuse every day?](https://www.reddit.com/r/ChatGPT/comments/abc123/where_do_you_keep_the_prompts_you_reuse/), asked on 2026-12-03');
+  expect(answer).toContain('**Rule on disclosed answers:** Self-promotion is allowed in a reply that answers the question and says you made the tool. Promotion: disclosed; AI-written text: not stated.');
+  expect(answer).toContain('**Expires on 2026-12-14:** not posted by then, it is marked expired; don\'t post it after that.');
+  expect(answer).toMatch(/```text\nKeep one plain text file[\s\S]*Ghostype is a free Chrome extension[\s\S]*Disclosure: I made Ghostype\.\n```/);
+  expect([...pasted(body).matchAll(POSTED)].map(m => [m[2], m[3]])).toEqual([['reddit-chatgpt-20261207-1', 'thread-answers']]);
+});
+
+test('the check script checks one kit and lists each place\'s problems as JSON, so the weekly job drops the failing answers', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kits-'));
+  const week = path.join(__dirname, 'fixtures', 'kits', 'thread-answers', '2026-12-07');
+  for (const f of fs.readdirSync(week)) fs.copyFileSync(path.join(week, f), path.join(dir, f));
+  const bad = JSON.parse(fs.readFileSync(path.join(dir, 'reddit-chatgpt-20261207-1.json'), 'utf8'));
+  bad.carrier = 'quora-prompts-20261207-2';
+  bad.rules.aiText = 'banned';
+  fs.writeFileSync(path.join(dir, 'quora-prompts-20261207-2.json'), JSON.stringify(bad));
+  const kit = JSON.parse(fs.readFileSync(path.join(dir, 'kit.json'), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'kit.json'), JSON.stringify({ ...kit, places: [...kit.places, bad.carrier] }));
+
+  const r = spawnSync('node', ['scripts/kits.js', '--check', dir, '--json', '--version', '0.3.3'], { cwd: ROOT, encoding: 'utf8' });
+  expect(r.status, r.stderr).toBe(1);
+  const problems = JSON.parse(r.stdout);
+  expect(Object.keys(problems)).toEqual(['reddit-chatgpt-20261207-1', 'quora-prompts-20261207-2']);
+  expect(problems['reddit-chatgpt-20261207-1']).toEqual([]);
+  // The copy keeps the original's tagged links, so it also fails the tag rule.
+  expect(problems['quora-prompts-20261207-2']).toEqual(expect.arrayContaining([expect.stringMatching(/bans AI-written text/), expect.stringMatching(/not tagged/)]));
+});
+
+test('the kit check finds each week\'s thread answers under kits/thread-answers/<date>/ beside the launch kits', () => {
+  const kits = listKits(path.join(__dirname, 'fixtures', 'kits'));
+  expect(kits.map(k => path.relative(path.join(__dirname, 'fixtures', 'kits'), k.dir))).toEqual(expect.arrayContaining(['good', path.join('thread-answers', '2026-12-07')]));
+});
+
+test('a thread answer needs its thread\'s link, title and date, asked in the 14 days before the week, and is a comment', () => {
+  const kit = WEEK();
+  answerOf(kit).thread.date = '2026-11-22';
+  answerOf(kit).form = 'post';
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([
+    expect.stringMatching(/form must be comment/),
+    expect.stringMatching(/thread.*2026-11-22.*14 days before 2026-12-07/)
+  ]);
+  const none = WEEK();
+  delete answerOf(none).thread;
+  expect(checkKit(none, { version: '0.3.3' })).toEqual([expect.stringMatching(/thread: needs its url, title and date/)]);
+});

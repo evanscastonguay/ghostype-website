@@ -96,6 +96,45 @@ function disclosureProblems(place) {
   return [];
 }
 
+/**
+ * Thread answers (ghostype-chrome #159): a comment in someone's thread that helps without Ghostype,
+ * names it once, and says the owner made it. The body is read with its claims worded for `version`.
+ */
+const THREAD_ANSWERS = 'thread-answers';
+const HELP_FIRST_WORDS = 40; // the answer's own help, before it names Ghostype
+const THREAD_DAYS = 14; // threads asked in the 14 days before the week
+const PROMOTION = ['allowed', 'disclosed']; // a community that bans promotion gets no answer
+const AI_TEXT = ['allowed', 'not stated']; // nor one that bans AI-written text
+
+const daysBefore = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) - days * 864e5).toISOString().slice(0, 10);
+
+function threadAnswerProblems(kit, place, version, list) {
+  if (kit.experiment !== THREAD_ANSWERS) return [];
+  const problems = [];
+  const say = p => problems.push(`${place.file}: ${p}`);
+  if (place.form !== 'comment') say('form must be comment: a thread answer is a reply in the thread');
+  const t = place.thread;
+  if (!isUrl(t?.url) || !t?.title || !DATE.test(t?.date || '')) say('thread: needs its url, title and date (YYYY-MM-DD)');
+  else if (t.date < daysBefore(kit.window.from, THREAD_DAYS) || t.date > kit.window.from) {
+    say(`thread asked on ${t.date}, not in the ${THREAD_DAYS} days before ${kit.window.from}`);
+  }
+  const rules = place.rules || {};
+  if (rules.promotion === 'banned') say('the community bans promotion: no answer there');
+  else if (!PROMOTION.includes(rules.promotion)) say(`rules.promotion must be ${PROMOTION.join(' or ')} (or banned, and then no answer)`);
+  if (rules.aiText === 'banned') say('the community bans AI-written text: no answer there');
+  else if (!AI_TEXT.includes(rules.aiText)) say(`rules.aiText must be ${AI_TEXT.join(' or ')} (or banned, and then no answer)`);
+  if (!rules.disclosedAnswers?.trim()) say('rules.disclosedAnswers: needs the community\'s rule on an answer that discloses its maker\'s tool');
+  if (!place.post?.body) return problems;
+  const answer = withClaims(place.post.body.split(place.disclosure || '\u0000').join(''), version, list);
+  const names = answer.match(/Ghostype/g) || [];
+  if (names.length !== 1) say(`the answer names Ghostype ${names.length} times besides its disclosure; a thread answer names it once`);
+  const before = answer.slice(0, answer.indexOf('Ghostype')).split(/\s+/).filter(Boolean).length;
+  if (names.length && before < HELP_FIRST_WORDS) {
+    say(`the answer must help without Ghostype first: ${before} words come before it names Ghostype, at least ${HELP_FIRST_WORDS} must`);
+  }
+  return problems;
+}
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const isUrl = s => /^https:\/\/\S+$/.test(s || '');
 
@@ -128,14 +167,19 @@ function checkKit(kit, { version = storeVersion().version, claims = loadClaims()
     ...tagProblems(kit, place),
     ...claimProblems(place, version, claims),
     ...disclosureProblems(place),
-    ...writtenTextProblems(place)
+    ...writtenTextProblems(place),
+    ...threadAnswerProblems(kit, place, version, claims)
   ]);
 }
 
-/** Every kit under kits/ (one folder per Growth experiment). */
+/**
+ * Every kit under kits/: one folder per Growth experiment, or, for the weekly thread answers, one
+ * folder per week inside the experiment's folder (kits/thread-answers/<YYYY-MM-DD>/).
+ */
 const KITS = path.join(ROOT, 'kits');
 const listKits = (dir = KITS) => fs.readdirSync(dir, { withFileTypes: true })
-  .filter(d => d.isDirectory()).map(d => loadKit(path.join(dir, d.name)));
+  .filter(d => d.isDirectory()).map(d => path.join(dir, d.name))
+  .flatMap(sub => (fs.existsSync(path.join(sub, 'kit.json')) ? [loadKit(sub)] : listKits(sub)));
 
 /** Every problem with these kits: each kit's, and a Carrier used by two places (each place is its own Carrier). */
 function checkKits(kits, options = {}) {
@@ -190,7 +234,12 @@ function accountReadiness(account, record) {
 }
 
 /** The text with each {{claim:…}} replaced by the claim's words for the store's version. */
-const withClaims = (t, version, list) => t.replace(CLAIM_REF, (_, id, pinned) => text(resolveClaim(id, pinned, version, list).claim));
+function withClaims(t, version, list) {
+  return t.replace(CLAIM_REF, (ref, id, pinned) => {
+    const { claim } = resolveClaim(id, pinned, version, list);
+    return claim ? text(claim) : ref;
+  });
+}
 
 const PLACEHOLDER = '<paste the link here>';
 const postedLine = (kit, place) => `Posted: ${PLACEHOLDER} (utm_source=${place.carrier}, utm_campaign=${kit.experiment})`;
@@ -198,6 +247,12 @@ const postedLine = (kit, place) => `Posted: ${PLACEHOLDER} (utm_source=${place.c
 function placeSection(kit, place, readiness, version, list) {
   const w = t => withClaims(t, version, list);
   const out = [`## ${place.place}`, ''];
+  if (kit.experiment === THREAD_ANSWERS) {
+    const { thread, rules } = place;
+    out.push(`**Thread:** [${thread.title}](${thread.url}), asked on ${thread.date}`, '');
+    out.push(`**Rule on disclosed answers:** ${rules.disclosedAnswers} Promotion: ${rules.promotion}; AI-written text: ${rules.aiText}.`, '');
+    out.push(`**Expires on ${kit.window.to}:** not posted by then, it is marked expired; don't post it after that.`, '');
+  }
   out.push(`**Where:** ${place.where.url} (${place.where.how})`, '');
   out.push(`**When:** ${place.when.text}. ${place.when.why} Sources: ${place.when.sources.join(', ')}`, '');
   if (readiness.warn) out.push(`> **Read first.** ${readiness.warn}`, '');
@@ -256,7 +311,19 @@ if (require.main === module) {
     console.error(message);
     process.exit(1);
   };
-  if (args[0] === '--check') {
+  if (args[0] === '--check' && args[1] && !args[1].startsWith('--')) {
+    // One kit; with --json, each place's problems by Carrier ([] when it passes).
+    const kit = loadKit(path.resolve(args[1]));
+    const options = version ? { version } : {};
+    const byPlace = Object.fromEntries(kit.places.map(place => [place.carrier, checkKit({ ...kit, places: [place] }, options)]));
+    const failed = Object.values(byPlace).some(p => p.length);
+    if (args.includes('--json')) {
+      console.log(JSON.stringify(byPlace, null, 2));
+      process.exit(failed ? 1 : 0);
+    }
+    if (failed) fail(`Kit check failed:\n${Object.values(byPlace).flat().join('\n')}`);
+    console.log('The kit passes the kit check.');
+  } else if (args[0] === '--check') {
     const problems = checkKits(listKits(), version ? { version } : {});
     if (problems.length) fail(`Kit check failed:\n${problems.join('\n')}`);
     console.log('Every kit passes the kit check.');
