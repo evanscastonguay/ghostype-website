@@ -7,7 +7,9 @@
 //
 //   node scripts/claims.js                   write every page for the store's version
 //   node scripts/claims.js --check           fail if a page is not up to date (CI runs it)
-//   node scripts/claims.js --version 0.5.1   write the pages for another version (a preview)
+//   node scripts/claims.js --version 0.5.1   preview another version: writes the pages to a
+//                                            temporary folder it names, never to the site
+//   node scripts/claims.js --version 0.5.1 --write   write the site's pages for that version
 //
 // No dependencies: Node's own modules only. See README, "Claims".
 const fs = require('fs');
@@ -75,16 +77,20 @@ function render(html, version, claims = loadClaims()) {
 /** The site's pages: the .html files at its root. */
 const pages = () => fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).map(f => path.join(ROOT, f));
 
-/** Writes (or, with check, only compares) every page for the version. Returns the pages that differ. */
-function run({ version = storeVersion().version, check = false } = {}) {
+/**
+ * Writes (or, with check, only compares) every page for the version: in place, or into the folder
+ * `out` (a preview, leaving the site's pages as they are). Returns the pages that differ.
+ */
+function run({ version = storeVersion().version, check = false, out = null } = {}) {
   const claims = loadClaims();
   const changed = [];
   for (const file of pages()) {
     const html = fs.readFileSync(file, 'utf8');
-    const out = render(html, version, claims);
-    if (out === html) continue;
+    const rendered = render(html, version, claims);
+    if (out) fs.writeFileSync(path.join(out, path.basename(file)), rendered);
+    if (rendered === html) continue;
     changed.push(path.relative(ROOT, file));
-    if (!check) fs.writeFileSync(file, out);
+    if (!check && !out) fs.writeFileSync(file, rendered);
   }
   return changed;
 }
@@ -95,8 +101,16 @@ if (require.main === module) {
   const at = args.indexOf('--version');
   const version = at >= 0 ? args[at + 1] : storeVersion().version;
   if (!VERSION.test(version || '')) {
-    console.error('Usage: node scripts/claims.js [--check] [--version 0.5.1]');
+    console.error('Usage: node scripts/claims.js [--check] [--version 0.5.1 [--write]]');
     process.exit(2);
+  }
+  // Another version than the store's is a preview unless --write says otherwise.
+  if (at >= 0 && !check && !args.includes('--write')) {
+    const out = fs.mkdtempSync(path.join(require('os').tmpdir(), `claims-${version}-`));
+    const changed = run({ version, out });
+    console.log(`Preview for ${version} in ${out}`);
+    console.log(changed.length ? `Differs from the site: ${changed.join(', ')}` : 'Same as the site.');
+    process.exit(0);
   }
   const changed = run({ version, check });
   if (check && changed.length) {

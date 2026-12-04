@@ -5,20 +5,12 @@
 const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
+const { SITE_PAGES: PAGES, SITE_PAGE_FILE } = require('./helpers');
 
 const ROOT = path.join(__dirname, '..');
 const COUNTER = fs.readFileSync(path.join(ROOT, 'assets/counter.js'), 'utf8');
 const CODE = 'ghostype-test';
 const COUNT = `https://${CODE}.goatcounter.com/count`;
-
-/**
- * Every page of the site: each .html file at the root, except Google's Search Console check and
- * pages that only redirect elsewhere. A page added later is in this list without a test edit.
- */
-const PAGES = fs.readdirSync(ROOT)
-  .filter(f => f.endsWith('.html') && !f.startsWith('google'))
-  .filter(f => !/http-equiv="refresh"/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')))
-  .map(f => f === 'index.html' ? '/' : `/${f.replace(/\.html$/, '')}`);
 
 /**
  * Serves the counter with the site code the owner's setup session would fill in, answers the
@@ -30,7 +22,7 @@ async function withCounter(page, code = CODE) {
   const counts = [];
   await page.route('**/assets/counter.js', route => route.fulfill({
     contentType: 'text/javascript',
-    body: COUNTER.replace(/const SITE_CODE = '';/, `const SITE_CODE = '${code}';`)
+    body: COUNTER.replace(/const SITE_CODE = '[^']*';/, `const SITE_CODE = '${code}';`)
   }));
   await page.route(url => url.hostname !== 'localhost', route => {
     const url = new URL(route.request().url());
@@ -52,7 +44,7 @@ test('every page loads the counter', () => {
   expect(PAGES).toContain('/');
   expect(PAGES).toContain('/tutorial');
   for (const page of PAGES) {
-    const file = page === '/' ? 'index.html' : `${page.slice(1)}.html`;
+    const file = SITE_PAGE_FILE(page);
     const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
     expect(html, `${file} loads assets/counter.js in its <head>`).toMatch(/<head>[\s\S]*<script src="assets\/counter\.js" defer><\/script>[\s\S]*<\/head>/);
   }
@@ -88,14 +80,16 @@ for (const pagePath of PAGES) {
 }
 
 test('until the owner sets the site code, nothing is sent', async ({ page }) => {
-  const left = [];
-  await page.route(url => url.hostname !== 'localhost', route => { left.push(route.request().url()); return route.abort(); });
+  // Served with an empty code, whatever code assets/counter.js holds.
+  const { left } = await withCounter(page, '');
   await page.goto('/');
   await page.waitForLoadState('networkidle');
-  await page.locator('.hero a.cta').first().dispatchEvent('click');
+  const store = page.locator('.hero a.cta').first();
+  const href = await store.getAttribute('href') || '';
+  await Promise.all([page.waitForURL(href), store.dispatchEvent('click')]);
   await page.waitForTimeout(300);
-  // The click itself opens the store (aborted here); nothing else leaves.
-  expect(left.filter(url => !url.startsWith('https://chromewebstore.google.com/'))).toEqual([]);
+  // The click itself opens the store; nothing else leaves.
+  expect(left).toEqual([href]);
 });
 
 test('a page counts as one page, whichever address opened it', async ({ page }) => {
@@ -105,4 +99,17 @@ test('a page counts as one page, whichever address opened it', async ({ page }) 
   await page.goto('/index.html');
   await sent(counts, 2);
   expect(counts.map(c => c.p)).toEqual(['/privacy', '/']);
+});
+
+test('arriving from a Carrier, a store-link click is still counted and opens the store with the carried tags', async ({ page }) => {
+  const { left, counts } = await withCounter(page);
+  await page.goto('/custom-gpts-retiring?utm_source=reddit-openai&utm_campaign=launch-converter');
+  await sent(counts, 1);
+  const store = page.locator('a[href^="https://chromewebstore.google.com/"]').last();
+  await expect(store).toHaveAttribute('href', /utm_source=reddit-openai/);
+  const href = await store.getAttribute('href') || '';
+  await Promise.all([page.waitForURL(href), store.dispatchEvent('click')]);
+  await sent(counts, 2);
+  expect(counts[1].p).toBe('store-link: /custom-gpts-retiring');
+  expect(left.filter(url => !url.startsWith(COUNT))).toEqual([href]);
 });
