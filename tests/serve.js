@@ -9,7 +9,8 @@ const port = Number(process.env.PORT) || 4173;
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp',
-  '.mp4': 'video/mp4', '.webm': 'video/webm', '.json': 'application/json', '.vtt': 'text/vtt'
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.json': 'application/json', '.vtt': 'text/vtt',
+  '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8'
 };
 
 function resolve(urlPath) {

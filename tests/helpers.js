@@ -103,4 +103,46 @@ const MEDIA = JSON.parse(require('fs').readFileSync(require('path').join(__dirna
 /** m:ss, as the site and YouTube show a time in seconds. */
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-module.exports = { words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };
+/**
+ * The answer pages (README, "Answer pages"), the one list of them. Each install link on one is
+ * tagged utm_source=<carrier>&utm_campaign=<experiment>&utm_content=<place>: the Carrier is the page
+ * itself and the Growth experiment is "hub-pages", the one experiment id for all of them.
+ */
+const ANSWER_PAGES = [
+  { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' }
+];
+
+/**
+ * Serves every page as scripts/claims.js writes it for the given store version, so a test can see
+ * a page as it will be once the store serves that version (README, "Claims").
+ */
+async function asStoreServes(page, version) {
+  const claims = require('../scripts/claims');
+  await page.route(url => url.hostname === 'localhost', async route => {
+    const response = await route.fetch();
+    if (!(response.headers()['content-type'] || '').startsWith('text/html')) return route.fulfill({ response });
+    return route.fulfill({ response, body: claims.render(await response.text(), version) });
+  });
+}
+
+/**
+ * The text in <main> that names Ghostype outside a claim block (<!-- claim:id --> … <!-- /claim:id -->).
+ * The phone's shared "runs in Chrome on a computer" line is the site's, not a claim.
+ */
+const ghostypeOutsideClaims = page => page.evaluate(() => {
+  const loose = [];
+  let open = 0;
+  const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const text = n.textContent || '';
+    if (n.nodeType === Node.COMMENT_NODE) {
+      if (/^\s*claim:/.test(text)) open++;
+      if (/^\s*\/claim:/.test(text)) open--;
+    } else if (!open && /Ghostype/.test(text) && !n.parentElement?.closest('.on-phone')) {
+      loose.push(text.trim());
+    }
+  }
+  return loose;
+});
+
+module.exports = { ANSWER_PAGES, asStoreServes, ghostypeOutsideClaims, words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };
