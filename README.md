@@ -97,6 +97,33 @@ Posted: <paste the link here> (utm_source=reddit-openai, utm_campaign=launch-con
 
 The owner comments that line with the post's link pasted in. The accounts file is the owner's record from ghostype-chrome's setup guide (#151); it is private, so it is passed in, never copied here. A Reddit place is dropped, with the reason, when the Reddit account has little history (none, never posted or commented, karma under 100, or under a month old); with no record, the Reddit places stay with a warning to check the account first. A kit that fails the kit check gets no issue.
 
+## Directories
+
+Ghostype is listed where people compare prompt tools (ghostype-chrome #160, Growth experiment `directories`): only directories and "best prompt extensions" articles that invite submissions through their own form, for free. No email, no direct messages, no paid listings, no link trades.
+
+- `directories/directories.json`: the list. `included`: per directory its `id` (its Carrier, every link's `utm_source`), `name`, `form` (its own submission form), `cost` (`free`), `login` (the form needs the owner signed in), `submitter` (`muse`, or `owner` with `submitterWhy` when the site asks for a human), `checked` and its `rules` (`{ rule, source }`). `excluded`: every other site checked, with `why`, the date and sources (paid, no form, contact or email only, a backlink required, AI-written text refused).
+- `directories/<carrier>.json`: the entry. `needs` (the store version it waits for: `0.5.1`; until the store serves it, nothing is submitted), `fields` (`{ label, value }` per form field, in the form's words; `max` for the site's limit, `noLinks` or `untagged` citing the site's rule, `file` for an upload such as the icon), `checklist`. Statements about Ghostype are claims (`{{claim:<id>}}`, ids `dir-`); the owner's own values are `{{owner:email}}`, given only at hand-off, never stored here.
+
+`scripts/directories.js` (no dependencies; `tests/directories.spec.js`, fixtures in `tests/fixtures/directories/`):
+
+- `node scripts/directories.js --check`: the list and every entry keep the rules: a free, dated, sourced form per directory; every link to Ghostype tagged `utm_source=<carrier>&utm_campaign=directories` (except a field the site's rule wants untagged); no link where the site allows none; within the site's limits; claims true for the version the entry needs; a Carrier no kit uses. It prints which entries wait for the store.
+- `node scripts/directories.js issue <carrier>`: the owner's approval issue (title and body), to open in ghostype-chrome. The owner approves by commenting the prefilled line `Listing: approved (utm_source=<carrier>, utm_campaign=directories)`.
+- `node scripts/directories.js brief <carrier> --comments <comments.json> --owner <owner.json>`: the muse.ai brief (the `muse-delegate` hand-off: fill exactly these values, don't submit, answer with JSON), only when the store serves the version the entry needs, the directory is submitted by muse.ai, and the latest trusted line on the issue is `approved` (`gh api repos/aifuse99/ghostype-chrome/issues/<n>/comments > comments.json`). `mode` is `logged-in` (the Muse Chrome extension, in the owner's session) or `public` (a muse.ai side chat). The agent compares what muse.ai filled with the brief (`filledDifferences`) before sending `submit`.
+- `node scripts/directories.js record <carrier> --muse <answer.json>`: the status line to comment on the issue from muse.ai's answer.
+
+**Status lines**, commented on the entry's issue by the owner, a member or a collaborator (others don't count; the latest wins), read by the weekly Growth report:
+
+```
+Listing: approved (utm_source=alternativeto, utm_campaign=directories)
+Listing: submitted (utm_source=alternativeto, utm_campaign=directories) — <muse.ai's confirmation>
+Listing: blocked (utm_source=alternativeto, utm_campaign=directories) — <why>
+Listing: listed https://alternativeto.net/software/ghostype/about/ (utm_source=alternativeto, utm_campaign=directories)
+Listing: rejected (utm_source=alternativeto, utm_campaign=directories) — <why>
+Posted: https://alternativeto.net/software/ghostype/about/ (utm_source=alternativeto, utm_campaign=directories)
+```
+
+A listing that goes live also gets the Posted line, which the report already reads for Attributed installs.
+
 ## The Media record and its markers
 
 `assets/media.json` is a copy of ghostype-chrome's Media record (`store-assets/video/media.json`): the Promo's and the Tutorial's YouTube IDs, lengths and Chapters, the Loop files and the step images. After a re-render or a re-upload, one run in ghostype-chrome updates this site:

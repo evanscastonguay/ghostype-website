@@ -225,6 +225,16 @@
       "id": "kit-converter-private",
       "needs": "0.3.3",
       "html": "It runs in the web page: nothing you paste is sent anywhere. It is free, with no account and nothing to install."
+    },
+    {
+      "id": "dir-ghostype-short",
+      "needs": "0.4.0",
+      "html": "Save your prompts once, then type a short Trigger and press Tab in ChatGPT, Gemini, Claude or Grok."
+    },
+    {
+      "id": "dir-ghostype-long",
+      "needs": "0.5.0",
+      "html": "Ghostype is a free Chrome extension for people who reuse the same prompts in AI chats. Save a prompt once as a Quickprompt with a short Trigger, such as /rew. Then, in ChatGPT, Gemini, Claude or Grok, type the Trigger and press Tab: the full prompt appears in the message box, ready to edit before you send it. The Dock beside the message box holds your Quickprompts as buttons, and Ghostype imports Agent Skills (SKILL.md files) as Quickprompts, from a file or a public GitHub link. No account, no paid tier, and your Quickprompts stay on your device."
     }
   ]
 }
