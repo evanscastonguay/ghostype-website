@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom GPTs are retiring on Dec 11, 2026: what to do with yours</title>
+  <meta name="description" content="OpenAI retires custom GPTs on Dec 11, 2026, on every ChatGPT plan. What happens to your GPT and your chats, how to migrate it to a plugin, and the other ways to keep its instructions. From OpenAI's help centre, with the date checked.">
+  <link rel="canonical" href="https://docs.ghostype.ca/custom-gpts-retiring">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=custom-gpts-retiring&amp;utm_campaign=hub-pages&amp;utm_content=header">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- An answer page (README, "Answer pages"): the answer first, from the platform's own help, then
+       the Ghostype way, then a FAQ. Every statement about Ghostype sits in a claim:<id> block, written
+       from claims/claims.json for the store's version by scripts/claims.js; edit the claims, not here. -->
+  <main class="answer-page">
+    <section class="answer wrap" id="answer">
+      <h1>Custom GPTs are retiring on December 11, 2026</h1>
+      <p class="sub">OpenAI retires custom GPTs on Dec 11, 2026, on every ChatGPT plan. If you made a GPT, migrate it to a plugin before then: its instructions become a skill. If you only use someone else's GPT, you don't need to migrate it; look for its creator's replacement.</p>
+
+      <h2>What happens, and when</h2>
+      <ul>
+        <li><strong>Until Dec 11, 2026:</strong> existing GPTs keep working.</li>
+        <li><strong>On Dec 11, 2026:</strong> custom GPTs and their GPT pages become inaccessible. FedRAMP workspaces and Enterprise workspaces with an approved deferral have until Feb 28, 2027. Follow the notice in your account.</li>
+        <li><strong>Your chats:</strong> existing conversations with custom GPTs remain accessible after retirement. You don't need to do anything to keep them.</li>
+      </ul>
+
+      <h2>If you made the GPT: migrate it to a plugin</h2>
+      <ol>
+        <li>When migration is available for your account, go to <strong>My GPTs</strong> and select <strong>Migrate to plugin</strong>. It uses the GPT's latest published version; drafts and unpublished edits don't transfer.</li>
+        <li>The instructions become a skill in the plugin, the knowledge files become reference files, and connected apps are added. The selected model and custom actions don't carry over.</li>
+        <li>The plugin starts private: people who used your GPT don't get it automatically. Test it with prompts you know before Dec 11.</li>
+        <li>After you migrate, the original GPT stays usable until retirement but becomes read-only.</li>
+      </ol>
+
+      <h2>Other options</h2>
+      <ul>
+        <li><strong>A ChatGPT project</strong>, for ongoing work: select <strong>New project</strong>, add your instructions in <strong>Project settings</strong> and upload your reference files. Existing chats with a GPT can't be moved into a project.</li>
+        <li><strong>Keep the instructions yourself:</strong> copy them out of your GPT before Dec 11, and keep them where you can paste them into any chat. <a href="#ghostype">One way to do that is below.</a></li>
+      </ul>
+
+      <h2>If you use someone else's GPT</h2>
+      <p>You don't need to migrate it, and you can't: permission to use a GPT doesn't let you migrate it. Access to the original GPT doesn't give you access to its replacement plugin, so check the GPT's notice and its creator's guidance.</p>
+
+      <p class="sources">Source: OpenAI Help Center, <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">Custom GPT retirement and migration FAQ</a>. Checked on <time datetime="2026-12-04">December 4, 2026</time>.</p>
+    </section>
+
+    <section class="soft" id="ghostype">
+      <div class="answer wrap">
+        <!-- claim:way-intro --><h2>The Ghostype way: keep the instructions yourself</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Save your GPT's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p><!-- /claim:way-intro -->
+        <!-- claim:way-picture --><figure class="loop answer-media"><video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32" aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt"><source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'></video><button class="loop-toggle" type="button" aria-label="Pause the animation"></button></figure><!-- /claim:way-picture -->
+        <!-- claim:way-steps --><ol><li>Copy your GPT's instructions before Dec 11.</li><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol><!-- /claim:way-steps -->
+        <!-- claim:way-limits --><p>A Quickprompt is text only: it doesn't bring your GPT's knowledge files, apps or actions, and it doesn't choose a model. For those, migrate the GPT to a plugin.</p><!-- /claim:way-limits -->
+        <div class="final">
+          <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=custom-gpts-retiring&amp;utm_campaign=hub-pages&amp;utm_content=final">Add to Chrome</a>
+          <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
+          <!-- claim:trust --><p class="trust">Free · No account · Your Quickprompts stay on your device</p><!-- /claim:trust -->
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="center" id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Will my chats with a GPT disappear?</h3><p>No. OpenAI says your existing conversations with custom GPTs remain accessible after retirement.</p></div>
+          <div><h3>Can I migrate a GPT someone else made?</h3><p>No. Only its creator can, or, in an Enterprise workspace, an admin.</p></div>
+          <!-- claim:faq-sites --><div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div><!-- /claim:faq-sites -->
+          <!-- claim:faq-free --><div><h3>Is Ghostype free?</h3><p>Yes. No account, no paid tier, and your Quickprompts stay on your device.</p></div><!-- /claim:faq-free -->
+          <!-- claim:faq-skill-file --><div><h3>Can Ghostype import a skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div><!-- /claim:faq-skill-file -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

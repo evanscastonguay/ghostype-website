@@ -1,0 +1,65 @@
+{
+  "about": "Every statement the site makes about Ghostype. Each claim records the store version it needs. Pages hold claim blocks (<!-- claim:id --> … <!-- /claim:id -->); node scripts/claims.js writes into each the claim with that id needing the highest version not above the one the store serves (claims/store-version.json), or nothing. Sources: 0.3.3 is ghostype-chrome v0.3.3 (src/manifest.json, docs/chrome-web-store.md); 0.4.0 added Gemini, Claude and Grok. See README, Claims.",
+  "claims": [
+    {
+      "id": "way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: keep the instructions yourself</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Save your GPT's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: keep the instructions yourself</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Save your GPT's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "way-picture",
+      "needs": "0.3.3",
+      "html": "<figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"540\" poster=\"assets/loop-tab.webp\" data-text-px=\"32\" aria-label=\"Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt\"><source src=\"assets/loop-tab.av1.mp4\" type='video/mp4; codecs=\"av01.0.04M.08\"'><source src=\"assets/loop-tab.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "way-picture",
+      "needs": "0.4.0",
+      "html": "<figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Copy your GPT's instructions before Dec 11.</li><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Copy your GPT's instructions before Dec 11.</li><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste the instructions and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "way-limits",
+      "needs": "0.3.3",
+      "html": "<p>A Quickprompt is text only: it doesn't bring your GPT's knowledge files, apps or actions, and it doesn't choose a model. For those, migrate the GPT to a plugin.</p>"
+    },
+    {
+      "id": "trust",
+      "needs": "0.3.3",
+      "html": "<p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p>"
+    },
+    {
+      "id": "faq-sites",
+      "needs": "0.3.3",
+      "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div>"
+    },
+    {
+      "id": "faq-sites",
+      "needs": "0.4.0",
+      "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, Gemini, Claude and Grok, in Chrome on a computer.</p></div>"
+    },
+    {
+      "id": "faq-free",
+      "needs": "0.3.3",
+      "html": "<div><h3>Is Ghostype free?</h3><p>Yes. No account, no paid tier, and your Quickprompts stay on your device.</p></div>"
+    },
+    {
+      "id": "faq-skill-file",
+      "needs": "0.3.3",
+      "html": "<div><h3>Can Ghostype import a skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div>"
+    }
+  ]
+}

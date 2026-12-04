@@ -118,6 +118,16 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
 .policy .updated { color: var(--muted); }
 .policy li { margin-bottom: .5rem; }
 
+/* Answer pages (/custom-gpts-retiring, …): the answer first, then the Ghostype way, then a FAQ. */
+.answer { max-width: 820px; }
+#answer { padding-top: 40px; }
+#answer .sub { margin: 0 0 8px; max-width: none; }
+.answer h2 { font-size: 1.4rem; margin: 2rem 0 .75rem; }
+.answer li { margin-bottom: .5rem; }
+.answer .sources { margin-top: 2rem; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+.answer-media { margin: 24px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.answer .final { padding: 24px 0 0; }
+
 /* Walkthrough (/exemple, /example): one conversation as a timeline of six steps. Large type, so it
    reads when projected. Each step: number, name and Trigger chip; a short gist; the "You decide"
    callout, the most prominent part; the full answer folded away. */

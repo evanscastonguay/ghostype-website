@@ -1,8 +1,8 @@
 # docs.ghostype.ca
 
-The website for the Ghostype Chrome extension. It is plain static HTML and CSS, published by GitHub Pages from the `main` branch (root folder). There is no build step: edit the `.html` files and `assets/style.css` directly. The only JavaScript is `assets/player.js`, the click-to-play video player, `assets/chapters.js`, which wires the Tutorial steps to it, `assets/loops.js`, which runs the silent loops, and `assets/copy-link.js`, the phone's "Copy link" button (see "On a phone"), and `assets/counter.js`, the cookieless counter (see "The counter").
+The website for the Ghostype Chrome extension. It is plain static HTML and CSS, published by GitHub Pages from the `main` branch (root folder). There is no build step: edit the `.html` files and `assets/style.css` directly, except the claim blocks of the answer pages, which `node scripts/claims.js` writes and you commit (see "Claims"). The only JavaScript is `assets/player.js`, the click-to-play video player, `assets/chapters.js`, which wires the Tutorial steps to it, `assets/loops.js`, which runs the silent loops, and `assets/copy-link.js`, the phone's "Copy link" button (see "On a phone"), and `assets/counter.js`, the cookieless counter (see "The counter").
 
-Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and the Search Console check.
+Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and the Search Console check. `sitemap.xml` lists every public page (add new pages to it) and `robots.txt` points to it.
 
 ## Shared parts
 
@@ -11,6 +11,33 @@ Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and 
 - **The counter**: `assets/counter.js` counts each page visit and each click on a store link (`chromewebstore.google.com`) with GoatCounter, per page: a visit as the page's path (`/privacy.html` counts as `/privacy`), a click as the event `store-link: <page>`. No cookie, no storage, no third-party script (it sends GoatCounter's `/count` request itself). `SITE_CODE` at its top is the GoatCounter site code (`https://<code>.goatcounter.com`), filled in by the owner's setup; while it is empty nothing is sent. **Every page loads it** with `<script src="assets/counter.js" defer></script>` in its `<head>`: `tests/counter.spec.js` finds every `.html` page at the root (except redirects and the Search Console file), so a new page without it fails the tests. `privacy.html` ("This website") says exactly what is sent; change it with the counter.
 - **Install tags**: every "Add to Chrome" link on the site's own pages goes to the store listing tagged `?utm_source=site&utm_campaign=<page>&utm_content=<place>`, so the Chrome Web Store dashboard counts installs per page and place. `<page>` is `home`, `tutorial` or `privacy`; `<place>` is `header`, `hero` or `final`. The header is otherwise the same on every page (its campaign aside). The Walkthroughs keep their own talk tag (see below).
 - **Video player**: a `<div class="player" data-youtube-id="...">` holding a `<button class="player-play">` with our own thumbnail. Nothing loads from Google or YouTube until a visitor clicks. Then the youtube-nocookie player loads with autoplay and captions on. Put a "Plays from YouTube" note and an "Open on YouTube" link next to it. To start a player at a given second from another script, call `ghostypePlayer.play(playerElement, seconds)`, or set `data-start="seconds"` on the player so that clicking it starts there. `player.js` owns the YouTube URLs: `ghostypePlayer.watchUrl(playerElement, seconds)` gives the video's YouTube link at that second.
+
+## Answer pages
+
+An **answer page** answers one search question, for example `/custom-gpts-retiring` ("Custom GPTs are retiring", ghostype-chrome #148). Every one has the same shape and reuses the shared header, footer and phone behaviour:
+
+1. `<section id="answer">`: the direct answer first, including the platform's own options, with a `<p class="sources">` naming each source and `Checked on <time datetime="YYYY-MM-DD">…</time>`. Only facts the source says; recheck them and the date when you edit.
+2. `<section id="ghostype">`: the Ghostype way, a loop or screenshot of the real task, and one "Add to Chrome" in its `.final` block with the phone's line and "Copy link".
+3. `<section id="faq">`: a short FAQ (3 to 6 questions).
+
+Store links on an answer page are tagged `utm_source=<page slug>&utm_campaign=hub-pages&utm_content=<place>`: the page is the **Carrier**, `hub-pages` is the **Growth experiment** all answer pages share, and the place is `header` or `final`. Add each page to `ANSWER_PAGES` in `tests/helpers.js` (which also adds it to `tests/site.spec.js`'s checks) and to `sitemap.xml`. At most 2 new pages a week.
+
+## Claims
+
+Every statement the site's answer pages make about Ghostype comes from one **claims list**, `claims/claims.json`, and each claim records the store version it needs:
+
+```json
+{ "id": "faq-sites", "needs": "0.3.3", "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, …</p></div>" },
+{ "id": "faq-sites", "needs": "0.4.0", "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, Gemini, Claude and Grok, …</p></div>" }
+```
+
+- `id`: what the claim is about. Several claims may share an id, one per version where the wording changes.
+- `needs`: the lowest store version for which it is true.
+- `html`: what the page shows.
+
+`claims/store-version.json` holds the version the Chrome Web Store serves (`0.3.3` until 0.5.1 is live; ghostype-chrome #155's scheduled check updates it). A page holds claim blocks, `<!-- claim:<id> --><!-- /claim:<id> -->`, and `node scripts/claims.js` writes into each one the claim with that id needing the highest version not above the store's, or nothing when none is true yet. Its output is committed, so the claims are in the served HTML that search engines and AI answers read. After editing a claim, the store version or a block, run it and commit the pages; `node scripts/claims.js --check` (run by the site-checks workflow) fails when a page is out of date, and `--version 0.5.1` previews the pages for another version (don't commit that). The script has no dependencies.
+
+Any text about Ghostype in an answer page's `<main>` must sit inside a claim block (the phone's shared line aside); the tests check it, and check the page for a 0.3.3 store (ChatGPT only) and a 0.5.1 store (all four Supported sites) through `asStoreServes()` in `tests/helpers.js`. Other code reads the list through the script's exports (`claimFor(id, version)`, `text(claim)`, `storeVersion()`), for example a kit check.
 
 ## The Media record and its markers
 
@@ -111,6 +138,7 @@ npm test
 
 - `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`, `/exemple` serves `exemple.html`). Run `npm run serve` to browse it at http://localhost:4173.
 - `playwright.config.js` starts that server and defines the desktop and phone projects.
+- `tests/sitemap.spec.js` checks that `sitemap.xml` lists every public page and `robots.txt` points to it; `tests/custom-gpts-retiring.spec.js` checks the first answer page and its claims.
 - `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`, `walkthrough`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops, and that the hero places play the 4-site hero Loop).
 - `tests/helpers.js` holds the few helpers the specs share: the store `LISTING` address, `SUPPORTED_SITES` (the four site names), `PHONE` (the phone's line and "Copy link" wording), `HERO_PLACES` (where the 4-site hero Loop plays), `WALKTHROUGHS` (the Walkthrough pages and their per-language wording, the one list of them), the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
 - `.github/workflows/site-checks.yml` runs the tests on every push and pull request.

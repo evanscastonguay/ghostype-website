@@ -13,6 +13,8 @@ const POSTER_BUDGET = 60 * KB;
 // Where the loops go. The other Tutorial steps keep their screenshots.
 const LOOPS = { '/': ['.hero'], '/tutorial': ['#what', '#triggers', '#organise'] };
 for (const w of WALKTHROUGHS) LOOPS[w.path] = ['.hero'];
+// An answer page shows the Ghostype way as a loop (its claim way-picture).
+LOOPS['/custom-gpts-retiring'] = ['#ghostype'];
 // The pause control speaks the page's language: English, or the Walkthrough's own.
 const ENGLISH_LABELS = { pause: 'Pause the animation', play: 'Play the animation' };
 const labels = pagePath => WALKTHROUGHS.find(w => w.path === pagePath)?.loop ?? ENGLISH_LABELS;
