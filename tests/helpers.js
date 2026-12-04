@@ -153,4 +153,20 @@ const ghostypeOutsideClaims = page => page.evaluate(() => {
   return loose;
 });
 
-module.exports = { ANSWER_PAGES, asStoreServes, ghostypeOutsideClaims, words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };
+/**
+ * Every page of the site, as its address: each .html file at the root, except Google's Search
+ * Console check and pages that only redirect elsewhere. A page added later is in this list
+ * without a test edit. SITE_PAGE_FILE gives a page's file.
+ */
+const SITE_PAGES = (() => {
+  const fs = require('fs');
+  const path = require('path');
+  const root = path.join(__dirname, '..');
+  return fs.readdirSync(root)
+    .filter(f => f.endsWith('.html') && !f.startsWith('google'))
+    .filter(f => !/http-equiv="refresh"/.test(fs.readFileSync(path.join(root, f), 'utf8')))
+    .map(f => f === 'index.html' ? '/' : `/${f.replace(/\.html$/, '')}`);
+})();
+const SITE_PAGE_FILE = page => page === '/' ? 'index.html' : `${page.slice(1)}.html`;
+
+module.exports = { SITE_PAGES, SITE_PAGE_FILE, ANSWER_PAGES, asStoreServes, ghostypeOutsideClaims, words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };
