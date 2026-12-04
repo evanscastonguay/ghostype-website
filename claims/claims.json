@@ -90,6 +90,56 @@
       "id": "gems-faq-import",
       "needs": "0.3.3",
       "html": "<div><h3>Can Ghostype import the skill Google made from my Gem?</h3><p>Yes. Download the skill's <code>.zip</code> and import it in Ghostype: its <code>SKILL.md</code> becomes a Quickprompt. Its other files stay out; a Quickprompt is text only.</p></div>"
+    },
+    {
+      "id": "home-head",
+      "needs": "0.3.3",
+      "html": "<title>Ghostype: stop retyping prompts in ChatGPT</title><meta name=\"description\" content=\"Ghostype is a Chrome extension for ChatGPT. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.\"><link rel=\"preload\" as=\"image\" href=\"assets/loop-tab.webp\" fetchpriority=\"high\">"
+    },
+    {
+      "id": "home-head",
+      "needs": "0.4.0",
+      "html": "<title>Ghostype: stop retyping prompts in ChatGPT, Gemini, Claude and Grok</title><meta name=\"description\" content=\"Ghostype is a Chrome extension for ChatGPT, Gemini, Claude and Grok. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.\"><link rel=\"preload\" as=\"image\" href=\"assets/loop-sites.webp\" fetchpriority=\"high\">"
+    },
+    {
+      "id": "home-sites",
+      "needs": "0.3.3",
+      "html": "<p class=\"sub\">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT.</p>"
+    },
+    {
+      "id": "home-sites",
+      "needs": "0.4.0",
+      "html": "<p class=\"sub\">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT, Gemini, Claude and Grok.</p>"
+    },
+    {
+      "id": "home-hero-loop",
+      "needs": "0.3.3",
+      "html": "<figure class=\"loop hero-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"540\" poster=\"assets/loop-tab.webp\" data-text-px=\"32\" aria-label=\"Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt\"><source src=\"assets/loop-tab.av1.mp4\" type='video/mp4; codecs=\"av01.0.04M.08\"'><source src=\"assets/loop-tab.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "home-hero-loop",
+      "needs": "0.4.0",
+      "html": "<figure class=\"loop hero-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "home-works-on",
+      "needs": "0.3.3",
+      "html": "<p class=\"wrap center\">Works on <strong>ChatGPT</strong></p>"
+    },
+    {
+      "id": "home-works-on",
+      "needs": "0.4.0",
+      "html": "<p class=\"wrap center\">Works on <strong>ChatGPT</strong> · <strong>Gemini</strong> · <strong>Claude</strong> · <strong>Grok</strong></p>"
+    },
+    {
+      "id": "home-buttons",
+      "needs": "0.3.3",
+      "html": "<p>Your <dfn>Quickprompts</dfn>, your saved prompts, can also show as buttons on the chat page: one click puts the prompt in the message box. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
+    },
+    {
+      "id": "home-buttons",
+      "needs": "0.5.0",
+      "html": "<p>The <dfn>Dock</dfn> beside the message box holds your <dfn>Quickprompts</dfn>, your saved prompts, as buttons. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
     }
   ]
 }

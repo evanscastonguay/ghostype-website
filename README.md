@@ -1,6 +1,6 @@
 # docs.ghostype.ca
 
-The website for the Ghostype Chrome extension. It is plain static HTML and CSS, published by GitHub Pages from the `main` branch (root folder). There is no build step: edit the `.html` files and `assets/style.css` directly, except the claim blocks of the answer pages, which `node scripts/claims.js` writes and you commit (see "Claims"). The only JavaScript is `assets/player.js`, the click-to-play video player, `assets/chapters.js`, which wires the Tutorial steps to it, `assets/loops.js`, which runs the silent loops, and `assets/copy-link.js`, the phone's "Copy link" button (see "On a phone"), and `assets/counter.js`, the cookieless counter (see "The counter").
+The website for the Ghostype Chrome extension. It is plain static HTML and CSS, published by GitHub Pages from the `main` branch (root folder). There is no build step: edit the `.html` files and `assets/style.css` directly, except the claim blocks of the Home page and the answer pages, which `node scripts/claims.js` writes and you commit (see "Claims"). The only JavaScript is `assets/player.js`, the click-to-play video player, `assets/chapters.js`, which wires the Tutorial steps to it, `assets/loops.js`, which runs the silent loops, and `assets/copy-link.js`, the phone's "Copy link" button (see "On a phone"), and `assets/counter.js`, the cookieless counter (see "The counter").
 
 Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and the Search Console check. `sitemap.xml` lists every public page (add new pages to it) and `robots.txt` points to it.
 
@@ -24,7 +24,7 @@ Store links on an answer page are tagged `utm_source=<page slug>&utm_campaign=hu
 
 ## Claims
 
-Every statement the site's answer pages make about Ghostype comes from one **claims list**, `claims/claims.json`, and each claim records the store version it needs:
+Every statement the site's answer pages make about Ghostype, and what the Home page says about the sites it works on and the Dock (its title and description, hero line, hero Loop, "Works on" row and buttons benefit: the `home-*` claims), comes from one **claims list**, `claims/claims.json`, and each claim records the store version it needs:
 
 ```json
 { "id": "faq-sites", "needs": "0.3.3", "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, …</p></div>" },
@@ -37,7 +37,19 @@ Every statement the site's answer pages make about Ghostype comes from one **cla
 
 `claims/store-version.json` holds the version the Chrome Web Store serves (`0.3.3` until 0.5.1 is live; ghostype-chrome #155's scheduled check updates it). A page holds claim blocks, `<!-- claim:<id> --><!-- /claim:<id> -->`, and `node scripts/claims.js` writes into each one the claim with that id needing the highest version not above the store's, or nothing when none is true yet. Its output is committed, so the claims are in the served HTML that search engines and AI answers read. After editing a claim, the store version or a block, run it and commit the pages; `node scripts/claims.js --check` (run by the site-checks workflow) fails when a page is out of date, and `--version 0.5.1` previews the pages for another version (don't commit that). The script has no dependencies.
 
-Any text about Ghostype in an answer page's `<main>` must sit inside a claim block (the phone's shared line aside); the tests check it, and check the page for a 0.3.3 store (ChatGPT only) and a 0.5.1 store (all four Supported sites) through `asStoreServes()` in `tests/helpers.js`. Other code reads the list through the script's exports (`claimFor(id, version)`, `text(claim)`, `storeVersion()`), for example a kit check.
+Any text about Ghostype in an answer page's `<main>` must sit inside a claim block (the phone's shared line aside); the tests check it, and check the page for a 0.3.3 store (ChatGPT only) and a 0.5.1 store (all four Supported sites) through `asStoreServes()` in `tests/helpers.js`. Other code reads the list through the script's exports (`claimFor(id, version)`, `text(claim)`, `storeVersion()`), for example a kit check. The Home page's tests check it the same way for a 0.3.3 store (ChatGPT only, no Dock) and a 0.5.1 store; its other tests look at it as a 0.5.1 store serves it.
+
+### The store-version check
+
+Nobody has to remember to switch the claims: `.github/workflows/store-version.yml` runs every day (and by hand from the Actions tab) on `main`. It runs `node scripts/store-version.js`, which reads the version in the Details of the store listing (`source` in `claims/store-version.json`, in English):
+
+- **Same version**: nothing happens.
+- **New version**: it writes the version and the date to `claims/store-version.json`, rewrites the pages' claim blocks with `scripts/claims.js`, and the workflow commits that to `main` as `github-actions[bot]` and asks GitHub Pages to publish it. This mechanical commit keeps the claims true (ghostype-chrome ADR 0008). It then comments on the open "Growth report" issue in aifuse99/ghostype-chrome.
+- **Unreadable** (the store is unreachable, errs, or its page no longer shows a version): the stored version and the pages stay as they are, the failure goes on the same issue, and the run fails, so GitHub tells the owner.
+
+The comment needs the repository secret **`GHOSTYPE_CHROME_ISSUES_TOKEN`**: a token that may comment on issues in aifuse99/ghostype-chrome (a fine-grained token with that repository and "Issues: Read and write", or a classic token with `public_repo`). Without it the workflow writes the comment to its log and run summary instead, and still updates the site. The "Growth report" issue is the one ghostype-chrome's weekly Growth report creates; while there is none, the comment goes to the log too.
+
+`tests/store-version.spec.js` runs the script in a copy of the site on recorded store pages (`tests/fixtures/store/`: `0.3.3.html`, recorded 2026-12-04 and cut down to its Details; `0.5.1.html`, the same with the version changed; `no-version.html`) and on an unreachable address, never the real store. If the store changes its page and the check starts failing, record the new page there and fix `versionOnPage()`.
 
 ## The Media record and its markers
 
@@ -137,7 +149,7 @@ npm test
 ```
 
 - `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`, `/exemple` serves `exemple.html`). Run `npm run serve` to browse it at http://localhost:4173.
-- `playwright.config.js` starts that server and defines the desktop and phone projects.
+- `playwright.config.js` starts that server and defines the desktop and phone projects. It reuses a server already on port 4173; to test two checkouts at once, give one its own port: `SITE_PORT=4174 npm test`.
 - `tests/sitemap.spec.js` checks that `sitemap.xml` lists every public page and `robots.txt` points to it; `tests/custom-gpts-retiring.spec.js` checks the first answer page and its claims.
 - `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`, `walkthrough`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops, and that the hero places play the 4-site hero Loop).
 - `tests/helpers.js` holds the few helpers the specs share: the store `LISTING` address, `SUPPORTED_SITES` (the four site names), `PHONE` (the phone's line and "Copy link" wording), `HERO_PLACES` (where the 4-site hero Loop plays), `WALKTHROUGHS` (the Walkthrough pages and their per-language wording, the one list of them), the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
