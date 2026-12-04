@@ -60,6 +60,36 @@
       "id": "faq-skill-file",
       "needs": "0.3.3",
       "html": "<div><h3>Can Ghostype import a skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div>"
+    },
+    {
+      "id": "gems-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: take your Gem's instructions to ChatGPT</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "gems-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: take your Gem's instructions to any chat</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any of those chats, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "gems-way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the skill becomes a Quickprompt whose Trigger is the skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "gems-way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the skill becomes a Quickprompt whose Trigger is the skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "gems-way-limits",
+      "needs": "0.3.3",
+      "html": "<p>A Quickprompt is text only: it doesn't bring your Gem's files or tools. For those, use the skill Google made from your Gem.</p>"
+    },
+    {
+      "id": "gems-faq-import",
+      "needs": "0.3.3",
+      "html": "<div><h3>Can Ghostype import the skill Google made from my Gem?</h3><p>Yes. Download the skill's <code>.zip</code> and import it in Ghostype: its <code>SKILL.md</code> becomes a Quickprompt. Its other files stay out; a Quickprompt is text only.</p></div>"
     }
   ]
 }

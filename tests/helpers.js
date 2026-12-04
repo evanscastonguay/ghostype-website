@@ -109,7 +109,8 @@ const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
  * itself and the Growth experiment is "hub-pages", the one experiment id for all of them.
  */
 const ANSWER_PAGES = [
-  { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' }
+  { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' },
+  { path: '/gems-moving-to-skills', carrier: 'gems-moving-to-skills', experiment: 'hub-pages' }
 ];
 
 /**
