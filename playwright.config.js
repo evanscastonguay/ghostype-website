@@ -1,7 +1,8 @@
 // @ts-check
 const { defineConfig, devices } = require('@playwright/test');
 
-const port = 4173;
+// SITE_PORT lets two checkouts run their tests at once, each against its own pages.
+const port = Number(process.env.SITE_PORT) || 4173;
 
 module.exports = defineConfig({
   testDir: 'tests',

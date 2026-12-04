@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { currentTime, SUPPORTED_SITES, HERO_PLACES, WALKTHROUGHS, MEDIA } = require('./helpers');
+const { asStoreServes, currentTime, SUPPORTED_SITES, HERO_PLACES, WALKTHROUGHS, MEDIA } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const KB = 1024;
@@ -151,7 +151,8 @@ test('every Loop file, poster and step image in the Media record is in assets/',
 });
 
 // The 4-site hero Loop (spec #133): the same /rew + Tab on ChatGPT, Gemini, Claude and Grok. It is the
-// Home page's hero and the Tutorial's first step, named in the markup by its Media record name.
+// Home page's hero (once the store serves 0.5.1: a claim, README "Claims") and the Tutorial's first
+// step, named in the markup by its Media record name.
 const HERO_LOOP = MEDIA.loops.find(l => l.name === 'loop-sites');
 
 test('the Media record lists the 4-site hero Loop', () => {
@@ -160,6 +161,7 @@ test('the Media record lists the 4-site hero Loop', () => {
 
 for (const [pagePath, place] of HERO_PLACES) {
   test(`${pagePath} ${place}: plays the 4-site hero Loop, naming the four Supported sites`, async ({ page }) => {
+    await asStoreServes(page, '0.5.1'); // the 4-site hero Loop is the Home page's once the store serves 0.5.1
     await page.goto(pagePath);
     const video = page.locator(`${place} .loop video`);
     await expect(video).toHaveAttribute('poster', `assets/${HERO_LOOP.poster}`);
@@ -170,6 +172,7 @@ for (const [pagePath, place] of HERO_PLACES) {
 
   test(`${pagePath} ${place}: the hero Loop plays without a click at desktop width`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'desktop width only');
+    await asStoreServes(page, '0.5.1'); // the 4-site hero Loop is the Home page's once the store serves 0.5.1
     await page.goto(pagePath);
     const video = page.locator(`${place} .loop video`);
     await video.scrollIntoViewIfNeeded();
@@ -181,6 +184,7 @@ for (const [pagePath, place] of HERO_PLACES) {
   test(`${pagePath} ${place}: with reduced motion the hero Loop stays on its poster, with a button to play it`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const fetched = recordVideo(page);
+    await asStoreServes(page, '0.5.1'); // the 4-site hero Loop is the Home page's once the store serves 0.5.1
     await page.goto(pagePath);
     const loop = page.locator(`${place} .loop`);
     await loop.scrollIntoViewIfNeeded();

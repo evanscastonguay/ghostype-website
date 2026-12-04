@@ -119,6 +119,8 @@ const ANSWER_PAGES = [
 async function asStoreServes(page, version) {
   const claims = require('../scripts/claims');
   await page.route(url => url.hostname === 'localhost', async route => {
+    // Only pages: videos and images load untouched (a video's range requests need the real server).
+    if (route.request().resourceType() !== 'document') return route.fallback();
     const response = await route.fetch();
     if (!(response.headers()['content-type'] || '').startsWith('text/html')) return route.fulfill({ response });
     return route.fulfill({ response, body: claims.render(await response.text(), version) });
