@@ -140,6 +140,36 @@
       "id": "home-buttons",
       "needs": "0.5.0",
       "html": "<p>The <dfn>Dock</dfn> beside the message box holds your <dfn>Quickprompts</dfn>, your saved prompts, as buttons. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
+    },
+    {
+      "id": "save-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "save-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any of those chats, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "save-way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In ChatGPT, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol>"
+    },
+    {
+      "id": "save-way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol>"
+    },
+    {
+      "id": "claude-way",
+      "needs": "0.4.0",
+      "html": "<section class=\"soft\" id=\"ghostype\"><div class=\"answer wrap\"><h2>The Ghostype way in Claude: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of Claude, ChatGPT, Gemini and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In a Claude chat on claude.ai, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p><figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure><ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In Claude, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol><p>A Quickprompt works next to Claude's own options: keep standing preferences in your instructions, and keep the prompts you send as written in Quickprompts, the same in each of those chats. Ghostype also imports a skill's <code>SKILL.md</code> as a Quickprompt.</p><div class=\"final\"><a class=\"cta\" href=\"https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-claude&amp;utm_campaign=hub-pages&amp;utm_content=final\">Add to Chrome</a><div class=\"on-phone\"><p>Ghostype runs in Chrome on a computer.</p><button class=\"copy-link\" type=\"button\">Copy link</button></div><p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p></div></div></section>"
+    },
+    {
+      "id": "claude-faq-ghostype",
+      "needs": "0.4.0",
+      "html": "<div><h3>How is a Quickprompt different from a Claude skill?</h3><p>You choose when a Quickprompt is used: you type its Trigger and see the full text in the message box before you send it. Claude decides when to use a skill, from your request. Ghostype can import a skill's <code>SKILL.md</code> as a Quickprompt.</p></div>"
     }
   ]
 }
