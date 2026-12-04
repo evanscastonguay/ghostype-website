@@ -1,0 +1,50 @@
+{
+  "carrier": "hn-converter",
+  "place": "Show HN",
+  "site": "hacker-news",
+  "form": "post",
+  "account": "hackerNews",
+  "where": {
+    "url": "https://news.ycombinator.com/submit",
+    "how": "Submit a story: a title you write that begins with \"Show HN:\", the converter link below as its URL, and, if you want, a short text you write yourself (what it is, why now, how it works)."
+  },
+  "when": {
+    "text": "Wednesday Dec 9, 2026, at 15:00 UTC (10:00 in New York, 07:00 in San Francisco), then stay about 3 hours to reply",
+    "why": "A US-morning weekday post: the 15:00–18:00 UTC band reached 100 points most often in a year of Show HN posts, and Dec 9 leaves two days before custom GPTs retire. The studies disagree on the best day and say timing matters far less than the title and the project.",
+    "sources": [
+      "https://codetrendy.com/blog/show-hn-data-study",
+      "https://syften.com/blog/best-time-to-post-on-hacker-news/"
+    ]
+  },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [
+      { "rule": "Show HN is for something you've made that other people can play with; it must be ready for users to try, without barriers such as sign-ups. Blog posts, sign-up pages, newsletters and lists are off topic.", "source": "https://news.ycombinator.com/showhn.html" },
+      { "rule": "The title begins with \"Show HN\". You must be around to discuss it.", "source": "https://news.ycombinator.com/showhn.html" },
+      { "rule": "\"Please don't put generated text in HN posts. Write your text yourself—HN is for sharing between humans.\" Comments: \"Don't post generated text or AI-edited text.\" So this kit gives facts, links and a checklist, and you write every word, replies included.", "source": "https://news.ycombinator.com/newsguidelines.html" },
+      { "rule": "Don't ask friends to upvote or comment, and don't solicit upvotes, comments or submissions.", "source": "https://news.ycombinator.com/showhn.html" },
+      { "rule": "Titles: no uppercase or exclamation points to stand out, no \"how great\" wording, don't editorialize.", "source": "https://news.ycombinator.com/newsguidelines.html" },
+      { "rule": "Don't use HN primarily for promotion: posting your own work part of the time is fine.", "source": "https://news.ycombinator.com/newsguidelines.html" }
+    ]
+  },
+  "disclosure": "Post it as a Show HN from your own account: that says you made it. In your text, say the converter sits on the website of Ghostype, your extension.",
+  "facts": [
+    "What it is: {{claim:kit-converter-what}}",
+    "{{claim:kit-converter-private}}",
+    "Why now: OpenAI retires custom GPTs on Dec 11, 2026, on every ChatGPT plan; FedRAMP workspaces and Enterprise workspaces with an approved deferral have until Feb 28, 2027 (https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq).",
+    "OpenAI's own path: \"Migrate to plugin\" in My GPTs turns the instructions into a skill and the knowledge files into reference files; it uses the latest published version, and the selected model and custom actions don't carry over (same source). The converter is for people who also want a copy of the instructions they control.",
+    "Who made it: you. It is on the website of Ghostype. {{claim:kit-ghostype-what}}",
+    "The page also answers the retirement question itself (dates, migration, other options), with its source and the date it was checked."
+  ],
+  "checklist": [
+    "Write the title yourself: it begins with \"Show HN:\" and says plainly what the converter does. No capitals or exclamation points to stand out.",
+    "Submit the converter link below as the URL. Write any text yourself; don't paste from this kit.",
+    "Try the converter once on the live page before posting, with a real GPT's instructions.",
+    "Stay about 3 hours after posting and reply yourself, in your own words. Say what it doesn't do (knowledge files, actions, model choice).",
+    "Don't ask anyone to upvote or comment, and don't share the HN link asking for votes.",
+    "After posting, record the link on this issue with the prefilled Posted line."
+  ],
+  "links": [
+    { "label": "The converter (submit this as the URL)", "url": "https://docs.ghostype.ca/custom-gpts-retiring?utm_source=hn-converter&utm_campaign=launch-converter#converter" }
+  ]
+}

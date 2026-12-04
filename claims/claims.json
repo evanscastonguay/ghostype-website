@@ -205,6 +205,26 @@
       "id": "chatgpt-faq-ghostype",
       "needs": "0.3.3",
       "html": "<div><h3>How is a Quickprompt different from custom instructions?</h3><p>Custom instructions apply to every new chat. A Quickprompt is used only when you type its Trigger, and you see its full text in the message box before you send it.</p></div>"
+    },
+    {
+      "id": "kit-ghostype-what",
+      "needs": "0.3.3",
+      "html": "Ghostype is a free Chrome extension that saves your prompts on your computer: type a prompt's short Trigger in ChatGPT and press Tab, and the full prompt appears in the message box."
+    },
+    {
+      "id": "kit-ghostype-what",
+      "needs": "0.4.0",
+      "html": "Ghostype is a free Chrome extension that saves your prompts on your computer: type a prompt's short Trigger in ChatGPT, Gemini, Claude or Grok and press Tab, and the full prompt appears in the message box."
+    },
+    {
+      "id": "kit-converter-what",
+      "needs": "0.3.3",
+      "html": "The converter turns a GPT's name and instructions into a SKILL.md file in the Agent Skills format, with a suggested Trigger and the text to save as a Ghostype Quickprompt."
+    },
+    {
+      "id": "kit-converter-private",
+      "needs": "0.3.3",
+      "html": "It runs in the web page: nothing you paste is sent anywhere. It is free, with no account and nothing to install."
     }
   ]
 }
