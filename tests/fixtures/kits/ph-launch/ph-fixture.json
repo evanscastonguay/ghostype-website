@@ -1,0 +1,29 @@
+{
+  "carrier": "ph-fixture",
+  "place": "Product Hunt",
+  "site": "product-hunt",
+  "form": "post",
+  "account": "productHunt",
+  "where": { "url": "https://www.producthunt.com/posts/new", "how": "Schedule a launch." },
+  "when": { "text": "Tue Dec 15, 12:01 am Pacific", "why": "A fixture.", "sources": ["https://help.producthunt.com/en/articles/17734355-3-set-your-goals-and-pick-your-launch-date"] },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [{ "rule": "Never ask for upvotes.", "source": "https://help.producthunt.com/en/articles/17734384-5-how-to-promote-your-launch-and-what-to-avoid" }]
+  },
+  "disclosure": "Launch it as its maker, from your own account.",
+  "listing": {
+    "name": "Ghostype",
+    "tagline": "Prompt shortcuts for AI chats",
+    "description": "{{claim:faq-sites}}",
+    "tags": ["Chrome Extensions", "Productivity"],
+    "url": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=ph-fixture&utm_campaign=launch-fixture",
+    "thumbnail": { "file": "src/assets/ghostype.png", "note": "Crop to a 240x240 square." },
+    "gallery": [
+      { "file": "store-assets/v0.5.1/screenshot-1.png", "caption": "The /rewrite Trigger on gemini.google.com" },
+      { "file": "store-assets/v0.5.1/screenshot-2.png", "caption": "The same on chatgpt.com" }
+    ]
+  },
+  "facts": ["{{claim:trust}}"],
+  "checklist": ["Write the maker comment yourself."],
+  "links": [{ "label": "The store listing", "url": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=ph-fixture&utm_campaign=launch-fixture" }]
+}

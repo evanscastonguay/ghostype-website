@@ -1,0 +1,44 @@
+{
+  "carrier": "reddit-chrome-extensions",
+  "place": "r/chrome_extensions",
+  "site": "reddit",
+  "form": "post",
+  "account": "reddit",
+  "where": {
+    "url": "https://www.reddit.com/r/chrome_extensions/submit",
+    "how": "A text post with the title and body below, and a screenshot or the four-site Loop attached. Pick the flair the sidebar offers for your own extension, if any."
+  },
+  "when": {
+    "text": "Wednesday of the launch week, at 14:00 UTC (09:00 in New York), then stay 1–2 hours to reply",
+    "why": "Weekday mornings, US Eastern, do best for tech subreddits; a day after r/ClaudeAI, so you reply to one post at a time and the two never look like a cross-post.",
+    "sources": [
+      "https://redship.io/free-tools/best-time-to-post-on-reddit",
+      "https://www.rankcow.com/blog/best-time-to-post-on-reddit"
+    ]
+  },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [
+      { "rule": "Self-promotion: \"Allowed with conditions. Website spam and spamming across multiple subreddits is not allowed.\" All posts should be about Chrome extensions; keep posts and comments constructive (rules checked by the tracker on 2026-11-20).", "source": "https://rankhog.com/subreddits/chrome_extensions" },
+      { "rule": "No spam (website spam, misleading or malicious websites, clickbait), no vote brigading; moderators have the final say.", "source": "https://rankhog.com/subreddits/chrome_extensions" },
+      { "rule": "Build lessons and demos do well here; a post that is only an ad does not (growth research, 2026-12-04).", "source": "https://www.threadotter.com/subreddit-rules/chrome_extensions" },
+      { "rule": "Reddit's rules: take part authentically, don't spam, don't manipulate votes; no near-identical posts across subreddits.", "source": "https://redditinc.com/policies/reddit-rules" }
+    ]
+  },
+  "disclosure": "(Disclosure: it's my extension, and it's free.)",
+  "post": {
+    "title": "Lessons from taking my MV3 extension from one AI chat site to four, with no per-site code",
+    "body": "My extension used to work on chatgpt.com only. It now runs on four chat sites, and a few things I learned on the way may save someone else a week.\n\n1. **Group sites by their editor, not by site.** Each chat's message box is one of a few editor families: a plain text box, ProseMirror/Tiptap, or Quill. Handling the families instead of the sites meant no selectors per site, and a new site is mostly a row in a test table.\n2. **Insert text the way a user would.** ProseMirror keeps its own document model and ignores DOM changes it didn't see; of five insertion techniques I compared, only execCommand('insertText') kept blank lines, spaces and undo right. It still scrambles multi-line text in Lexical editors, so those sites stay out for now.\n3. **Draw your UI in a Shadow DOM.** The button panel sits next to four very different pages; its own Shadow DOM keeps their CSS out and mine in, in both light and dark themes.\n4. **New host permissions hold the update.** Chrome keeps the new version from users of the old one until they approve the new sites, so say what changed in the listing and the release notes.\n5. **Ask for optional permissions at the moment of use.** The only network request is an import from GitHub, and its hosts are optional permissions requested on that click, so the install asks for nothing extra.\n6. **Test on stand-ins, check the real sites separately.** Playwright drives the real extension on stand-in pages in CI; a live check against the real sites runs weekly, because their markup changes without notice.\n\nWhat it does: {{claim:kit-extension-what}} {{claim:kit-extension-private}}\n\nhttps://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-chrome-extensions&utm_campaign=launch-extension\n\nQuestions about any of these welcome, especially from anyone fighting rich-text editors.\n\n(Disclosure: it's my extension, and it's free.)"
+  },
+  "checklist": [
+    "Read r/chrome_extensions' sidebar rules first (Reddit blocks automated reads of its rules, so the rules above come from trackers).",
+    "Attach one image: store-assets/v0.5.1/screenshot-1.png from ghostype-chrome (the /rewrite Trigger on Gemini, with the Dock), or the website's assets/loop-sites.mp4.",
+    "Check each lesson against your own memory of the work and drop any you would not defend in the comments.",
+    "Edit the words so they sound like you; keep the link and the disclosure line. Don't reuse the r/ClaudeAI text.",
+    "Reply to questions yourself for 1–2 hours. Don't ask for upvotes.",
+    "After posting, record the link on this issue with the prefilled Posted line."
+  ],
+  "links": [
+    { "label": "The store listing", "url": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-chrome-extensions&utm_campaign=launch-extension" }
+  ]
+}

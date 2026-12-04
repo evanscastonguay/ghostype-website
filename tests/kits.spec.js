@@ -7,7 +7,7 @@ const { spawnSync } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { loadKit, listKits, checkKit, checkKits, renderIssue } = require('../scripts/kits.js');
+const { loadKit, listKits, checkKit, checkKits, renderIssue, launchWindow, waitingKits } = require('../scripts/kits.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const FIXTURE = name => loadKit(path.join(__dirname, 'fixtures', 'kits', name));
@@ -61,6 +61,38 @@ test('written text in a Hacker News kit fails the kit check: facts, links and a 
 test('written text in a Product Hunt comment kit fails the kit check', () => {
   const problems = checkKit(FIXTURE('ph-comment-written-text'), { version: '0.3.3' });
   expect(problems).toEqual([expect.stringMatching(/ph-fixture.*Product Hunt.*written text/)]);
+});
+
+test('a Product Hunt launch kit has the listing fields within Product Hunt\'s limits, gallery images from the store-assets pipeline, and no written text', () => {
+  expect(checkKit(FIXTURE('ph-launch'), { version: '0.3.3' })).toEqual([]);
+
+  const kit = FIXTURE('ph-launch');
+  const listing = kit.places[0].listing;
+  listing.tagline = 'x'.repeat(61);
+  listing.tags = ['a', 'b', 'c', 'd'];
+  listing.gallery[1].file = 'my-own-screenshot.png';
+  listing.url = 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa';
+  kit.places[0].post = { body: 'Hi Product Hunt! I made Ghostype.' };
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([
+    expect.stringMatching(/ph-fixture.*tagline.*60/),
+    expect.stringMatching(/ph-fixture.*tags.*1 to 3/),
+    expect.stringMatching(/ph-fixture.*gallery image my-own-screenshot\.png.*store-assets/),
+    expect.stringMatching(/ph-fixture.*not tagged utm_source=ph-fixture/),
+    expect.stringMatching(/ph-fixture.*Product Hunt.*written text/)
+  ]);
+
+  delete kit.places[0].listing;
+  delete kit.places[0].post;
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/ph-fixture.*listing/)]);
+});
+
+test('the issue shows a Product Hunt launch\'s listing fields, gallery images and maker comment facts, with no comment to paste', () => {
+  const body = renderIssue(FIXTURE('ph-launch'), { version: '0.3.3', today: '2026-12-08' });
+  expect(body).toContain('Tagline: Prompt shortcuts for AI chats');
+  expect(body).toContain('ChatGPT, on chatgpt.com, in Chrome on a computer.');
+  expect(body).toMatch(/store-assets\/v0\.5\.1\/screenshot-1\.png.*gemini\.google\.com/);
+  expect(body).toContain('Write every word yourself');
+  expect(body).not.toContain('```text');
 });
 
 test('a place must say where, when (with sources) and its rules as checked on a date, each with a source', () => {
@@ -255,4 +287,125 @@ test('a thread answer needs its thread\'s link, title and date, asked in the 14 
   const none = WEEK();
   delete answerOf(none).thread;
   expect(checkKit(none, { version: '0.3.3' })).toEqual([expect.stringMatching(/thread: needs its url, title and date/)]);
+});
+
+// The extension launch kit (ghostype-chrome #158): r/ClaudeAI, r/chrome_extensions,
+// r/PromptEngineering and Product Hunt, once the store serves 0.5.1.
+const EXTENSION = () => loadKit(path.join(ROOT, 'kits', 'launch-extension'));
+const SERVED = { version: '0.5.1', checked: '2026-12-08', today: '2026-12-09' };
+
+test('the extension launch kit fails the kit check, and gets no issue, while the store serves 0.3.3', () => {
+  const problems = checkKit(EXTENSION(), { version: '0.3.3' });
+  expect(problems).toContainEqual(expect.stringMatching(/needs the store to serve 0\.5\.1; the store serves 0\.3\.3/));
+  expect(problems).toContainEqual(expect.stringMatching(/claim kit-extension-what is not true while the store serves 0\.3\.3/));
+  expect(() => renderIssue(EXTENSION(), { version: '0.3.3', checked: '2026-12-04' })).toThrow(/needs the store to serve 0\.5\.1/);
+  expect(checkKit(EXTENSION(), { version: '0.5.1' })).toEqual([]);
+});
+
+test('the extension launch kit\'s issue: the first full week after 0.5.1, four places, each tagged with its own Carrier to the store listing', () => {
+  const body = renderIssue(EXTENSION(), SERVED);
+  expect(body).toContain('**When:** 2026-12-14 to 2026-12-20');
+  for (const place of ['r/ClaudeAI', 'r/chrome_extensions', 'r/PromptEngineering', 'Product Hunt']) expect(body).toContain(`## ${place}`);
+  const lines = [...pasted(body).matchAll(POSTED)].map(([, , carrier, experiment]) => `${carrier} ${experiment}`);
+  expect(lines).toEqual(['reddit-claudeai', 'reddit-chrome-extensions', 'reddit-promptengineering', 'product-hunt'].map(c => `${c} launch-extension`));
+  for (const carrier of ['reddit-claudeai', 'reddit-chrome-extensions', 'reddit-promptengineering', 'product-hunt']) {
+    expect(body).toContain(`https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=${carrier}&utm_campaign=launch-extension`);
+  }
+  expect(body).not.toContain('{{claim:');
+  expect(body).toContain('ChatGPT, Claude, Gemini and Grok');
+});
+
+test('the three Reddit posts differ: no sentence of one is in another', () => {
+  const reddit = EXTENSION().places.filter(p => p.site === 'reddit');
+  expect(reddit).toHaveLength(3);
+  const sentences = place => new Set(place.post.body.split(/(?<=[.!?:])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 30 && !s.includes('{{claim:')));
+  for (const a of reddit) {
+    for (const b of reddit) {
+      if (a === b) continue;
+      expect([...sentences(a)].filter(s => sentences(b).has(s)), `${a.carrier} and ${b.carrier}`).toEqual([]);
+    }
+  }
+  expect(new Set(reddit.map(p => p.post.title)).size).toBe(3);
+  expect(new Set(reddit.map(p => p.disclosure)).size).toBe(3);
+});
+
+test('the r/ClaudeAI post is a "Built with Claude" post: what was built, how Claude was used, a demo and a prompt', () => {
+  const claude = EXTENSION().places.find(p => p.carrier === 'reddit-claudeai');
+  expect(claude.where.how).toMatch(/Built with Claude/);
+  const body = renderIssue(EXTENSION(), SERVED);
+  const section = body.slice(body.indexOf('## r/ClaudeAI'), body.indexOf('## r/chrome_extensions'));
+  expect(section).toMatch(/What I built/);
+  expect(section).toMatch(/How I used Claude/);
+  expect(section).toMatch(/Demo/);
+  expect(section).toMatch(/A prompt/);
+  expect(section).toContain('https://www.youtube.com/watch?v=');
+});
+
+test('the Product Hunt part has the listing fields, gallery images from the store-assets pipeline, a launch-day checklist and maker comment facts only', () => {
+  const ph = EXTENSION().places.find(p => p.site === 'product-hunt');
+  expect(ph.post).toBeUndefined();
+  expect(ph.listing.gallery.length).toBeGreaterThanOrEqual(2);
+  for (const image of ph.listing.gallery) expect(image.file).toMatch(/^store-assets\/v0\.5\.1\//);
+  expect(ph.checklist.join(' ')).toMatch(/12:01 am Pacific/);
+  expect(ph.facts.length).toBeGreaterThan(3);
+});
+
+// The launch window of a kit that waits for a store version (kit.json "needs"): the first full
+// week, Monday to Sunday, after the store started serving it, never touching Dec 21–Jan 4.
+
+test('a launch window is the first full Monday-to-Sunday week after the day the store started serving the version', () => {
+  expect(launchWindow('2026-12-08')).toEqual({ from: '2026-12-14', to: '2026-12-20' }); // a Tuesday
+  expect(launchWindow('2026-12-12')).toEqual({ from: '2026-12-14', to: '2026-12-20' }); // a Saturday
+  // Read on a Monday: that week is not full after it, so the next one.
+  expect(launchWindow('2026-12-07')).toEqual({ from: '2026-12-14', to: '2026-12-20' });
+});
+
+test('a launch window never touches Dec 21–Jan 4: the holidays push it to the first full week after', () => {
+  expect(launchWindow('2026-12-14')).toEqual({ from: '2027-01-11', to: '2027-01-17' });
+  expect(launchWindow('2026-12-29')).toEqual({ from: '2027-01-11', to: '2027-01-17' });
+  expect(launchWindow('2027-01-04')).toEqual({ from: '2027-01-11', to: '2027-01-17' });
+  expect(launchWindow('2027-12-13')).toEqual({ from: '2028-01-10', to: '2028-01-16' });
+  expect(launchWindow('2027-12-06')).toEqual({ from: '2027-12-13', to: '2027-12-19' });
+});
+
+test('a kit that needs a store version fails the kit check, and gets no issue, while the store serves an earlier one', () => {
+  const kit = FIXTURE('waits-for-version');
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/needs the store to serve 0\.5\.1.*serves 0\.3\.3/)]);
+  expect(() => renderIssue(kit, { version: '0.3.3', checked: '2026-12-04' })).toThrow(/needs the store to serve 0\.5\.1/);
+  expect(checkKit(kit, { version: '0.5.1' })).toEqual([]);
+});
+
+test('checking every kit, a kit that waits for a store version is checked as for that version and reported as waiting', () => {
+  const kits = [FIXTURE('claim-not-true'), FIXTURE('waits-for-version')];
+  kits[0].places = [];
+  expect(checkKits(kits, { version: '0.3.3' })).toEqual([]);
+  expect(waitingKits(kits, { version: '0.3.3' })).toEqual([expect.stringMatching(/waits-for-version.*0\.5\.1.*0\.3\.3/)]);
+  expect(waitingKits(kits, { version: '0.5.1' })).toEqual([]);
+  // Its words are still checked: a broken claim fails even while it waits.
+  kits[1].places[0].post.body += ' {{claim:no-such-claim}}';
+  expect(checkKits(kits, { version: '0.3.3' })).toEqual([expect.stringMatching(/waits-for-version.*no claim "no-such-claim"/)]);
+});
+
+test('once the store serves the version a kit needs, its issue gives the first full week after the day it started serving it', () => {
+  const body = renderIssue(FIXTURE('waits-for-version'), { version: '0.5.1', checked: '2026-12-08', today: '2026-12-09' });
+  expect(body).toContain('**When:** 2026-12-14 to 2026-12-20');
+  expect(body).toMatch(/first full week after the store started serving 0\.5\.1 \(2026-12-08\)/);
+  // Made later than that week's start: the next full week after today.
+  const late = renderIssue(FIXTURE('waits-for-version'), { version: '0.5.1', checked: '2026-12-08', today: '2026-12-15' });
+  expect(late).toContain('**When:** 2027-01-11 to 2027-01-17');
+});
+
+test('when the owner\'s Reddit account has little history, a kit that waits keeps its Reddit posts, suggests two weeks of ordinary participation and moves the date', () => {
+  const kit = FIXTURE('waits-for-version');
+  const quiet = renderIssue(kit, { version: '0.5.1', checked: '2026-12-08', today: '2026-12-09', accounts: accounts({ has: true, ageMonths: 0, karma: 3, active: false }) });
+  expect(quiet).toContain('## r/Fixture');
+  expect(quiet).not.toMatch(/Dropped:/);
+  expect(quiet).toMatch(/little history \(no posts or comments yet, karma 3/);
+  expect(quiet).toMatch(/about two weeks of ordinary participation/);
+  // Two weeks from Dec 9 is Dec 23: the holidays push the window to January.
+  expect(quiet).toContain('**When:** 2027-01-11 to 2027-01-17');
+
+  const ready = renderIssue(kit, { version: '0.5.1', checked: '2026-12-08', today: '2026-12-09', accounts: accounts({ has: true, ageMonths: 30, karma: 2400, active: true }) });
+  expect(ready).toContain('**When:** 2026-12-14 to 2026-12-20');
+  expect(ready).not.toMatch(/two weeks/);
 });

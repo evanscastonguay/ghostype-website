@@ -1,0 +1,11 @@
+{
+  "experiment": "launch-waiting",
+  "title": "Fixture launch that waits for the store to serve 0.5.1",
+  "needs": "0.5.1",
+  "littleHistory": "wait",
+  "landing": "https://docs.ghostype.ca/custom-gpts-retiring",
+  "summary": "Good, once the store serves 0.5.1: its window is the first full week after that.",
+  "places": [
+    "reddit-fixture"
+  ]
+}

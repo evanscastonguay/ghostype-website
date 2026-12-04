@@ -1,0 +1,48 @@
+{
+  "carrier": "reddit-claudeai",
+  "place": "r/ClaudeAI",
+  "site": "reddit",
+  "form": "post",
+  "account": "reddit",
+  "where": {
+    "url": "https://www.reddit.com/r/ClaudeAI/submit",
+    "how": "A text post with the \"Built with Claude\" flair, the title and body below, and the demo attached as the post's video (or the YouTube link in the body). The flair's format: what you built, how you used Claude, screenshots or a demo, and at least one prompt."
+  },
+  "when": {
+    "text": "Tuesday of the launch week, at 13:00 UTC (08:00 in New York), then stay 1–2 hours to reply",
+    "why": "Weekday mornings, US Eastern, do best for tech subreddits (Tuesday to Thursday, about 6–10 am ET). It goes first because r/ClaudeAI is the largest of the three and the best fit: the flair exists for projects built with Claude.",
+    "sources": [
+      "https://redship.io/free-tools/best-time-to-post-on-reddit",
+      "https://www.rankcow.com/blog/best-time-to-post-on-reddit"
+    ]
+  },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [
+      { "rule": "Self-promotion is limited: only projects built with Claude, with the \"Built with Claude\" flair, disclosed, and keeping a ratio of ordinary participation (RedShip, data of 2026-11-20).", "source": "https://redship.io/best-subreddits" },
+      { "rule": "The \"Built with Claude\" format: 1) what you built, 2) how you built it, 3) screenshots or demos, 4) at least one prompt you used (the Built with Claude contest rules, which 2026 posts still follow).", "source": "https://claudelog.com/claude-reddit-contest/" },
+      { "rule": "\"Built with Claude\" is the flair moderators remove most; the posts that stay explain the problem and the build in the body, are free to try, and are honest about who made them.", "source": "https://github.com/yongjip/mergetrain/issues/42" },
+      { "rule": "Trackers call self-promotion restricted, some saying it needs moderator permission or a designated thread (checked 2026-10-30 and Aug 2026): read the sidebar and pinned posts first.", "source": "https://www.replyhey.com/subreddits/claudeai" },
+      { "rule": "Reddit's rules: take part authentically, don't spam, don't manipulate votes; no near-identical posts across subreddits.", "source": "https://redditinc.com/policies/reddit-rules" }
+    ]
+  },
+  "disclosure": "I'm the developer of Ghostype. It's free, with no paid tier.",
+  "post": {
+    "title": "I built a Chrome extension with Claude Code that turns short /shortcuts into my saved prompts",
+    "body": "**What I built**\n\n{{claim:kit-extension-what}} {{claim:kit-extension-dock}} {{claim:kit-extension-skills}} {{claim:kit-extension-private}}\n\n**How I used Claude**\n\n- Claude Code made most of the changes with me: since March 2026, more than 200 of the project's commits were written with Claude Code, and I reviewed each one.\n- The repository has a CLAUDE.md with the test commands and the few rules that matter (one save path for prompts, a glossary of the words to use, decisions written down as short ADRs), so every session starts from the same context.\n- I write each change as a GitHub issue with acceptance criteria, and Claude builds it test-first against about 430 Playwright tests that drive the real extension on stand-in chat pages. That is what let me add Claude, Gemini and Grok without breaking ChatGPT.\n- Where it still needs me: the real sites. A live check opens the real chats once a week, and I sign in to Claude by hand for it.\n\n**Demo**\n\n48 seconds: https://www.youtube.com/watch?v=ptBDBRy2-MQ\n\n**A prompt**\n\nOne of the prompts it ships with, under the Trigger /rewrite. Copy some text, type /rew in Claude, press Tab, and {clipboard} becomes what you copied:\n\n> Please rewrite the following text to improve its structure, grammar, and clarity.\n> ---\n> {clipboard}\n\nIt's free on the Chrome Web Store: https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-claudeai&utm_campaign=launch-extension\n\nHappy to answer questions about the Claude Code setup.\n\nI'm the developer of Ghostype. It's free, with no paid tier."
+  },
+  "checklist": [
+    "Read r/ClaudeAI's sidebar and pinned posts first (Reddit blocks automated reads of its rules, so the rules above come from trackers): if projects now go to a weekly thread, or need the moderators' approval, do that instead.",
+    "Choose the \"Built with Claude\" flair.",
+    "Attach the demo as the post's video if you can: the website's four-site Loop, assets/loop-sites.mp4 in ghostype-website, shows /rew + Tab in ChatGPT, Gemini, Claude and Grok. Otherwise keep the YouTube link.",
+    "The flair asks for a prompt you used. Keep /rewrite only if you use it with Claude; otherwise put one of your own Claude Code prompts in its place.",
+    "Check the commit count before posting (git log --no-merges -i --grep \"co-authored-by: claude\" | grep -c ^commit): 223 of 376 commits on 2026-12-04.",
+    "Edit the words so they sound like you; keep the four parts, the link and the disclosure line.",
+    "Reply to questions yourself for 1–2 hours. Don't ask for upvotes, and don't post this text anywhere else.",
+    "After posting, record the link on this issue with the prefilled Posted line."
+  ],
+  "links": [
+    { "label": "The store listing", "url": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-claudeai&utm_campaign=launch-extension" },
+    { "label": "The demo (Promo video, 0:48)", "url": "https://www.youtube.com/watch?v=ptBDBRy2-MQ" }
+  ]
+}
