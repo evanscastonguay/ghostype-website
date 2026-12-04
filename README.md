@@ -78,7 +78,7 @@ The loops and step pictures are cut from captures made at a narrow window, so th
 | `loop-undo` | `#organise` | the popup: delete /reply-email, then Undo above the list. Two bands stacked: the toolbar's buttons (crop 676×84+870+162, padded white on the left to 1014) over the first two rows (crop 1014×236+76+390). The popup's title (its old name) and the toast sit above the bands, so they are not shown. |
 | `tutorial-create.png` | `#create` | the editor at a 500 px window, its top 900×580 |
 | `step-trigger.png` | home step 1 | chatgpt.com with `/rew` and its grey suggestion, crop 792×528+20+610 |
-| `step-buttons.png` | home step 2 | ghostype-chrome `store-assets/raw/video/expansion.mp4` at 0.5 s, crop 540×360+1450+60 |
+| `step-buttons.png` | home step 2 | chatgpt.com: the Dock's List beside the message box (ghostype-chrome `npm run media -- --step images`, 0.5.0) |
 | `step-skills.png` | home step 3 | the Marketplace at a 500 px window, crop 780×520+110+556 |
 
 Never show the word "QuickPrompt" (the popup's old title and button labels): crop it out.
