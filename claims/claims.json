@@ -225,6 +225,41 @@
       "id": "kit-converter-private",
       "needs": "0.3.3",
       "html": "It runs in the web page: nothing you paste is sent anywhere. It is free, with no account and nothing to install."
+    },
+    {
+      "id": "kit-extension-what",
+      "needs": "0.5.1",
+      "html": "Ghostype is a free Chrome extension that gives you prompt shortcuts in ChatGPT, Claude, Gemini and Grok: type a saved prompt's short Trigger, such as /rew, press Tab, and the full prompt replaces it in the message box."
+    },
+    {
+      "id": "kit-extension-dock",
+      "needs": "0.5.1",
+      "html": "The Dock beside the message box shows your Quickprompts as one-click buttons, on all four sites; Dock mode shows it as a List or a Launcher (one button that opens a searchable list), or turns it off."
+    },
+    {
+      "id": "kit-extension-extras",
+      "needs": "0.5.1",
+      "html": "Ghost suggestions complete a Trigger as you type; each Quickprompt can have its own hotkey; {clipboard}, {cursor} and {timestamp} are filled in when it expands; Undo reverses your last 20 changes."
+    },
+    {
+      "id": "kit-extension-skills",
+      "needs": "0.5.1",
+      "html": "It imports Agent Skills (SKILL.md files) as Quickprompts, from a file, a public GitHub link or a plugin Marketplace such as Anthropic's public one, and exports yours as Skills."
+    },
+    {
+      "id": "kit-extension-private",
+      "needs": "0.5.1",
+      "html": "Free and unlimited, with no account: your Quickprompts stay on your device, and Ghostype has no analytics or tracking."
+    },
+    {
+      "id": "kit-extension-tagline",
+      "needs": "0.5.1",
+      "html": "Prompt shortcuts for ChatGPT, Claude, Gemini and Grok"
+    },
+    {
+      "id": "kit-extension-description",
+      "needs": "0.5.1",
+      "html": "Stop retyping the prompts you use every day. Save each one as a Quickprompt with a short Trigger; type it in ChatGPT, Claude, Gemini or Grok, press Tab, and the full prompt appears in the message box. Or click it in the Dock beside the message box. Import Agent Skills (SKILL.md) from GitHub or Anthropic's Marketplace. Free, no account, and everything stays on your device."
     }
   ]
 }
