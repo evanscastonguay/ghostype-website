@@ -3,10 +3,12 @@
 // answers first with the chat's own options, from its maker's help pages with the date checked,
 // then shows the Ghostype way from the claims list, then a short FAQ. README, "Answer pages".
 const { test, expect } = require('@playwright/test');
-const fs = require('fs');
-const path = require('path');
 const { SUPPORTED_SITES, ANSWER_PAGES, asStoreServes, ghostypeOutsideClaims } = require('./helpers');
 const claims = require('../scripts/claims');
+const live = require('../scripts/live-from');
+
+/** The day every "Save prompts" page is live (live-from.json): tests that follow links see the site as it is then. */
+const ALL_LIVE = live.loadSchedule().map(p => p.from).sort().at(-1);
 
 const HUB = '/save-prompts';
 const CHECKED = { datetime: '2026-12-04', text: 'Checked on December 4, 2026' };
@@ -47,11 +49,12 @@ const PAGES = [
     path: '/save-prompts-gemini',
     h1: 'How to save prompts in Gemini',
     title: /Save prompts in Gemini/,
-    answer: ['Instructions for Gemini', 'Personal Intelligence', 'personal Google Account', 'Customize', 'SKILL.md', '18 or over', 'read-only', 'Dec 17, 2026', 'automatically'],
+    answer: ['Instructions for Gemini', 'Personal Intelligence', 'personal Google Account', 'Customize', 'SKILL.md', '18 or over', 'read-only', 'Dec 17, 2026', 'automatically', 'no sooner than March 1, 2027', 'no sooner than June 1, 2027'],
     sources: [
       ['Manage what Gemini remembers about you and customize responses', 'https://support.google.com/gemini/answer/16598625'],
       ['Create & manage skills for Gemini Apps', 'https://support.google.com/gemini/answer/17094296'],
-      ['About the transition from Gems to skills', 'https://support.google.com/gemini/answer/18560919']
+      ['About the transition from Gems to skills', 'https://support.google.com/gemini/answer/18560919'],
+      ['Introducing skills in the Gemini app and Workspace, plus what\'s next for Gems', 'https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html']
     ],
     site: 'Gemini',
     wayFrom: '0.4.0'
@@ -113,14 +116,17 @@ for (const p of PAGES) {
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{80,}/);
     });
 
-    test('the page is an answer page: its store links are tagged and it is in the sitemap', async ({ request }) => {
+    test('the page is an answer page: its store links are tagged and it is in the sitemap from its live-from day', async () => {
       expect(ANSWER_PAGES.find(a => a.path === p.path)).toEqual({ path: p.path, carrier: p.path.slice(1), experiment: 'hub-pages' });
-      const sitemap = await (await request.get('/sitemap.xml')).text();
-      expect(sitemap).toContain(`<loc>https://docs.ghostype.ca${p.path}</loc>`);
+      const schedule = live.loadSchedule();
+      const { from } = schedule.find(s => s.page === p.path.slice(1)) || {};
+      expect(from, 'a new page has its day in live-from.json').toBeTruthy();
+      expect(live.sitemap(from, schedule)).toContain(`<loc>https://docs.ghostype.ca${p.path}</loc>`);
     });
 
     if (p.path !== HUB) {
-      test('the page links back to the hub', async ({ page }) => {
+      test('the page links back to the hub, once the hub is live', async ({ page }) => {
+        await asStoreServes(page, claims.storeVersion().version, { today: ALL_LIVE });
         await page.goto(p.path);
         await expect(page.locator('main a[href="save-prompts"]').first()).toBeVisible();
       });
@@ -175,7 +181,8 @@ for (const p of PAGES) {
 }
 
 test.describe('the hub', () => {
-  test('links to each chat\'s page, the retirement page and its converter', async ({ page }) => {
+  test('links to each chat\'s page, the retirement page and its converter, once they are live', async ({ page }) => {
+    await asStoreServes(page, claims.storeVersion().version, { today: ALL_LIVE });
     await page.goto(HUB);
     const answer = page.locator('#answer');
     const pages = PAGES.filter(p => p.path !== HUB);
@@ -184,9 +191,15 @@ test.describe('the hub', () => {
     await expect(answer.locator('a[href="custom-gpts-retiring#converter"]').first()).toBeVisible();
   });
 
-  test('links to the Gems page when, and only when, the site has it', async ({ page }) => {
-    const exists = fs.existsSync(path.join(__dirname, '..', 'gems-moving-to-skills.html'));
-    await page.goto(HUB);
-    await expect(page.locator('#answer a[href="gems-moving-to-skills"]')).toHaveCount(exists ? 1 : 0);
+  test('links to the Gems page and each chat\'s page only once they are live', async ({ page }) => {
+    const schedule = live.loadSchedule();
+    for (const day of ['2026-12-08', '2026-12-14', ALL_LIVE]) {
+      await page.unrouteAll();
+      await asStoreServes(page, claims.storeVersion().version, { today: day });
+      await page.goto(HUB);
+      for (const target of ['gems-moving-to-skills', 'save-prompts-claude', 'save-prompts-gemini', 'save-prompts-chatgpt']) {
+        await expect(page.locator(`#answer a[href="${target}"]`), `${target} on ${day}`).toHaveCount(live.isLive(target, day, schedule) ? 1 : 0);
+      }
+    }
   });
 });

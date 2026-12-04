@@ -4,27 +4,18 @@
 // claims/store-version.json and rewrites the pages' claim blocks for it (README, "Claims").
 // Each test runs the script in a copy of the site, on a recorded store page; nothing reaches the network.
 const { test, expect } = require('@playwright/test');
-const { execFileSync, spawnSync } = require('child_process');
+const { spawnSync } = require('child_process');
 const fs = require('fs');
-const os = require('os');
 const path = require('path');
+const { siteCopy: copyOfSite } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const RECORDED = name => path.join(__dirname, 'fixtures', 'store', `${name}.html`);
 
 test.skip(() => test.info().project.name === 'phone', 'runs once: no browser involved');
 
-/** A copy of the site (its pages, claims and scripts) in a temporary folder, storing `version`. */
-function siteCopy(version = '0.3.3') {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'store-version-'));
-  for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
-  fs.cpSync(path.join(ROOT, 'claims'), path.join(dir, 'claims'), { recursive: true });
-  fs.cpSync(path.join(ROOT, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
-  const store = path.join(dir, 'claims', 'store-version.json');
-  fs.writeFileSync(store, JSON.stringify({ ...JSON.parse(fs.readFileSync(store, 'utf8')), version }, null, 2) + '\n');
-  execFileSync('node', ['scripts/claims.js'], { cwd: dir });
-  return dir;
-}
+/** A copy of the site in a temporary folder, its store serving `version`. */
+const siteCopy = (version = '0.3.3') => copyOfSite({ version });
 
 /** Runs the check in the copy; `args` say where the store page comes from. */
 function check(dir, args) {
@@ -94,4 +85,46 @@ test('the check reads the listing the site\'s store links point to, in English',
   const id = 'oigaibkppeamhdagigbnleokjolbdmfa';
   expect(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')).toContain(`chromewebstore.google.com/detail/${id}?`);
   expect(listingUrl(source)).toBe(`https://chromewebstore.google.com/detail/${id}?hl=en`);
+});
+
+test('when the store changed but the site could not be published, the report says so instead of "claims now follow it"', () => {
+  const dir = siteCopy('0.3.3');
+  const report = path.join(dir, 'report.md');
+  const run = spawnSync('node', ['scripts/store-version.js', '--unpublished', '--from', '0.3.3', '--to', '0.5.1', '--report', report, '--today', '2026-12-09'], { cwd: dir, encoding: 'utf8' });
+  expect(run.status, run.stderr).toBe(0);
+  const text = fs.readFileSync(report, 'utf8');
+  expect(text).toContain('0.3.3 to 0.5.1');
+  expect(text).toMatch(/not published/);
+  expect(text).toMatch(/still makes the claims for 0\.3\.3/);
+  expect(text).not.toMatch(/claims now follow it/);
+});
+
+/** The workflow's steps, each as its YAML text. */
+const STEPS = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'store-version.yml'), 'utf8').split(/\n {6}- /).slice(1);
+const step = id => STEPS.find(s => s.startsWith(`id: ${id}\n`)) || '';
+
+test('the workflow runs the site\'s checks and tests before it pushes to main', () => {
+  const publish = step('publish');
+  expect(publish).toContain('git push origin HEAD:main');
+  const pushAt = publish.indexOf('git push');
+  for (const check of ['node scripts/claims.js --check', 'node scripts/live-from.js --check', 'npm test']) {
+    expect(publish.indexOf(check), check).toBeGreaterThan(-1);
+    expect(publish.indexOf(check), `${check} before the push`).toBeLessThan(pushAt);
+  }
+  // A shell step stops at the first failing command, so a failed test means no push.
+  expect(publish).not.toMatch(/npm test \|\||set \+e/);
+});
+
+test('the workflow says the claims follow the store only once the push succeeded, and reports a failed one', () => {
+  const comment = STEPS.find(s => s.includes('gh issue comment')) || '';
+  expect(comment).toContain('${{ steps.publish.outcome }}');
+  expect(comment).toMatch(/if \[ "\$STATUS" = changed \] && \[ "\$PUBLISHED" != success \]; then\n\s+node scripts\/store-version\.js --unpublished/);
+});
+
+test('the workflow runs every day, by hand and on each push to main, so a page goes live on its day and as soon as it is merged', () => {
+  const workflow = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'store-version.yml'), 'utf8');
+  expect(workflow).toMatch(/schedule:\n\s+- cron: '\d+ \d+ \* \* \*'/);
+  expect(workflow).toMatch(/push:\n\s+branches: \[main\]/);
+  expect(step('live')).toContain('node scripts/live-from.js');
+  expect(step('publish')).toMatch(/git add [^\n]*sitemap\.xml/);
 });

@@ -1,25 +1,24 @@
 // @ts-check
-// The sitemap lists every public page, and robots.txt points to it (spec ghostype-chrome #145).
+// The sitemap lists every live page, and robots.txt points to it (spec ghostype-chrome #145).
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
+const { sitePages } = require('../scripts/live-from');
 
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://docs.ghostype.ca';
-/** Root .html files that are not public pages: Search Console's check, and the old policy address that redirects. */
-const NOT_PAGES = ['google59dce9526b6c6ca1.html', 'privacy-policy.html'];
-/** A page's public address: as the site links to it (no .html, except the privacy policy's long-standing one). */
-const address = file => file === 'index.html' ? `${SITE}/` : file === 'privacy.html' ? `${SITE}/privacy.html` : `${SITE}/${file.replace(/\.html$/, '')}`;
 
+const SITE = 'https://docs.ghostype.ca';
 const listed = async request => {
   const xml = await (await request.get('/sitemap.xml')).text();
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 };
 
-test('the sitemap lists every public page, once', async ({ request }) => {
-  const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !NOT_PAGES.includes(f)).map(address);
+test('the sitemap lists every page that is live, once, and no page that is not yet', async ({ request }) => {
+  // A page not live yet (live-from.json) carries noindex until its day; tests/live-from.spec.js checks the days.
+  const pages = sitePages().filter(p => !fs.readFileSync(path.join(ROOT, p.file), 'utf8').includes('<meta name="robots" content="noindex">'));
   const locs = await listed(request);
-  expect([...locs].sort()).toEqual([...pages].sort());
+  expect([...locs].sort()).toEqual(pages.map(p => p.address).sort());
+  expect(locs).toContain(`${SITE}/custom-gpts-retiring`);
 });
 
 test('every address in the sitemap is served', async ({ request }) => {

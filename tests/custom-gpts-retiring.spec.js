@@ -43,6 +43,8 @@ test('the page names the platform\'s own alternatives: a project, and the creato
 
 test('a short FAQ closes the page', async ({ page }) => {
   await page.goto(PATH);
+  // As OpenAI's FAQ says it: the creator or a workspace admin migrates a GPT.
+  await expect(page.locator('#faq')).toContainText('Only the creator or a workspace admin can.');
   const questions = page.locator('#faq h3');
   expect(await questions.count()).toBeGreaterThanOrEqual(3);
   expect(await questions.count()).toBeLessThanOrEqual(6);
@@ -55,15 +57,17 @@ test('the page has a canonical address, a title and a description about the reti
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Dec(ember)? 11, 2026/);
 });
 
-test('every store link names its Carrier and Growth experiment', async ({ page }) => {
+test('every store link names its Carrier and Growth experiment: the page\'s are hub-pages, the converter\'s its own, converter', async ({ page }) => {
   const { carrier, experiment } = ANSWER_PAGES.find(a => a.path === PATH) || {};
   await page.goto(PATH);
-  const hrefs = await page.locator('a[href*="chromewebstore.google.com"]').evaluateAll(as => as.map(a => a.getAttribute('href') || ''));
-  expect(hrefs.length).toBeGreaterThan(0);
-  for (const href of hrefs) {
+  const links = await page.locator('a[href*="chromewebstore.google.com"]').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href') || '', converter: !!a.closest('#converter') })));
+  expect(links.filter(l => !l.converter).length).toBeGreaterThan(0);
+  expect(links.filter(l => l.converter).length, 'the converter has its own store link').toBe(1);
+  for (const { href, converter } of links) {
     const params = new URL(href).searchParams;
     expect(params.get('utm_source'), href).toBe(carrier);
-    expect(params.get('utm_campaign'), href).toBe(experiment);
+    expect(params.get('utm_campaign'), href).toBe(converter ? 'converter' : experiment);
+    if (converter) expect(params.get('utm_content'), href).toBe('converter');
   }
 });
 

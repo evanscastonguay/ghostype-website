@@ -36,6 +36,30 @@ test('a link to Ghostype without its Carrier and Growth experiment tag fails the
   expect(problems[0]).toMatch(/reddit-fixture.*not tagged utm_source=reddit-fixture&utm_campaign=launch-fixture/);
 });
 
+test('a link to a page that is not live yet when the kit\'s window opens fails the kit check', () => {
+  const kit = FIXTURE('good');
+  delete kit.landing;
+  kit.places[0].links.push({ label: 'The hub', url: 'https://docs.ghostype.ca/save-prompts?utm_source=hn-fixture&utm_campaign=launch-fixture' });
+  // The window opens on Dec 9; the hub goes live on Dec 14 (live-from.json).
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/hn-fixture.*save-prompts is not live until 2026-12-14.*window opens on 2026-12-09/)]);
+  kit.window = { from: '2026-12-14', to: '2026-12-16' };
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([]);
+});
+
+test('a kit states what Ghostype does in some versions only through a claim: Supported sites, the Dock, Undo and Skills outside a claim fail', () => {
+  const kit = FIXTURE('good');
+  const place = kit.places[1];
+  place.post.body = place.post.body.replace('Disclosure:', 'It works in Claude and Gemini too, with the Dock, Undo and Skills.\n\nDisclosure:');
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([
+    expect.stringMatching(/reddit-fixture.*"Claude", "Gemini", "Dock", "Undo", "Skills".*\{\{claim:/)
+  ]);
+  // Inside a claim, the same words are fine; so are Claude Code and Agent Skills, which are not Ghostype's.
+  place.post.body = place.post.body.replace(/It works in[^\n]*\n/, 'I built it with Claude Code; it imports Agent Skills. {{claim:faq-sites@0.3.3}}\n');
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([]);
+  kit.places[0].facts.push('The Dock holds your Quickprompts.');
+  expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/hn-fixture.*"Dock"/)]);
+});
+
 test('a claim the store\'s version does not make true fails the kit check', () => {
   const problems = checkKit(FIXTURE('claim-not-true'), { version: '0.3.3' });
   expect(problems).toHaveLength(1);

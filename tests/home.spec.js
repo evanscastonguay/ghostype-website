@@ -54,6 +54,7 @@ test('at most 40 words appear above the hero\'s install button (on a phone, abov
 });
 
 test('the sections come in order: hero, works on, benefits, real task, tour, FAQ, final install', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // with the Dock's picture, from 0.5.0 (claims below)
   await page.goto('/');
   const main = page.locator('main');
   const marks = [
@@ -181,6 +182,7 @@ for (const width of [390, 1280]) {
 
 // Each step picture records the size of its UI text, in image pixels, as data-text-px.
 test('the three benefit pictures are legible at this screen size', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // with the Dock's picture, from 0.5.0 (claims below)
   await page.goto('/');
   const pictures = page.locator('.step img');
   await expect(pictures).toHaveCount(3);
@@ -211,6 +213,8 @@ test.describe('claims', () => {
     await expect(page.locator('main').getByText(/^Works on/)).toHaveText('Works on ChatGPT');
     expect(main).not.toContain('Dock');
     await expect(page.locator('main dfn')).toHaveText(['Quickprompts']);
+    // The buttons picture is a capture of the Dock (0.5.0): no picture of it before then.
+    await expect(page.locator('main img[src*="step-buttons"]')).toHaveCount(0);
   });
 
   test('with the store serving 0.5.1, the page names all four Supported sites and the Dock', async ({ page }) => {
@@ -219,6 +223,7 @@ test.describe('claims', () => {
     const { head, main, hero } = await seen(page);
     for (const site of SUPPORTED_SITES) for (const text of [head, main, hero]) expect(text).toContain(site);
     await expect(page.locator('main dfn')).toHaveText(['Dock', 'Quickprompts']);
+    await expect(page.locator('main img[src="assets/step-buttons.png"]')).toHaveAttribute('alt', /buttons beside ChatGPT's message box/);
   });
 
   for (const version of ['0.3.3', '0.5.1']) {

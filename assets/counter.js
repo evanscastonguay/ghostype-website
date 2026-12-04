@@ -9,6 +9,10 @@
 // (tests/counter.spec.js finds every page and checks it).
 const SITE_CODE = '';
 
+// The `b` (bot) field, as GoatCounter's own count.js sets it: '0' for a person, and 153, its code
+// for a browser driven by automation (navigator.webdriver), so GoatCounter leaves such visits out.
+const BOT_WEBDRIVER = '153';
+
 (() => {
   if (!SITE_CODE) return;
   const endpoint = `https://${SITE_CODE}.goatcounter.com/count`;
@@ -18,7 +22,7 @@ const SITE_CODE = '';
     const params = new URLSearchParams({
       ...fields,
       s: `${screen.width},${screen.height},${devicePixelRatio || 1}`,
-      b: navigator.webdriver ? '153' : '0',
+      b: navigator.webdriver ? BOT_WEBDRIVER : '0',
       rnd: Math.random().toString(36).slice(2, 7)
     });
     navigator.sendBeacon(`${endpoint}?${params}`);

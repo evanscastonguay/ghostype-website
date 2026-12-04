@@ -6,7 +6,7 @@
   "account": "reddit",
   "where": {
     "url": "https://www.reddit.com/r/PromptEngineering/submit",
-    "how": "A text post with the title and body below: the prompts are the post, the tool is one line at the end. Only after the moderators say a link to your free tool is fine (see the checklist); if there is a self-promotion thread, it goes there instead."
+    "how": "A text post with the title and body below: the prompts are the post, the tool is one line at the end. Post only if the sidebar allows it; otherwise skip. If there is a self-promotion thread, it goes there instead."
   },
   "when": {
     "text": "Thursday of the launch week, at 14:00 UTC (09:00 in New York), then stay 1–2 hours to reply",
@@ -19,7 +19,7 @@
   "rules": {
     "checked": "2026-12-04",
     "list": [
-      { "rule": "\"Promotion is allowed only with moderator permission (or inside designated threads)\": message the moderators first (tracker, verified Aug 2026).", "source": "https://www.threadotter.com/subreddit-rules/promptengineering" },
+      { "rule": "\"Promotion is allowed only with moderator permission (or inside designated threads)\" (tracker, verified Aug 2026).", "source": "https://www.threadotter.com/subreddit-rules/promptengineering" },
       { "rule": "Self-promotion is restricted by the subreddit's rules (checked 2026-08-25).", "source": "https://www.replyhey.com/subreddits/promptengineering" },
       { "rule": "Self-promotion limited; the community is about prompting techniques (RedShip, data of 2026-11-20).", "source": "https://redship.io/best-subreddits" },
       { "rule": "Guides with real prompts and free tools do well; obvious marketing is removed or downvoted.", "source": "https://www.threadotter.com/subreddit-rules/promptengineering" },
@@ -32,9 +32,8 @@
     "body": "Most of my bad results came from asking for the solution first. So I split the work into six short prompts and send them one at a time, each after the model has answered the previous one.\n\n**1. Explore** (paste the material after the first line)\n\n> Deeply analyze the following to understand what it DOES, how it WORKS, and why it EXISTS. … Please: identify the purpose and key features; trace the primary flow and logic; map the structure and key components; note dependencies, integrations, and external factors; identify patterns and key decisions; summarize; confirm your understanding with me.\n\n**2. Clarify**\n\n> Please ask me targeted multiple-choice questions to clarify my request and confirm your understanding, focusing on key areas of potential ambiguity.\n\n**3. Define**\n\n> Please define the problem clearly: state the problem in one sentence; explain why it matters (impact); list constraints and context; define success criteria; list assumptions or unknowns.\n\n**4. Solutions**\n\n> Provide 3 distinct solutions to the problem. For each solution, provide 3 pros and 3 cons. Use first-level principles to identify the core of the problem. From the analysis, recommend the most effective and simple solution that addresses the core of the problem.\n\n**5. Plan**\n\n> Create an implementation plan: define scope and deliverables; lay out phased, testable steps; identify risks and mitigations; specify tests and validation criteria; add checkpoints if useful; state the first concrete action.\n\n**6. Implement**\n\n> Implement the solution using a step-by-step approach. For each phase: understand, implement, validate, summarize. Make sure each step is complete and validated before moving on.\n\nWhy it works for me: step 2 catches the wrong assumptions before any work is done, and step 4 forces a comparison instead of the first idea. Multiple-choice questions are much faster to answer than open ones.\n\nI got tired of pasting these, so they are shortcuts in a small extension I made (/s1-explore to /s6-implement, the six above): {{claim:kit-extension-what}} https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-promptengineering&utm_campaign=launch-extension\n\nWhat would you add or cut from the chain?\n\nDisclosure: I made Ghostype. It's free and has no account."
   },
   "checklist": [
-    "At least two days before (by the Tuesday of the launch week), message the r/PromptEngineering moderators through the subreddit's \"Message the mods\" link: say you'd like to share a prompt chain, with one link to your free extension at the end, and ask whether that's fine or where it should go. Posting to the moderators is not a direct message to members.",
-    "If they say no, or don't answer by Thursday, post it without the link and the extension line, or skip this place and say why on this issue. If they point to a thread, post there.",
-    "Read the sidebar rules first (Reddit blocks automated reads of its rules, so the rules above come from trackers).",
+    "Post only if the sidebar allows it; otherwise skip. Read r/PromptEngineering's sidebar and pinned posts first: post the chain with its link only if they allow a link to your own free tool (or in the self-promotion thread they name); if promotion needs the moderators' permission, skip this place and say why on this issue. No messages to the moderators, no direct messages.",
+    "Reddit blocks automated reads of its rules, so the rules above come from trackers: the sidebar is the one to follow.",
     "The six prompts are Ghostype's Defaults, shortened here; keep them as they are or use your own wording of them.",
     "Edit the words so they sound like you; keep the link and the disclosure line. Don't reuse the r/ClaudeAI or r/chrome_extensions text.",
     "Reply to questions yourself for 1–2 hours. Don't ask for upvotes.",

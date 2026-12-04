@@ -63,7 +63,7 @@ for (const pagePath of SITE_PAGES.filter(p => ownLinks(SITE_PAGE_FILE(p)).length
 test('the store opens with the Carrier\'s tags, and the next page view has its own again: nothing is stored', async ({ page, context }) => {
   await offlineWithStore(page);
   await page.goto(`/custom-gpts-retiring${ARRIVAL}`);
-  const store = page.locator(STORE_LINK).last();
+  const store = page.locator(`.final ${STORE_LINK}`);
   await expect(store).toHaveAttribute('href', /utm_source=reddit-openai/);
   await Promise.all([page.waitForURL(/^https:\/\/chromewebstore\.google\.com\//), store.dispatchEvent('click')]);
   const url = new URL(page.url());

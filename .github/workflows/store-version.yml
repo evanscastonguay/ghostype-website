@@ -1,20 +1,26 @@
-# The store-version check (ghostype-chrome #155; README, "Claims"). Every day it reads the version
-# the Chrome Web Store serves for Ghostype. When it changes, it updates claims/store-version.json,
-# rewrites the pages' claim blocks for it (scripts/claims.js) and commits that to main, which
-# GitHub Pages publishes: a mechanical commit that keeps the site's claims true (ADR 0008). It then
-# comments on the open "Growth report" issue in aifuse99/ghostype-chrome. If the version can't be
-# read, the site keeps the last known version's claims, the failure goes on that issue, and the
-# run fails.
+# The store-version check and the live pages (ghostype-chrome #155, #145; README, "Claims" and
+# "Which pages go live in which week"). Every day it reads the version the Chrome Web Store serves
+# for Ghostype; when it changes, it updates claims/store-version.json and rewrites the pages' claim
+# blocks for it (scripts/claims.js). Every day and on each push to main, it also puts live the new
+# pages whose day has come (scripts/live-from.js: sitemap, noindex, links). When anything changed,
+# it runs the site's checks and tests, commits to main and asks GitHub Pages to publish: a
+# mechanical commit that keeps the site true (ADR 0008). Only once that push succeeded does it
+# comment on the open "Growth report" issue in aifuse99/ghostype-chrome that the claims follow the
+# new version; if the tests or the push failed, it comments that instead. If the version can't be
+# read, the site keeps the last known version's claims, the failure goes on that issue, and the run
+# fails. A file named PAUSE at the site's root stops all of it (README, "Pause").
 #
 # Secret GHOSTYPE_CHROME_ISSUES_TOKEN (optional): a token that may comment on issues in
 # aifuse99/ghostype-chrome (README, "Claims"). Without it the comment is only written to the run's
 # log and summary; the site is still updated.
-name: Store version
+name: Store version and live pages
 
 on:
   schedule:
     - cron: '17 6 * * *' # daily, 06:17 UTC
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write # commit the new version and pages to main
@@ -27,7 +33,7 @@ jobs:
   check:
     if: github.repository == 'evanscastonguay/ghostype-website'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,28 +41,59 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - id: pause
+        run: |
+          if [ -f PAUSE ]; then
+            echo 'paused=true' >> "$GITHUB_OUTPUT"
+            echo '::notice::PAUSE is at the site root: nothing is read, committed or commented. Delete it to resume.'
+          else
+            echo 'paused=false' >> "$GITHUB_OUTPUT"
+          fi
+      # The store is read daily and by hand; a push to main only puts the pages due live.
       - id: check
+        if: steps.pause.outputs.paused != 'true' && github.event_name != 'push'
         run: node scripts/store-version.js --report store-version-report.md # written only when there is news or a failure
-      - name: Commit the new version and pages to main
-        if: steps.check.outputs.status == 'changed'
+      - id: live
+        if: always() && steps.pause.outputs.paused != 'true'
+        run: node scripts/live-from.js
+      - id: publish
+        name: Check, test, then commit to main
+        if: always() && steps.pause.outputs.paused != 'true' && (steps.check.outputs.status == 'changed' || steps.live.outputs.changed == 'true')
         env:
+          STORE: ${{ steps.check.outputs.status }}
           VERSION: ${{ steps.check.outputs.version }}
+          LIVE: ${{ steps.live.outputs.live }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          npm ci
+          npx playwright install --with-deps chromium
           node scripts/claims.js --check
+          node scripts/live-from.js --check
+          npm test
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add claims/store-version.json ./*.html
-          git commit -m "Claims follow the store: it now serves Ghostype $VERSION" -m "Mechanical commit by the store-version check (.github/workflows/store-version.yml, ghostype-chrome #155)."
+          git add claims/store-version.json sitemap.xml ./*.html
+          subject='Pages follow the store and live-from.json'
+          if [ "$STORE" = changed ]; then subject="Claims follow the store: it now serves Ghostype $VERSION"; fi
+          if [ "$STORE" != changed ] && [ -n "$LIVE" ]; then subject="Pages go live: $LIVE"; fi
+          git commit -m "$subject" -m "Mechanical commit by .github/workflows/store-version.yml (ghostype-chrome #155, #145)."
           git push origin HEAD:main
           # A push made with the built-in token may not start a Pages build by itself.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo 'Could not request a Pages build; the next push publishes the pages.'
       - name: Report on the Growth report issue
-        if: always() && hashFiles('store-version-report.md') != ''
+        if: always() && steps.pause.outputs.paused != 'true' && hashFiles('store-version-report.md') != ''
         env:
           GH_TOKEN: ${{ secrets.GHOSTYPE_CHROME_ISSUES_TOKEN }}
           REPORT: store-version-report.md
+          STATUS: ${{ steps.check.outputs.status }}
+          PUBLISHED: ${{ steps.publish.outcome }}
+          FROM: ${{ steps.check.outputs.from }}
+          TO: ${{ steps.check.outputs.version }}
         run: |
+          if [ "$STATUS" = changed ] && [ "$PUBLISHED" != success ]; then
+            node scripts/store-version.js --unpublished --from "$FROM" --to "$TO" --report "$REPORT"
+          fi
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
           if [ -z "$GH_TOKEN" ]; then
             echo "No GHOSTYPE_CHROME_ISSUES_TOKEN secret: the report goes to this log only."

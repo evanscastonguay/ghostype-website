@@ -14,6 +14,8 @@
 const fs = require('fs');
 const path = require('path');
 const { loadClaims, storeVersion, claimFor, text, compareVersions } = require('./claims.js');
+const live = require('./live-from.js');
+const { DATE, isUrl, CLAIM_REF, ghostypeLinks, taggedFor, PLACEHOLDER, postedLine, versionedWords, refuseIfPaused } = require('./growth.js');
 
 const ROOT = path.resolve(__dirname, '..');
 
@@ -24,10 +26,6 @@ function loadKit(dir) {
   return { ...kit, dir, places: kit.places.map(carrier => ({ file: `${carrier}.json`, ...read(`${carrier}.json`) })) };
 }
 
-/** The hosts whose links lead to Ghostype, so must carry the place's tag. Other links (sources) may not. */
-const GHOSTYPE_HOSTS = ['docs.ghostype.ca', 'ghostype.ca', 'chromewebstore.google.com', 'chrome.google.com'];
-const URL_IN_TEXT = /https?:\/\/[^\s)>\]"']+/g;
-
 /** Every piece of text the owner posts from a place: the post, a Product Hunt listing, the facts and the links. */
 function postedText(place) {
   const listing = place.listing || {};
@@ -35,26 +33,43 @@ function postedText(place) {
     ...(place.facts || []), ...(place.links || []).map(l => l.url)].filter(Boolean);
 }
 
-function tagProblems(kit, place) {
+/**
+ * Each link to Ghostype carries the place's tag and leads to the kit's landing page, if it has one,
+ * and to a page that is live (live-from.json) by the day the kit's window opens (today, for a kit
+ * that waits for a store version).
+ */
+function tagProblems(kit, place, { schedule, today }) {
   const problems = [];
-  const urls = postedText(place).flatMap(t => t.match(URL_IN_TEXT) || []);
-  for (const raw of urls) {
-    const url = new URL(raw.replace(/[.,;:!?]+$/, ''));
-    if (!GHOSTYPE_HOSTS.includes(url.hostname)) continue;
-    const tag = `utm_source=${place.carrier}&utm_campaign=${kit.experiment}`;
-    if (url.searchParams.get('utm_source') !== place.carrier || url.searchParams.get('utm_campaign') !== kit.experiment) {
-      problems.push(`${place.file}: link ${raw} is not tagged ${tag}`);
+  const opens = kit.window?.from || today;
+  for (const { raw, url } of postedText(place).flatMap(ghostypeLinks)) {
+    if (!taggedFor(url, place.carrier, kit.experiment)) {
+      problems.push(`${place.file}: link ${raw} is not tagged utm_source=${place.carrier}&utm_campaign=${kit.experiment}`);
     }
     if (kit.landing && `${url.origin}${url.pathname}` !== kit.landing) {
       problems.push(`${place.file}: link ${raw} does not lead to the kit's landing page, ${kit.landing}`);
+    }
+    const page = url.hostname === 'docs.ghostype.ca' && url.pathname.slice(1).replace(/\.html$/, '');
+    const scheduled = page && schedule.find(p => p.page === page);
+    if (scheduled && !live.isLive(page, opens, schedule)) {
+      problems.push(`${place.file}: link ${raw}: ${page} is not live until ${scheduled.from}, and the kit's window opens on ${opens}`);
     }
   }
   return problems;
 }
 
-// A claim in a kit's text: {{claim:<id>}} is the claim's words for the store's version;
-// {{claim:<id>@<version>}} pins the wording that needs that version (true only while it is the store's).
-const CLAIM_REF = /\{\{claim:([a-z0-9-]+)(?:@(\d+\.\d+\.\d+))?\}\}/g;
+/**
+ * What Ghostype does in some versions only (where it works, the Dock, Undo, Skills) is said through a
+ * claim, so it stays true for the store's version. A thread answer talks about the chats themselves
+ * first, so there only the sentences that name Ghostype are read.
+ */
+function versionedWordProblems(kit, place) {
+  const texts = postedText(place).flatMap(t => (kit.experiment === THREAD_ANSWERS
+    ? t.split(/(?<=[.!?])\s+|\n+/).filter(sentence => /Ghostype/.test(sentence) && sentence !== place.disclosure)
+    : [t]));
+  const found = [...new Set(texts.flatMap(versionedWords))];
+  if (!found.length) return [];
+  return [`${place.file}: ${found.map(w => `"${w}"`).join(', ')} outside a claim: what Ghostype does in some versions only goes in a {{claim:<id>}} (README, "Kits")`];
+}
 
 /** The claim a reference stands for when the store serves `version`, or the reason it is not true. */
 function resolveClaim(id, pinned, version, list) {
@@ -142,9 +157,6 @@ function threadAnswerProblems(kit, place, version, list) {
   return problems;
 }
 
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const isUrl = s => /^https:\/\/\S+$/.test(s || '');
-
 /** What every place must say: where, when (with sources) and the place's rules as checked on a date, with sources. */
 function formatProblems(place) {
   const problems = [];
@@ -220,11 +232,12 @@ function kitProblems(kit, version) {
  * Every problem with a kit; [] when it keeps every rule. `version` is the store's version the claims
  * must be true for (default: claims/store-version.json); `claims` the claims list (default: claims/claims.json).
  */
-function checkKit(kit, { version = storeVersion().version, claims = loadClaims() } = {}) {
+function checkKit(kit, { version = storeVersion().version, claims = loadClaims(), schedule = live.loadSchedule(), today = new Date().toISOString().slice(0, 10) } = {}) {
   return [...kitProblems(kit, version), ...kit.places.flatMap(place => [
     ...formatProblems(place),
     ...listingProblems(place, version, claims),
-    ...tagProblems(kit, place),
+    ...tagProblems(kit, place, { schedule, today }),
+    ...versionedWordProblems(kit, place),
     ...claimProblems(place, version, claims),
     ...disclosureProblems(place),
     ...writtenTextProblems(place),
@@ -342,9 +355,6 @@ function withClaims(t, version, list) {
 /** The kit's folder under kits/: the experiment's, or for a week of thread answers, thread-answers/<date>. */
 const kitFolder = kit => (kit.experiment === THREAD_ANSWERS ? `${THREAD_ANSWERS}/${path.basename(kit.dir)}` : path.basename(kit.dir));
 
-const PLACEHOLDER = '<paste the link here>';
-const postedLine = (kit, place) => `Posted: ${PLACEHOLDER} (utm_source=${place.carrier}, utm_campaign=${kit.experiment})`;
-
 function placeSection(kit, place, readiness, version, list) {
   const w = t => withClaims(t, version, list);
   const out = [`## ${place.place}`, ''];
@@ -382,7 +392,7 @@ function placeSection(kit, place, readiness, version, list) {
   out.push('**Checklist:**', '', ...place.checklist.map(c => `- [ ] ${c}`), '');
   out.push('**Links** (each tagged with this place\'s Carrier):', '', ...place.links.map(l => `- ${l.label}: ${l.url}`), '');
   out.push('**Record it:** after posting, comment on this issue with this line, your post\'s link in place of the placeholder:', '');
-  out.push('```', postedLine(kit, place), '```', '');
+  out.push('```', postedLine(place.carrier, kit.experiment), '```', '');
   return out.join('\n');
 }
 
@@ -397,7 +407,7 @@ function placeSection(kit, place, readiness, version, list) {
  * Throws when the kit fails the kit check. The issue's title is the kit's `title`.
  */
 function renderIssue(kit, { version = storeVersion().version, checked = storeVersion().checked, claims = loadClaims(), accounts = null, today = new Date().toISOString().slice(0, 10) } = {}) {
-  const problems = checkKit(kit, { version, claims });
+  const problems = checkKit(kit, { version, claims, today });
   if (problems.length) throw new Error(`the kit fails the kit check:\n${problems.join('\n')}`);
   const waitForHistory = kit.littleHistory === 'wait';
   const placed = kit.places.map(place => ({ place, readiness: accountReadiness(place.account, accounts) }));
@@ -461,6 +471,7 @@ if (require.main === module) {
   } else if (args[0] === 'issue' && args[1]) {
     const file = option('--accounts');
     try {
+      refuseIfPaused();
       const accounts = file ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
       const checked = option('--checked');
       process.stdout.write(renderIssue(loadKit(path.resolve(args[1])), { accounts, ...(version ? { version } : {}), ...(checked ? { checked } : {}) }));

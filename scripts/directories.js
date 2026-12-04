@@ -17,16 +17,13 @@
 const fs = require('fs');
 const path = require('path');
 const { loadClaims, storeVersion, compareVersions, claimFor, text } = require('./claims.js');
+const { listKits } = require('./kits.js');
+const { GHOSTYPE_HOSTS, URL_IN_TEXT, DATE, isUrl, CLAIM_REF, taggedFor, postedLine: posted, refuseIfPaused } = require('./growth.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIRECTORIES = path.join(ROOT, 'directories');
 const EXPERIMENT = 'directories';
-const GHOSTYPE_HOSTS = ['docs.ghostype.ca', 'ghostype.ca', 'chromewebstore.google.com', 'chrome.google.com'];
-const URL_IN_TEXT = /https?:\/\/[^\s)>\]"']+/g;
-const CLAIM_REF = /\{\{claim:([a-z0-9-]+)\}\}/g;
 const OWNER_REF = /\{\{owner:([a-z]+)\}\}/g;
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const isUrl = s => /^https:\/\/\S+$/.test(s || '');
 
 /** The list and every entry: { list, entries }, each entry joined to its directory in the list. */
 function loadDirectories(dir = DIRECTORIES) {
@@ -88,7 +85,7 @@ function fieldProblems(entry, directory, claims) {
       if (field.untagged) {
         if (!sources.has(field.untagged)) say(`${field.label}: untagged, but ${field.untagged} is not one of ${directory.name}'s rules`);
         if (tagged) say(`${field.label}: ${directory.name} allows no tag here, but ${raw} is tagged`);
-      } else if (url.searchParams.get('utm_source') !== entry.carrier || url.searchParams.get('utm_campaign') !== EXPERIMENT) {
+      } else if (!taggedFor(url, entry.carrier, EXPERIMENT)) {
         say(`${field.label}: link ${raw} is not tagged utm_source=${entry.carrier}&utm_campaign=${EXPERIMENT}`);
       }
     }
@@ -120,12 +117,7 @@ function checkDirectories({ list, entries }, { claims = loadClaims(), carriers =
 }
 
 /** Carriers already used by the kits (kits/<experiment>/<carrier>.json). */
-function kitCarriers() {
-  const kits = path.join(ROOT, 'kits');
-  if (!fs.existsSync(kits)) return [];
-  return fs.readdirSync(kits, { withFileTypes: true }).filter(d => d.isDirectory())
-    .flatMap(d => fs.readdirSync(path.join(kits, d.name)).filter(f => f.endsWith('.json') && f !== 'kit.json').map(f => f.slice(0, -5)));
-}
+const kitCarriers = () => (fs.existsSync(path.join(ROOT, 'kits')) ? listKits().flatMap(k => k.places.map(p => p.carrier)) : []);
 
 /** A field's words: each {{claim:id}} as the claim's text for this version. Owner values stay as placeholders. */
 const words = (value, version, claims) => value.replace(CLAIM_REF, (ref, id) => {
@@ -166,7 +158,7 @@ function listingStatus(comments) {
 }
 
 /** The Posted line (ghostype-chrome scripts/growth/posted.js) for a listing that went live. */
-const postedLine = (carrier, link) => `Posted: ${link} (utm_source=${carrier}, utm_campaign=${EXPERIMENT})`;
+const postedLine = (carrier, link) => posted(carrier, EXPERIMENT, link);
 
 // ── The owner's approval issue ──────────────────────────────────────────────────────────────
 
@@ -296,10 +288,12 @@ if (require.main === module) {
       for (const e of all.entries) console.log(`${e.carrier}: ${submittable(e, v) ? 'submittable' : `waits for the store to serve ${e.needs} (it serves ${v})`}`);
       console.log('Every directory entry passes the check.');
     } else if (args[0] === 'issue' && args[1]) {
+      refuseIfPaused();
       const e = entry();
       console.log(`# ${issueTitle(e, all.list)}\n`);
       process.stdout.write(renderApprovalIssue(e, all, opts));
     } else if (args[0] === 'brief' && args[1] && option('--comments')) {
+      refuseIfPaused();
       const owner = option('--owner') ? json(option('--owner')) : {};
       const { mode, form, brief, submit } = museBrief(entry(), all, { comments: json(option('--comments')), owner, ...opts });
       console.log(JSON.stringify({ mode, form, brief, submit }, null, 2));
