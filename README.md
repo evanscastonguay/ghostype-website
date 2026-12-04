@@ -9,6 +9,24 @@ Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and 
 - **Header and footer**: copied into every page. Change them on all pages at once; a test checks that they match.
 - **Video player**: a `<div class="player" data-youtube-id="...">` holding a `<button class="player-play">` with our own thumbnail. Nothing loads from Google or YouTube until a visitor clicks. Then the youtube-nocookie player loads with autoplay and captions on. Put a "Plays from YouTube" note and an "Open on YouTube" link next to it. To start a player at a given second from another script, call `ghostypePlayer.play(playerElement, seconds)`, or set `data-start="seconds"` on the player so that clicking it starts there. `player.js` owns the YouTube URLs: `ghostypePlayer.watchUrl(playerElement, seconds)` gives the video's YouTube link at that second.
 
+## The Media record and its markers
+
+`assets/media.json` is a copy of ghostype-chrome's Media record (`store-assets/video/media.json`): the Promo's and the Tutorial's YouTube IDs, lengths and Chapters, the Loop files and the step images. After a re-render or a re-upload, one run in ghostype-chrome updates this site:
+
+```sh
+cd tests/e2e && npm run media -- --step website --site <path to this checkout>
+```
+
+It copies the record, the video thumbnails, and the Loops, posters and step images it has made into `assets/`, and rewrites only the content between these markers:
+
+| Marker | Page | Holds |
+|---|---|---|
+| `<!-- media:promo-player -->` … `<!-- /media:promo-player -->` | `index.html` | the Promo player, its "41-second" heading and its length label |
+| `<!-- media:tutorial-player -->` … `<!-- /media:tutorial-player -->` | `tutorial.html` | the Tutorial player and its length label |
+| `<!-- media:tutorial-chapters -->` … `<!-- /media:tutorial-chapters -->` | `tutorial.html` | the Chapter list |
+
+Edit text inside a marked block in ghostype-chrome (`tests/e2e/store/website.js`), not here: the next run would undo it. A missing marker makes the run fail before it writes anything; a second run changes nothing. The tests read `assets/media.json` instead of repeating IDs and Chapters, so a run needs no test edits.
+
 ## The Tutorial page and its Chapter list
 
 `tutorial.html` (served at `/tutorial`) shows the Tutorial player, then one step per Chapter. The page holds exactly one **Chapter list**, a JSON block. It is the only place Chapter titles and start times live:
@@ -29,7 +47,7 @@ Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and 
 - `title`: the Chapter title, exactly as in the YouTube description.
 - `start`: the Chapter's start, in whole seconds from the beginning of the video.
 
-The video pipeline in ghostype-chrome (`npm run tutorial-video`) prints this block after a re-cut: paste it over the old one. Nothing else needs editing.
+Do not edit it by hand: it is a marked block that ghostype-chrome writes (see "The Media record and its markers").
 
 Each step is an `<article class="chapter" data-chapter="<id>">` and holds the site-side part: the step text (`.chapter-text`, at most 25 words) and its picture (`.chapter-picture`). `assets/chapters.js` joins the steps to the list by id and fills in each step's anchor, heading, time and "▶ Watch this part" link (which plays the Tutorial from that Chapter). Opening `/tutorial#<id>` scrolls to the step and makes the player start at that Chapter. Adding a Chapter means adding both a list entry and a step with the same id; a mismatch is logged in the browser console and fails the tests.
 

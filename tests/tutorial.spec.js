@@ -1,22 +1,16 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
-const { words, offline, shownTextPx } = require('./helpers');
+const { words, offline, shownTextPx, MEDIA, clock } = require('./helpers');
 
-// The Tutorial's YouTube Chapters, copied from its YouTube description
-// (ghostype-chrome store-assets/video/youtube-tutorial.md). The page must match them.
-const YOUTUBE_CHAPTERS = [
-  { anchor: 'what', time: '0:00', start: 0, title: 'What Ghostype does' },
-  { anchor: 'triggers', time: '0:13', start: 13, title: 'Triggers, hotkeys and buttons' },
-  { anchor: 'create', time: '0:41', start: 41, title: 'Create a Quickprompt' },
-  { anchor: 'organise', time: '1:08', start: 68, title: 'Organise and Undo' },
-  { anchor: 'skills', time: '1:22', start: 82, title: 'Agent Skills and privacy' }
-];
-const TUTORIAL_ID = 'fVaxd65NPG4';
+// The Tutorial's YouTube Chapters, from the Media record (assets/media.json, the same Chapters as
+// its YouTube description). The page must match them.
+const YOUTUBE_CHAPTERS = MEDIA.tutorial.chapters.map(c => ({ anchor: c.id, time: clock(c.seconds), start: c.seconds, title: c.title }));
+const TUTORIAL_ID = MEDIA.tutorial.youtubeId;
 
-test('/tutorial shows the five Chapters as steps, titled and timed as on YouTube', async ({ page }) => {
+test('/tutorial shows the Media record\'s Chapters as steps, titled and timed as on YouTube', async ({ page }) => {
   await page.goto('/tutorial');
   const steps = page.locator('.chapter');
-  await expect(steps).toHaveCount(5);
+  await expect(steps).toHaveCount(YOUTUBE_CHAPTERS.length);
   await expect(steps.locator('h2')).toHaveText(YOUTUBE_CHAPTERS.map(c => c.title));
   await expect(steps.locator('.chapter-time')).toHaveText(YOUTUBE_CHAPTERS.map(c => c.time));
   expect(await steps.evaluateAll(els => els.map(e => e.id))).toEqual(YOUTUBE_CHAPTERS.map(c => c.anchor));
@@ -29,9 +23,9 @@ async function embedUrl(page) {
   return new URL(await iframe.getAttribute('src') || '');
 }
 
-test('the Tutorial preview shows its length, 1:48 (108.2 s)', async ({ page }) => {
+test(`the Tutorial preview shows its length, ${MEDIA.tutorial.label}`, async ({ page }) => {
   await page.goto('/tutorial');
-  await expect(page.locator('#tutorial .len')).toHaveText('1:48');
+  await expect(page.locator('#tutorial .len')).toHaveText(MEDIA.tutorial.label);
 });
 
 test('the Triggers step shows the hotkey as keycaps, for Mac and Windows', async ({ page }) => {
@@ -45,11 +39,12 @@ test('the Triggers step shows the hotkey as keycaps, for Mac and Windows', async
 test('"Watch this part" plays the Tutorial from that Chapter, with captions on', async ({ page }) => {
   await offline(page);
   await page.goto('/tutorial');
-  await page.locator('#create').getByRole('link', { name: '▶ Watch this part' }).click();
+  const chapter = YOUTUBE_CHAPTERS[2];
+  await page.locator(`#${chapter.anchor}`).getByRole('link', { name: '▶ Watch this part' }).click();
   const src = await embedUrl(page);
   expect(src.origin).toBe('https://www.youtube-nocookie.com');
   expect(src.pathname).toBe(`/embed/${TUTORIAL_ID}`);
-  expect(src.searchParams.get('start')).toBe('41');
+  expect(src.searchParams.get('start')).toBe(String(chapter.start));
   expect(src.searchParams.get('autoplay')).toBe('1');
   expect(src.searchParams.get('cc_load_policy')).toBe('1');
   await expect(page.locator('#tutorial')).toBeInViewport();
@@ -58,13 +53,8 @@ test('"Watch this part" plays the Tutorial from that Chapter, with captions on',
 test('each "Watch this part" link points at its Chapter on YouTube', async ({ page }) => {
   await page.goto('/tutorial');
   const hrefs = await page.locator('.chapter .watch').evaluateAll(links => links.map(a => a.getAttribute('href')));
-  expect(hrefs).toEqual([
-    `https://www.youtube.com/watch?v=${TUTORIAL_ID}`,
-    `https://www.youtube.com/watch?v=${TUTORIAL_ID}&t=13s`,
-    `https://www.youtube.com/watch?v=${TUTORIAL_ID}&t=41s`,
-    `https://www.youtube.com/watch?v=${TUTORIAL_ID}&t=68s`,
-    `https://www.youtube.com/watch?v=${TUTORIAL_ID}&t=82s`
-  ]);
+  expect(hrefs).toEqual(YOUTUBE_CHAPTERS.map(c =>
+    `https://www.youtube.com/watch?v=${TUTORIAL_ID}${c.start ? `&t=${c.start}s` : ''}`));
 });
 
 for (const chapter of YOUTUBE_CHAPTERS.slice(1)) {
@@ -81,26 +71,29 @@ for (const chapter of YOUTUBE_CHAPTERS.slice(1)) {
 test('following a step link on the page also sets where play starts', async ({ page }) => {
   await offline(page);
   await page.goto('/tutorial');
-  await page.evaluate(() => { location.hash = 'skills'; });
-  await expect(page.locator('#skills h2')).toBeInViewport();
+  const last = YOUTUBE_CHAPTERS.at(-1);
+  await page.evaluate(id => { location.hash = id; }, last.anchor);
+  await expect(page.locator(`#${last.anchor} h2`)).toBeInViewport();
   await page.locator('#tutorial').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: /Play the Tutorial/ }).click();
-  expect((await embedUrl(page)).searchParams.get('start')).toBe('82');
+  expect((await embedUrl(page)).searchParams.get('start')).toBe(String(last.start));
 });
 
 test('the Chapter list is the one place a title or start time is set', async ({ page }) => {
   await offline(page);
   // Re-time and rename one Chapter in the list only, as a re-cut would. (Registered after
   // offline(), so this route answers the page request first.)
+  const { anchor, title, start } = YOUTUBE_CHAPTERS[2];
   await page.route('**/tutorial', async route => {
     const response = await route.fetch();
-    const html = (await response.text())
-      .replace('{ "id": "create", "title": "Create a Quickprompt", "start": 41 }',
-               '{ "id": "create", "title": "Make a Quickprompt", "start": 45 }');
+    const entry = `{ "id": "${anchor}", "title": "${title}", "start": ${start} }`;
+    const body = await response.text();
+    expect(body).toContain(entry);
+    const html = body.replace(entry, `{ "id": "${anchor}", "title": "Make a Quickprompt", "start": 45 }`);
     await route.fulfill({ response, body: html });
   });
-  await page.goto('/tutorial#create');
-  const step = page.locator('#create');
+  await page.goto(`/tutorial#${anchor}`);
+  const step = page.locator(`#${anchor}`);
   await expect(step.locator('h2')).toHaveText('Make a Quickprompt');
   await expect(step.locator('.chapter-time')).toHaveText('0:45');
   await expect(step.locator('.watch')).toHaveAttribute('href', `https://www.youtube.com/watch?v=${TUTORIAL_ID}&t=45s`);
@@ -112,7 +105,7 @@ test('the Chapter list is the one place a title or start time is set', async ({ 
 test('every step has at most 25 words', async ({ page }) => {
   await page.goto('/tutorial');
   const texts = await page.locator('.chapter-text').allInnerTexts();
-  expect(texts).toHaveLength(5);
+  expect(texts).toHaveLength(YOUTUBE_CHAPTERS.length);
   for (const text of texts) {
     expect(words(text).length, text).toBeLessThanOrEqual(25);
   }

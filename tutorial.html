@@ -27,6 +27,7 @@
     <section class="tutorial-top wrap center">
       <h1>Learn Ghostype in two minutes</h1>
       <!-- Shared click-to-play player (assets/player.js). Nothing loads from YouTube until the click. -->
+      <!-- media:tutorial-player: written from assets/media.json by ghostype-chrome's npm run media; edit there, not here -->
       <div class="player" id="tutorial" data-youtube-id="fVaxd65NPG4" data-title="How to use Ghostype">
         <button class="player-play" type="button" aria-label="Play the Tutorial. Plays from YouTube.">
           <img src="assets/tutorial-thumbnail.png" width="1280" height="720" alt="">
@@ -35,15 +36,17 @@
         </button>
       </div>
       <p class="player-note">Plays from YouTube. <a href="https://www.youtube.com/watch?v=fVaxd65NPG4">Open on YouTube</a></p>
+      <!-- /media:tutorial-player -->
     </section>
 
     <!--
       The Chapter list: the Tutorial's Chapters (id, title, start in seconds). It is the only place
       Chapter titles and times live. assets/chapters.js reads it and fills each step's anchor, heading,
-      time and "Watch this part" link. After a re-cut, paste the block that `npm run tutorial-video`
-      prints (ghostype-chrome) over it. Each step below joins the list by its data-chapter id and holds
+      time and "Watch this part" link. After a re-cut, ghostype-chrome's `npm run media -- --step website`
+      rewrites it from the Media record (assets/media.json). Each step below joins the list by its data-chapter id and holds
       the site-side part: the step text and the picture.
     -->
+    <!-- media:tutorial-chapters -->
     <script type="application/json" id="chapters">
 [
   { "id": "what", "title": "What Ghostype does", "start": 0 },
@@ -53,6 +56,7 @@
   { "id": "skills", "title": "Agent Skills and privacy", "start": 82 }
 ]
     </script>
+    <!-- /media:tutorial-chapters -->
 
     <div class="chapters wrap" data-player="tutorial">
       <article class="chapter" data-chapter="what">
