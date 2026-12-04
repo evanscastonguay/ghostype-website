@@ -1,0 +1,35 @@
+{
+  "about": "Fixture for tests/directories.spec.js: one directory muse.ai submits, one the owner submits by hand.",
+  "experiment": "directories",
+  "included": [
+    {
+      "id": "fixture-dir",
+      "name": "Fixture Directory",
+      "kind": "directory",
+      "form": "https://example.com/submit",
+      "cost": "free",
+      "login": false,
+      "submitter": "muse",
+      "checked": "2026-12-04",
+      "rules": [
+        { "rule": "Descriptions hold no links.", "source": "https://example.com/rules" },
+        { "rule": "No UTM tags on the website field.", "source": "https://example.com/faq" }
+      ]
+    },
+    {
+      "id": "fixture-byhand",
+      "name": "Fixture By Hand",
+      "kind": "directory",
+      "form": "https://example.org/add",
+      "cost": "free",
+      "login": true,
+      "submitter": "owner",
+      "submitterWhy": "It asks AI agents to let their human submit.",
+      "checked": "2026-12-04",
+      "rules": [{ "rule": "Humans submit.", "source": "https://example.org/rules" }]
+    }
+  ],
+  "excluded": [
+    { "name": "Paid Place", "url": "https://example.net/submit", "checked": "2026-12-04", "why": "Paid only.", "sources": ["https://example.net/pricing"] }
+  ]
+}

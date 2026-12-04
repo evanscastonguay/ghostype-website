@@ -11,6 +11,8 @@
   <script src="assets/chapters.js" defer></script>
   <script src="assets/loops.js" defer></script>
   <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+  <script src="assets/carry-tags.js" defer></script>
 </head>
 <body>
   <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
@@ -67,17 +69,10 @@
           <p class="chapter-time">0:00</p>
           <h2>What Ghostype does</h2>
           <!-- /media:tutorial-step-what -->
-          <p class="chapter-text">Type a short command in ChatGPT, Gemini, Claude or Grok, press <kbd>Tab</kbd>: your <dfn>Quickprompt</dfn>, a saved prompt, appears in full, with your copied text inside.</p>
+          <!-- claim:tutorial-what --><p class="chapter-text">Type a short command in ChatGPT, press <kbd>Tab</kbd>: your <dfn>Quickprompt</dfn>, a saved prompt, appears in full, with your copied text inside.</p><!-- /claim:tutorial-what -->
           <a class="watch">▶ Watch this part</a>
         </div>
-        <figure class="loop chapter-picture">
-          <video muted loop playsinline preload="none" width="1080" height="640" poster="assets/loop-sites.webp" data-text-px="32"
-                 aria-label="Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box">
-            <source src="assets/loop-sites.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-            <source src="assets/loop-sites.mp4" type='video/mp4; codecs="avc1.640032"'>
-          </video>
-          <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
-        </figure>
+        <!-- claim:tutorial-what-picture --><figure class="loop chapter-picture"><video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32" aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt"><source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'></video><button class="loop-toggle" type="button" aria-label="Pause the animation"></button></figure><!-- /claim:tutorial-what-picture -->
       </article>
 
       <article class="chapter" data-chapter="triggers">
@@ -86,7 +81,7 @@
           <p class="chapter-time">0:19</p>
           <h2>Triggers, hotkeys and buttons</h2>
           <!-- /media:tutorial-step-triggers -->
-          <p class="chapter-text">Grey hints finish a <dfn>Trigger</dfn>. Hotkeys (<kbd>⌥</kbd><kbd>R</kbd> on a Mac, <kbd>Alt</kbd>+<kbd>R</kbd> on Windows) and the <dfn>Dock</dfn>'s <dfn>Quickprompt buttons</dfn>, a List or Launcher, skip typing.</p>
+          <!-- claim:tutorial-triggers --><p class="chapter-text">Grey hints finish a <dfn>Trigger</dfn>. Hotkeys (<kbd>⌥</kbd><kbd>R</kbd> on a Mac, <kbd>Alt</kbd>+<kbd>R</kbd> on Windows) and <dfn>Quickprompt buttons</dfn> beside ChatGPT's message box skip typing.</p><!-- /claim:tutorial-triggers -->
           <a class="watch">▶ Watch this part</a>
         </div>
         <figure class="loop chapter-picture">
@@ -152,7 +147,7 @@
     <p class="see-example wrap"><a href="example">See an example: six Quickprompts on one real task →</a></p>
 
     <section class="also soft">
-      <p class="wrap"><strong>Also in Ghostype:</strong> on ChatGPT only, the ↑ and ↓ buttons in the Dock jump between your messages in a long chat.</p>
+      <!-- claim:tutorial-also --><p class="wrap"><strong>Also in Ghostype:</strong> on ChatGPT, the ↑ and ↓ buttons on the page jump between your messages in a long chat.</p><!-- /claim:tutorial-also -->
     </section>
 
     <section class="final wrap">

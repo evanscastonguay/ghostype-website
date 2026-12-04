@@ -1,0 +1,11 @@
+{
+  "about": "The day each new page goes live: at most 2 new pages a week, Monday to Sunday (README, \"Which pages go live in which week\"). Before its day a page is out of sitemap.xml, noindex, and no other page links to it. node scripts/live-from.js writes that, and the daily workflow reruns it.",
+  "pages": [
+    { "page": "custom-gpts-retiring", "from": "2026-12-04", "why": "live as soon as the site PR merges, by Dec 9, with its converter (#148, #152)" },
+    { "page": "gems-moving-to-skills", "from": "2026-12-04", "why": "live as soon as the site PR merges, before Gems go on Dec 17 (#154)" },
+    { "page": "save-prompts", "from": "2026-12-14", "why": "the \"Save prompts in AI chats\" hub (#153)" },
+    { "page": "save-prompts-claude", "from": "2026-12-14", "why": "#153" },
+    { "page": "save-prompts-gemini", "from": "2026-12-21", "why": "#153" },
+    { "page": "save-prompts-chatgpt", "from": "2026-12-21", "why": "#153" }
+  ]
+}

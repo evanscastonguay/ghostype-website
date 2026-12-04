@@ -1,0 +1,45 @@
+{
+  "carrier": "hn-fixture",
+  "place": "Show HN",
+  "site": "hacker-news",
+  "form": "post",
+  "account": "hackerNews",
+  "where": {
+    "url": "https://news.ycombinator.com/submit",
+    "how": "Submit a story whose title begins with \"Show HN:\"."
+  },
+  "when": {
+    "text": "Wed Dec 9, 15:00 UTC",
+    "why": "A fixture.",
+    "sources": [
+      "https://syften.com/blog/best-time-to-post-on-hacker-news/"
+    ]
+  },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [
+      {
+        "rule": "Please don't put generated text in HN posts.",
+        "source": "https://news.ycombinator.com/newsguidelines.html"
+      }
+    ]
+  },
+  "disclosure": "Say you made it.",
+  "facts": [
+    "{{claim:trust}}",
+    "Custom GPTs retire on Dec 11, 2026 (https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)."
+  ],
+  "checklist": [
+    "Write the title and text yourself."
+  ],
+  "links": [
+    {
+      "label": "The converter",
+      "url": "https://docs.ghostype.ca/custom-gpts-retiring?utm_source=hn-fixture&utm_campaign=launch-fixture#converter"
+    }
+  ],
+  "post": {
+    "title": "Show HN: A free converter for Custom GPTs",
+    "body": "I built a converter that turns your GPT into a skill."
+  }
+}

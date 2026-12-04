@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gems are moving to skills: removed on Dec 17, 2026, what happens to yours</title>
+  <meta name="description" content="Google removes Gems from the Gemini app on Dec 17, 2026, for personal accounts, and recreates them as skills automatically. What carries over, which files to download first, and how to keep your Gem's instructions for other chats. From Google's help centre, with the date checked.">
+  <link rel="canonical" href="https://docs.ghostype.ca/gems-moving-to-skills">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+  <script src="assets/carry-tags.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=gems-moving-to-skills&amp;utm_campaign=hub-pages&amp;utm_content=header">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- An answer page (README, "Answer pages"): the answer first, from the platform's own help, then
+       the Ghostype way, then a FAQ. Every statement about Ghostype sits in a claim:<id> block, written
+       from claims/claims.json for the store's version by scripts/claims.js; edit the claims, not here. -->
+  <main class="answer-page">
+    <section class="answer wrap" id="answer">
+      <h1>Gems are moving to skills: removed on December 17, 2026</h1>
+      <p class="sub">On a personal Google Account, Gems became read only on November 17, 2026, and are removed from the Gemini app on December 17, 2026. Google automatically recreates your Gems as skills: reusable custom instructions you can use in any Gemini chat. Download any files you need from your Gems before December 17.</p>
+
+      <h2>What happens, and when</h2>
+      <ul>
+        <li><strong>November 17, 2026:</strong> on personal accounts, Gems transition to skills and become read only. You can still access your Gems, but can't use or edit them.</li>
+        <li><strong>December 17, 2026:</strong> Gems are removed from the Gemini app.</li>
+        <li><strong>Automatically:</strong> Google transitions your Gems to skills when Gems go away. You don't need to reshare: sharing permissions carry over from your Gem to the new skill. Gems that were shared with you appear on your skills page, under All, as inactive.</li>
+        <li><strong>Under 18:</strong> on a personal account, your Gems transition to skills at a later date.</li>
+        <li><strong>Workspace accounts:</strong> Gems stop working no sooner than March 1, 2027 for business and enterprise accounts, and no sooner than June 1, 2027 for education accounts. Google's help lists non-profit accounts with business and enterprise, in March 2027.</li>
+        <li><strong>Gems by Google Labs</strong> and Opal, Google's mini-app experiment, go away at the same time, in November.</li>
+      </ul>
+
+      <h2>What doesn't carry over</h2>
+      <ul>
+        <li><strong>Large files:</strong> a skill can hold up to 100 MB of files. If a Gem holds more, the largest files are removed first until it fits.</li>
+        <li><strong>Some file types:</strong> GitHub files, audio and video files, older Office formats (<code>.doc</code>, <code>.xls</code>, <code>.ppt</code>) and archives (<code>.zip</code>, <code>.tar</code>, <code>.7z</code>, <code>.rar</code>, <code>.gz</code>, <code>.tgz</code>).</li>
+        <li><strong>Some features:</strong> skills don't yet work with Canvas or Deep Research, or with Gem tools such as Create video and Create music.</li>
+      </ul>
+
+      <h2>Keep your Gem's files</h2>
+      <ol>
+        <li>Before December 17, 2026, download your files from your Gems.</li>
+        <li>On your skills page, next to the skill, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code> file.</li>
+        <li>Move the <code>SKILL.md</code> file into the folder with your Gem files. The folder's name must match the skill's name.</li>
+        <li>Next to the same skill, click More options, then <strong>Replace skill</strong>, and upload the folder.</li>
+      </ol>
+
+      <h2>Use the instructions in other chats</h2>
+      <ul>
+        <li><strong>A skill file:</strong> skills are built on the open <code>SKILL.md</code> standard, and the file you download is a <code>SKILL.md</code>.<!-- live:custom-gpts-retiring --> Only have the instructions? <a href="custom-gpts-retiring#converter">Turn them into a <code>SKILL.md</code> file with the converter.</a><!-- /live:custom-gpts-retiring --></li>
+        <li><strong>Keep the instructions yourself:</strong> copy them, and keep them where you can paste them into any chat. <a href="#ghostype">One way to do that is below.</a></li>
+      </ul>
+
+      <p class="sources">Sources: Gemini Apps Help, <a href="https://support.google.com/gemini/answer/18560919?hl=en">About the transition from Gems to skills</a>; Google Workspace Updates, <a href="https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html">Introducing skills in the Gemini app and Workspace, plus what's next for Gems</a> (September 30, 2026). Checked on <time datetime="2026-12-04">December 4, 2026</time>.</p>
+    </section>
+
+    <section class="soft" id="ghostype">
+      <div class="answer wrap">
+        <!-- claim:gems-way-intro --><h2>The Ghostype way: take your Gem's instructions to ChatGPT</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p><!-- /claim:gems-way-intro -->
+        <!-- claim:way-picture --><figure class="loop answer-media"><video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32" aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt"><source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'></video><button class="loop-toggle" type="button" aria-label="Pause the animation"></button></figure><!-- /claim:way-picture -->
+        <!-- claim:gems-way-steps --><ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the <dfn>Skill</dfn> (its <code>SKILL.md</code>: a name and instructions) becomes a Quickprompt whose Trigger is the Skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol><!-- /claim:gems-way-steps -->
+        <!-- claim:gems-way-limits --><p>A Quickprompt is text only: it doesn't bring your Gem's files or tools. For those, use the skill Google made from your Gem.</p><!-- /claim:gems-way-limits -->
+        <div class="final">
+          <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=gems-moving-to-skills&amp;utm_campaign=hub-pages&amp;utm_content=final">Add to Chrome</a>
+          <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
+          <!-- claim:trust --><p class="trust">Free · No account · Your Quickprompts stay on your device</p><!-- /claim:trust -->
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="center" id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Will I lose my Gems?</h3><p>No. Google automatically transitions your Gems to skills when Gems go away. Some files don't carry over, so download the ones you need before December 17, 2026.</p></div>
+          <div><h3>Can I still use a Gem before December 17?</h3><p>No. Since November 17, 2026, Gems on personal accounts are read only: you can still open them, but can't use or edit them. Use the skill instead.</p></div>
+          <!-- claim:gems-faq-import --><div><h3>Can Ghostype import the skill Google made from my Gem?</h3><p>Yes. Download the skill's <code>.zip</code> and import it in Ghostype as a Skill: its <code>SKILL.md</code> becomes a Quickprompt. Its other files stay out; a Quickprompt is text only.</p></div><!-- /claim:gems-faq-import -->
+          <!-- claim:faq-sites --><div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div><!-- /claim:faq-sites -->
+          <!-- claim:faq-free --><div><h3>Is Ghostype free?</h3><p>Yes. No account, no paid tier, and your Quickprompts stay on your device.</p></div><!-- /claim:faq-free -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

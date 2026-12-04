@@ -1,0 +1,44 @@
+{
+  "carrier": "reddit-openai",
+  "place": "r/OpenAI",
+  "site": "reddit",
+  "form": "post",
+  "account": "reddit",
+  "where": {
+    "url": "https://www.reddit.com/r/OpenAI/submit",
+    "how": "A text post (not a link post) with the title and body below. Pick the flair the sidebar asks for, if any."
+  },
+  "when": {
+    "text": "Thursday Dec 10, 2026, at 13:00 UTC (08:00 in New York), then stay 1–2 hours to reply",
+    "why": "Weekday mornings, US Eastern, do best for tech subreddits (Tuesday to Thursday, about 6–10 am ET); Dec 10 is the last full day before custom GPTs retire, and a day after the Show HN, so the two don't compete for your replies.",
+    "sources": [
+      "https://redship.io/free-tools/best-time-to-post-on-reddit",
+      "https://www.rankcow.com/blog/best-time-to-post-on-reddit"
+    ]
+  },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [
+      { "rule": "Rule 3, Limit Self-Promotion: self-promotion should be at most about 10% of your content in the subreddit, and self-promotional direct link posts to projects are not allowed: post a text post with context on its value and uses. Members should take part before they advertise.", "source": "https://rankhog.com/subreddits/openai" },
+      { "rule": "Rule 3's wording, as quoted on 2026-07-13: \"The 1/10th rule is a good guideline … Self-promotional direct link posts to projects are not allowed.\"", "source": "https://oneup.today/tools/reddit-self-promotion-checker/openai" },
+      { "rule": "No selling; posts stay on OpenAI or AI; low-quality and repeated topics are removed.", "source": "https://rankhog.com/subreddits/openai" },
+      { "rule": "Reddit's rules: take part authentically, don't spam, don't manipulate votes; no near-identical posts across subreddits.", "source": "https://redditinc.com/policies/reddit-rules" }
+    ]
+  },
+  "disclosure": "Disclosure: I made the converter, and Ghostype, the Chrome extension on the same page.",
+  "post": {
+    "title": "Custom GPTs retire on Dec 11: a free converter that turns your GPT's instructions into a SKILL.md",
+    "body": "Custom GPTs retire on Dec 11, 2026, on every ChatGPT plan (FedRAMP workspaces and Enterprise workspaces with an approved deferral have until Feb 28, 2027). After that, the GPTs and their pages become inaccessible; your chats with them stay.\n\nOpenAI's own path is \"Migrate to plugin\" in My GPTs: the instructions become a skill, the knowledge files become reference files. It uses the latest published version, and the selected model and custom actions don't carry over. Source: https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq\n\nIf you also want a copy of your instructions that you control, I made a small converter. {{claim:kit-converter-what}} {{claim:kit-converter-private}}\n\nhttps://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-openai&utm_campaign=launch-converter#converter\n\nWhatever you use, copy your GPT's instructions out before Dec 11.\n\nDisclosure: I made the converter, and Ghostype, the Chrome extension on the same page."
+  },
+  "checklist": [
+    "Read r/OpenAI's sidebar rules first (Reddit blocked automated reads of its rules page, so the rules above come from rule trackers): if self-promotion is now banned or limited to a thread, post there or skip.",
+    "Post it as a text post, never as a link post.",
+    "Edit the words so they sound like you; keep the dates, the source and the disclosure line.",
+    "Reply to questions yourself for 1–2 hours. Say what the converter doesn't bring (knowledge files, actions, model choice).",
+    "Don't post the same text anywhere else, and don't ask for upvotes.",
+    "After posting, record the link on this issue with the prefilled Posted line."
+  ],
+  "links": [
+    { "label": "The converter", "url": "https://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-openai&utm_campaign=launch-converter#converter" }
+  ]
+}

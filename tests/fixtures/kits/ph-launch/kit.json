@@ -1,0 +1,8 @@
+{
+  "experiment": "launch-fixture",
+  "title": "Fixture launch on Product Hunt",
+  "window": { "from": "2026-12-09", "to": "2026-12-11" },
+  "landing": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa",
+  "summary": "Good: a Product Hunt launch with its listing fields, gallery images from the store-assets pipeline, and maker comment facts.",
+  "places": ["ph-fixture"]
+}

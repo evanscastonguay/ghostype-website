@@ -1,7 +1,7 @@
 // @ts-check
 // Checks that apply to every page. Add new pages to PAGES.
 const { test, expect } = require('@playwright/test');
-const { offline, LISTING, PHONE, WALKTHROUGHS } = require('./helpers');
+const { offline, LISTING, PHONE, WALKTHROUGHS, ANSWER_PAGES } = require('./helpers');
 
 const STORE = 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa';
 const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|doubleclick|youtube|youtube-nocookie|ytimg|ggpht)\.[a-z.]+$/;
@@ -14,31 +14,36 @@ const SITE_INSTALL = { text: 'Add to Chrome', href: STORE };
  * - prose: where its prose starts, for the glossary check (null: no glossary terms to explain);
  * - install: the text and address of its call to action;
  * - phone: on a phone, the line and the "Copy link" button standing in for its install buttons;
- * - campaign: the utm_campaign its "Add to Chrome" links carry, naming the page (a Walkthrough keeps the talk's);
+ * - tag: the utm_source and utm_campaign its "Add to Chrome" links carry. The first pages name
+ *   themselves in the campaign (source "site"); an answer page names its Carrier, the page, as the
+ *   source and its Growth experiment as the campaign (ANSWER_PAGES). A Walkthrough keeps the talk's;
  * - talk: a Walkthrough page, opened from the talk's QR code. It has exactly one install button,
  *   tagged for the talk, so its header leaves out the shared "Add to Chrome" button.
  * The privacy policy's own wording is out of scope here (#72 rewrites it), so only its header and
  * footer are checked. On the Tutorial page the Chapter titles are headings, not prose.
  */
 const PAGES = [
-  { path: '/', wording: 'body', prose: 'main', install: SITE_INSTALL, phone: PHONE, campaign: 'home', talk: false },
-  { path: '/tutorial', wording: 'body', prose: '.chapter-text', install: SITE_INSTALL, phone: PHONE, campaign: 'tutorial', talk: false },
-  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null, install: SITE_INSTALL, phone: PHONE, campaign: 'privacy', talk: false },
+  { path: '/', wording: 'body', prose: 'main', install: SITE_INSTALL, phone: PHONE, tag: { source: 'site', campaign: 'home' }, talk: false },
+  { path: '/tutorial', wording: 'body', prose: '.chapter-text', install: SITE_INSTALL, phone: PHONE, tag: { source: 'site', campaign: 'tutorial' }, talk: false },
+  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null, install: SITE_INSTALL, phone: PHONE, tag: { source: 'site', campaign: 'privacy' }, talk: false },
+  ...ANSWER_PAGES.map(a => ({
+    path: a.path, wording: 'body', prose: 'main', install: SITE_INSTALL, phone: PHONE, tag: { source: a.carrier, campaign: a.experiment }, talk: false
+  })),
   ...WALKTHROUGHS.map(w => ({
     path: w.path, wording: 'body', prose: 'main', install: { text: w.install, href: `${LISTING}?utm_source=talk&utm_campaign=${w.lang}` }, phone: w.phone, talk: true
   }))
 ];
 
-/** An element's HTML with the whitespace between tags dropped, and its install link's page tag (utm_campaign) left out. */
-const html = el => el.evaluate(e => e.innerHTML.replace(/>\s+</g, '><').replace(/utm_campaign=\w+&amp;/g, '').trim());
+/** An element's HTML with the whitespace between tags dropped, and its install link's page tag (utm_source, utm_campaign) left out. */
+const html = el => el.evaluate(e => e.innerHTML.replace(/>\s+</g, '><').replace(/utm_(source|campaign)=[\w-]+&amp;/g, '').trim());
 
-for (const { path, wording, prose, install, phone, campaign, talk } of PAGES) {
+for (const { path, wording, prose, install, phone, tag, talk } of PAGES) {
   test(`${path}: "${install.text}" is the only call to action`, async ({ page }) => {
     await page.goto(path);
     // A call to action is anything styled as a button, plus any real <button> outside the video
-    // player and the loops' pause controls. "Copy link" stands in for the install button on a phone
-    // (checked below).
-    const ctas = page.locator('.cta, button:not(.player *, .loop *), [role="button"]').filter({ hasNotText: new RegExp(`^${phone.copy}$`) });
+    // player, the loops' pause controls and a tool such as the converter. "Copy link" stands in for
+    // the install button on a phone (checked below).
+    const ctas = page.locator('.cta, button:not(.player *, .loop *, .converter *), [role="button"]').filter({ hasNotText: new RegExp(`^${phone.copy}$`) });
     const count = await ctas.count();
     expect(count).toBeGreaterThan(0);
     for (let i = 0; i < count; i++) {
@@ -60,8 +65,8 @@ for (const { path, wording, prose, install, phone, campaign, talk } of PAGES) {
       const place = await link.evaluate(a => ['site-header', 'hero', 'final'].find(c => a.closest(`.${c}`))?.replace('site-', ''));
       const href = new URL(await link.getAttribute('href') || '');
       expect(href.origin + href.pathname).toBe(STORE);
-      expect(href.searchParams.get('utm_source')).toBe('site');
-      expect(href.searchParams.get('utm_campaign'), 'the page the install came from').toBe(campaign);
+      expect(href.searchParams.get('utm_source'), 'the Carrier the install came through').toBe(tag?.source);
+      expect(href.searchParams.get('utm_campaign'), 'the page or Growth experiment the install came from').toBe(tag?.campaign);
       expect(href.searchParams.get('utm_content'), 'an install link outside the header, hero and final section').toBe(place);
     }
   });
@@ -89,6 +94,9 @@ for (const { path, wording, prose, install, phone, campaign, talk } of PAGES) {
     await expect(line.filter({ visible: true })).toHaveCount(places);
     if (!places) return;
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    // Scrolling to the button may start a loop near it; let that finish before listening.
+    await copy.first().scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
     const hosts = await offline(page);
     await copy.first().click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());

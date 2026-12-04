@@ -1,0 +1,27 @@
+{
+  "carrier": "reddit-chatgpt-20261207-1",
+  "place": "r/ChatGPT: Where do you keep the prompts you reuse every day?",
+  "site": "reddit",
+  "form": "comment",
+  "account": "reddit",
+  "thread": {
+    "url": "https://www.reddit.com/r/ChatGPT/comments/abc123/where_do_you_keep_the_prompts_you_reuse/",
+    "title": "Where do you keep the prompts you reuse every day?",
+    "date": "2026-12-03"
+  },
+  "where": { "url": "https://www.reddit.com/r/ChatGPT/comments/abc123/where_do_you_keep_the_prompts_you_reuse/", "how": "A reply in the thread, from your own account." },
+  "when": { "text": "By 2026-12-14; after that this answer expires", "why": "A thread's asker reads replies in its first days.", "sources": ["https://www.reddit.com/r/ChatGPT/comments/abc123/where_do_you_keep_the_prompts_you_reuse/"] },
+  "rules": {
+    "checked": "2026-12-07",
+    "promotion": "disclosed",
+    "aiText": "not stated",
+    "disclosedAnswers": "Self-promotion is allowed in a reply that answers the question and says you made the tool.",
+    "list": [{ "rule": "Rule 6: no spam or excessive self-promotion.", "source": "https://www.reddit.com/r/ChatGPT/about/rules" }]
+  },
+  "disclosure": "Disclosure: I made Ghostype.",
+  "post": {
+    "body": "Keep one plain text file (or a note in your notes app) with each prompt under a short heading, and paste from it. For prompts you send every day, ChatGPT's custom instructions or a Project's instructions hold the part that never changes, so you only paste the part that does. Name each prompt for what it does, keep the variable parts in brackets, and date them, so you can tell an old version from the current one.\n\nIf you'd rather have them one keystroke away in the chat box: {{claim:kit-ghostype-what}} https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-chatgpt-20261207-1&utm_campaign=thread-answers\n\nDisclosure: I made Ghostype."
+  },
+  "checklist": ["Read the thread first: answer only if the question is still open."],
+  "links": [{ "label": "Ghostype in the Chrome Web Store", "url": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-chatgpt-20261207-1&utm_campaign=thread-answers" }]
+}

@@ -1,0 +1,8 @@
+{
+  "experiment": "launch-converter",
+  "title": "Converter launch: Show HN, r/OpenAI and r/ChatGPT (post Dec 9–10, before custom GPTs retire on Dec 11)",
+  "window": { "from": "2026-12-09", "to": "2026-12-11" },
+  "landing": "https://docs.ghostype.ca/custom-gpts-retiring",
+  "summary": "Launch the free Custom GPT converter during the retirement week. The converter is the thing to show, not the extension: it helps every Custom GPT creator, with no install, in the week they need it. Every link leads to the retirement page's converter, each tagged with its own Carrier. You post each one yourself, as yourself; then record its link on this issue.",
+  "places": ["hn-converter", "reddit-openai", "reddit-chatgpt"]
+}
