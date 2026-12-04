@@ -42,6 +42,33 @@ const PAGES = [
     ],
     site: 'Claude',
     wayFrom: '0.4.0'
+  },
+  {
+    path: '/save-prompts-gemini',
+    h1: 'How to save prompts in Gemini',
+    title: /Save prompts in Gemini/,
+    answer: ['Instructions for Gemini', 'Personal Intelligence', 'personal Google Account', 'Customize', 'SKILL.md', '18 or over', 'read-only', 'Dec 17, 2026', 'automatically'],
+    sources: [
+      ['Manage what Gemini remembers about you and customize responses', 'https://support.google.com/gemini/answer/16598625'],
+      ['Create & manage skills for Gemini Apps', 'https://support.google.com/gemini/answer/17094296'],
+      ['About the transition from Gems to skills', 'https://support.google.com/gemini/answer/18560919']
+    ],
+    site: 'Gemini',
+    wayFrom: '0.4.0'
+  },
+  {
+    path: '/save-prompts-chatgpt',
+    h1: 'How to save prompts in ChatGPT',
+    title: /Save prompts in ChatGPT/,
+    answer: ['Custom instructions', 'Personalization', '1,500', '5,000', 'Instructions', 'override', 'Business, Enterprise, Healthcare and Edu', 'Dec 11, 2026', 'in the background'],
+    sources: [
+      ['ChatGPT Custom Instructions', 'https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions'],
+      ['Projects in ChatGPT', 'https://help.openai.com/en/articles/10169521-projects-in-chatgpt'],
+      ['Skills in ChatGPT', 'https://help.openai.com/en/articles/20001066-skills-in-chatgpt'],
+      ['Custom GPT retirement and migration FAQ', 'https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq']
+    ],
+    site: 'ChatGPT',
+    wayFrom: '0.3.3'
   }
 ];
 

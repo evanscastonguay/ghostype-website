@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save prompts in ChatGPT: custom instructions, projects and skills</title>
+  <meta name="description" content="How to save prompts and instructions in ChatGPT: custom instructions for every new chat, project instructions for one project, and skills on Business, Enterprise, Healthcare and Edu. Custom GPTs retire on Dec 11, 2026. From the OpenAI Help Center, with the date checked.">
+  <link rel="canonical" href="https://docs.ghostype.ca/save-prompts-chatgpt">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-chatgpt&amp;utm_campaign=hub-pages&amp;utm_content=header">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- An answer page (README, "Answer pages"): the answer first, from the OpenAI Help Center, then the
+       Ghostype way, then a FAQ. Every statement about Ghostype sits in a claim:<id> block, written from
+       claims/claims.json for the store's version by scripts/claims.js; edit the claims, not here. -->
+  <main class="answer-page">
+    <section class="answer wrap" id="answer">
+      <h1>How to save prompts in ChatGPT</h1>
+      <p class="sub">ChatGPT gives you three places to keep instructions: <strong>custom instructions</strong> apply to all new chats, <strong>project instructions</strong> apply to the chats in one project, and skills hold reusable workflows on Business, Enterprise, Healthcare and Edu. They work in the background: ChatGPT applies them to its answers. Custom GPTs retire on Dec 11, 2026.</p>
+
+      <h2>Custom instructions: for every new chat</h2>
+      <ol>
+        <li>On the web or the desktop app, go to <strong>Settings</strong> › <strong>Personalization</strong> › <strong>Custom Instructions</strong>. On a phone, go to <strong>Settings</strong> › <strong>Customize ChatGPT</strong>.</li>
+        <li>Write anything you'd like ChatGPT to consider in its responses.</li>
+      </ol>
+      <p>Custom instructions are on every plan: up to 1,500 characters on the Free and Go plans, and 5,000 on Plus, Pro, Business, Enterprise and Edu.</p>
+
+      <h2>Project instructions: for one piece of work</h2>
+      <ol>
+        <li>On the web, hover over <strong>Projects</strong> in the sidebar and click the plus icon, then name the project.</li>
+        <li>Open the project's settings from its menu and write your instructions in the <strong>Instructions</strong> field.</li>
+        <li>They apply only to the chats in that project, and there they override your custom instructions.</li>
+      </ol>
+      <p>Projects are on every plan, for signed-in users. A project also holds files: up to 5 on Free, 25 on Go and Plus, and 40 on Pro, Business, Enterprise and Edu.</p>
+
+      <h2><dfn>Skills</dfn>: reusable workflows</h2>
+      <p>A skill is a reusable, shareable workflow that helps ChatGPT do a task more consistently. Skills are available to eligible ChatGPT Business, Enterprise, Healthcare and Edu users.</p>
+      <ol>
+        <li>In the sidebar, open <strong>Plugins</strong>, then the <strong>Skills</strong> tab, and select <strong>Add</strong>.</li>
+        <li>Choose <strong>Create with chat</strong>, <strong>Create with editor</strong> or <strong>Upload from your computer</strong>.</li>
+        <li>ChatGPT uses one or more skills automatically when they help.</li>
+      </ol>
+
+      <h2>Custom GPTs: retiring on Dec 11, 2026</h2>
+      <p>Custom GPTs retire on Dec 11, 2026, on every ChatGPT plan; if you made one, you can migrate it to a plugin. <a href="custom-gpts-retiring">What to do with your GPT</a>, and a <a href="custom-gpts-retiring#converter">converter that turns a GPT's instructions into a skill</a>.</p>
+
+      <p class="more">Saving prompts in other chats: <a href="save-prompts">Save prompts in AI chats</a>.</p>
+
+      <p class="sources">Sources: OpenAI Help Center, <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">ChatGPT Custom Instructions</a>, <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>, <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills in ChatGPT</a> and <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">Custom GPT retirement and migration FAQ</a>. Checked on <time datetime="2026-12-04">December 4, 2026</time>.</p>
+    </section>
+
+    <section class="soft" id="ghostype">
+      <div class="answer wrap">
+        <!-- claim:chatgpt-way-intro --><h2>The Ghostype way in ChatGPT: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p><!-- /claim:chatgpt-way-intro -->
+        <!-- claim:way-picture --><figure class="loop answer-media"><video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32" aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt"><source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'></video><button class="loop-toggle" type="button" aria-label="Pause the animation"></button></figure><!-- /claim:way-picture -->
+        <!-- claim:save-way-steps --><ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In ChatGPT, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol><!-- /claim:save-way-steps -->
+        <div class="final">
+          <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-chatgpt&amp;utm_campaign=hub-pages&amp;utm_content=final">Add to Chrome</a>
+          <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
+          <!-- claim:trust --><p class="trust">Free · No account · Your Quickprompts stay on your device</p><!-- /claim:trust -->
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="center" id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Can I use skills on the Free or Plus plan?</h3><p>The OpenAI Help Center lists skills for eligible Business, Enterprise, Healthcare and Edu users only. On other plans, use custom instructions or a project.</p></div>
+          <div><h3>Which wins in a project: custom instructions or project instructions?</h3><p>Project instructions. Inside a project they override your custom instructions.</p></div>
+          <!-- claim:chatgpt-faq-ghostype --><div><h3>How is a Quickprompt different from custom instructions?</h3><p>Custom instructions apply to every new chat. A Quickprompt is used only when you type its Trigger, and you see its full text in the message box before you send it.</p></div><!-- /claim:chatgpt-faq-ghostype -->
+          <!-- claim:faq-sites --><div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div><!-- /claim:faq-sites -->
+          <!-- claim:faq-free --><div><h3>Is Ghostype free?</h3><p>Yes. No account, no paid tier, and your Quickprompts stay on your device.</p></div><!-- /claim:faq-free -->
+          <!-- claim:faq-skill-file --><div><h3>Can Ghostype import a skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div><!-- /claim:faq-skill-file -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

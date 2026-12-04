@@ -170,6 +170,31 @@
       "id": "claude-faq-ghostype",
       "needs": "0.4.0",
       "html": "<div><h3>How is a Quickprompt different from a Claude skill?</h3><p>You choose when a Quickprompt is used: you type its Trigger and see the full text in the message box before you send it. Claude decides when to use a skill, from your request. Ghostype can import a skill's <code>SKILL.md</code> as a Quickprompt.</p></div>"
+    },
+    {
+      "id": "gemini-way",
+      "needs": "0.4.0",
+      "html": "<section class=\"soft\" id=\"ghostype\"><div class=\"answer wrap\"><h2>The Ghostype way in Gemini: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of Gemini, ChatGPT, Claude and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In a Gemini chat on gemini.google.com, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p><figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure><ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In Gemini, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol><p>A Quickprompt works next to Gemini's own options: keep standing preferences in your instructions, and keep the prompts you send as written in Quickprompts, the same in each of those chats. Ghostype also imports a skill's <code>SKILL.md</code> as a Quickprompt.</p><div class=\"final\"><a class=\"cta\" href=\"https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-gemini&amp;utm_campaign=hub-pages&amp;utm_content=final\">Add to Chrome</a><div class=\"on-phone\"><p>Ghostype runs in Chrome on a computer.</p><button class=\"copy-link\" type=\"button\">Copy link</button></div><p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p></div></div></section>"
+    },
+    {
+      "id": "gemini-faq-ghostype",
+      "needs": "0.4.0",
+      "html": "<div><h3>How is a Quickprompt different from a Gemini skill?</h3><p>You choose when a Quickprompt is used: you type its Trigger and see the full text in the message box before you send it. Gemini uses a skill when you pick it with / or @, or on its own when it finds the skill relevant. Ghostype can import a skill's <code>SKILL.md</code> as a Quickprompt.</p></div>"
+    },
+    {
+      "id": "chatgpt-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way in ChatGPT: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "chatgpt-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way in ChatGPT: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In a ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "chatgpt-faq-ghostype",
+      "needs": "0.3.3",
+      "html": "<div><h3>How is a Quickprompt different from custom instructions?</h3><p>Custom instructions apply to every new chat. A Quickprompt is used only when you type its Trigger, and you see its full text in the message box before you send it.</p></div>"
     }
   ]
 }
