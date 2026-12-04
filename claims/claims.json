@@ -70,6 +70,86 @@
       "id": "faq-skill-file",
       "needs": "0.3.3",
       "html": "<div><h3>Can Ghostype import a skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div>"
+    },
+    {
+      "id": "gems-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: take your Gem's instructions to ChatGPT</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "gems-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: take your Gem's instructions to any chat</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any of those chats, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "gems-way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the skill becomes a Quickprompt whose Trigger is the skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "gems-way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the skill becomes a Quickprompt whose Trigger is the skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "gems-way-limits",
+      "needs": "0.3.3",
+      "html": "<p>A Quickprompt is text only: it doesn't bring your Gem's files or tools. For those, use the skill Google made from your Gem.</p>"
+    },
+    {
+      "id": "gems-faq-import",
+      "needs": "0.3.3",
+      "html": "<div><h3>Can Ghostype import the skill Google made from my Gem?</h3><p>Yes. Download the skill's <code>.zip</code> and import it in Ghostype: its <code>SKILL.md</code> becomes a Quickprompt. Its other files stay out; a Quickprompt is text only.</p></div>"
+    },
+    {
+      "id": "home-head",
+      "needs": "0.3.3",
+      "html": "<title>Ghostype: stop retyping prompts in ChatGPT</title><meta name=\"description\" content=\"Ghostype is a Chrome extension for ChatGPT. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.\"><link rel=\"preload\" as=\"image\" href=\"assets/loop-tab.webp\" fetchpriority=\"high\">"
+    },
+    {
+      "id": "home-head",
+      "needs": "0.4.0",
+      "html": "<title>Ghostype: stop retyping prompts in ChatGPT, Gemini, Claude and Grok</title><meta name=\"description\" content=\"Ghostype is a Chrome extension for ChatGPT, Gemini, Claude and Grok. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.\"><link rel=\"preload\" as=\"image\" href=\"assets/loop-sites.webp\" fetchpriority=\"high\">"
+    },
+    {
+      "id": "home-sites",
+      "needs": "0.3.3",
+      "html": "<p class=\"sub\">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT.</p>"
+    },
+    {
+      "id": "home-sites",
+      "needs": "0.4.0",
+      "html": "<p class=\"sub\">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT, Gemini, Claude and Grok.</p>"
+    },
+    {
+      "id": "home-hero-loop",
+      "needs": "0.3.3",
+      "html": "<figure class=\"loop hero-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"540\" poster=\"assets/loop-tab.webp\" data-text-px=\"32\" aria-label=\"Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt\"><source src=\"assets/loop-tab.av1.mp4\" type='video/mp4; codecs=\"av01.0.04M.08\"'><source src=\"assets/loop-tab.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "home-hero-loop",
+      "needs": "0.4.0",
+      "html": "<figure class=\"loop hero-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "home-works-on",
+      "needs": "0.3.3",
+      "html": "<p class=\"wrap center\">Works on <strong>ChatGPT</strong></p>"
+    },
+    {
+      "id": "home-works-on",
+      "needs": "0.4.0",
+      "html": "<p class=\"wrap center\">Works on <strong>ChatGPT</strong> · <strong>Gemini</strong> · <strong>Claude</strong> · <strong>Grok</strong></p>"
+    },
+    {
+      "id": "home-buttons",
+      "needs": "0.3.3",
+      "html": "<p>Your <dfn>Quickprompts</dfn>, your saved prompts, can also show as buttons on the chat page: one click puts the prompt in the message box. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
+    },
+    {
+      "id": "home-buttons",
+      "needs": "0.5.0",
+      "html": "<p>The <dfn>Dock</dfn> beside the message box holds your <dfn>Quickprompts</dfn>, your saved prompts, as buttons. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
     }
   ]
 }

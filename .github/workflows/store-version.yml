@@ -1,0 +1,73 @@
+# The store-version check (ghostype-chrome #155; README, "Claims"). Every day it reads the version
+# the Chrome Web Store serves for Ghostype. When it changes, it updates claims/store-version.json,
+# rewrites the pages' claim blocks for it (scripts/claims.js) and commits that to main, which
+# GitHub Pages publishes: a mechanical commit that keeps the site's claims true (ADR 0008). It then
+# comments on the open "Growth report" issue in aifuse99/ghostype-chrome. If the version can't be
+# read, the site keeps the last known version's claims, the failure goes on that issue, and the
+# run fails.
+#
+# Secret GHOSTYPE_CHROME_ISSUES_TOKEN (optional): a token that may comment on issues in
+# aifuse99/ghostype-chrome (README, "Claims"). Without it the comment is only written to the run's
+# log and summary; the site is still updated.
+name: Store version
+
+on:
+  schedule:
+    - cron: '17 6 * * *' # daily, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the new version and pages to main
+  pages: write # ask GitHub Pages to publish that commit
+
+concurrency:
+  group: store-version
+
+jobs:
+  check:
+    if: github.repository == 'evanscastonguay/ghostype-website'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        run: node scripts/store-version.js --report store-version-report.md # written only when there is news or a failure
+      - name: Commit the new version and pages to main
+        if: steps.check.outputs.status == 'changed'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/claims.js --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add claims/store-version.json ./*.html
+          git commit -m "Claims follow the store: it now serves Ghostype $VERSION" -m "Mechanical commit by the store-version check (.github/workflows/store-version.yml, ghostype-chrome #155)."
+          git push origin HEAD:main
+          # A push made with the built-in token may not start a Pages build by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo 'Could not request a Pages build; the next push publishes the pages.'
+      - name: Report on the Growth report issue
+        if: always() && hashFiles('store-version-report.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GHOSTYPE_CHROME_ISSUES_TOKEN }}
+          REPORT: store-version-report.md
+        run: |
+          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No GHOSTYPE_CHROME_ISSUES_TOKEN secret: the report goes to this log only."
+            cat "$REPORT"
+            exit 0
+          fi
+          issue=$(gh issue list -R aifuse99/ghostype-chrome --state open --search 'in:title "Growth report"' \
+            --json number,title --jq 'map(select(.title == "Growth report"))[0].number // empty')
+          if [ -z "$issue" ]; then
+            echo "No open \"Growth report\" issue in aifuse99/ghostype-chrome: the report goes to this log only."
+            cat "$REPORT"
+            exit 0
+          fi
+          gh issue comment "$issue" -R aifuse99/ghostype-chrome --body-file "$REPORT"

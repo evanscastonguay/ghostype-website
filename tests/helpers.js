@@ -109,7 +109,8 @@ const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
  * itself and the Growth experiment is "hub-pages", the one experiment id for all of them.
  */
 const ANSWER_PAGES = [
-  { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' }
+  { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' },
+  { path: '/gems-moving-to-skills', carrier: 'gems-moving-to-skills', experiment: 'hub-pages' }
 ];
 
 /**
@@ -119,6 +120,8 @@ const ANSWER_PAGES = [
 async function asStoreServes(page, version) {
   const claims = require('../scripts/claims');
   await page.route(url => url.hostname === 'localhost', async route => {
+    // Only pages: videos and images load untouched (a video's range requests need the real server).
+    if (route.request().resourceType() !== 'document') return route.fallback();
     const response = await route.fetch();
     if (!(response.headers()['content-type'] || '').startsWith('text/html')) return route.fulfill({ response });
     return route.fulfill({ response, body: claims.render(await response.text(), version) });
