@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
-const { words, offline, shownTextPx, MEDIA, clock } = require('./helpers');
+const { words, offline, shownTextPx, MEDIA, clock, asStoreServes, SUPPORTED_SITES } = require('./helpers');
+const claims = require('../scripts/claims');
 
 // The Tutorial's YouTube Chapters, from the Media record (assets/media.json, the same Chapters as
 // its YouTube description). The page must match them.
@@ -155,4 +156,42 @@ test('/tutorial links to the Walkthrough with "See an example"', async ({ page }
   await link.click();
   await expect(page).toHaveURL(/\/example$/);
   await expect(page.locator('.walk-step')).toHaveCount(6);
+});
+
+// Claims (README, "Claims"): what the Tutorial says about where Ghostype works and the Dock follows
+// the version the Chrome Web Store serves. asStoreServes() shows the page as scripts/claims.js writes it.
+// The Tutorial video itself is the Media's (0.5.0), outside the claims.
+test.describe('claims', () => {
+  const OTHER_SITES = SUPPORTED_SITES.filter(s => s !== 'ChatGPT');
+  const seen = async page => {
+    const main = await page.locator('main').innerText();
+    const labels = await page.locator('main video').evaluateAll(vs => vs.map(v => v.getAttribute('aria-label')).join(' '));
+    return `${await page.title()} ${await page.locator('meta[name="description"]').getAttribute('content')} ${main} ${labels}`;
+  };
+
+  test('with the store serving 0.3.3, the Tutorial describes ChatGPT only and no Dock', async ({ page }) => {
+    await asStoreServes(page, '0.3.3');
+    await page.goto('/tutorial');
+    const text = await seen(page);
+    expect(text).toContain('ChatGPT');
+    for (const site of OTHER_SITES) expect(text).not.toContain(site);
+    expect(text).not.toContain('Dock');
+    await expect(page.locator('#what .loop video')).toHaveAttribute('poster', 'assets/loop-tab.webp');
+    await expect(page.locator('.also')).toContainText(/buttons .* jump between your messages/);
+  });
+
+  test('with the store serving 0.5.1, the Tutorial names the four Supported sites and the Dock', async ({ page }) => {
+    await asStoreServes(page, '0.5.1');
+    await page.goto('/tutorial');
+    const text = await seen(page);
+    for (const site of SUPPORTED_SITES) expect(text).toContain(site);
+    await expect(page.locator('#triggers .chapter-text')).toContainText('Dock');
+    await expect(page.locator('.also')).toContainText('Dock');
+  });
+
+  test('the published page carries the claims for the version the store serves', async ({ page }) => {
+    const served = await (await page.request.get('/tutorial')).text();
+    expect(served).toContain('<!-- claim:tutorial-what -->');
+    expect(served).toBe(claims.render(served, claims.storeVersion().version));
+  });
 });

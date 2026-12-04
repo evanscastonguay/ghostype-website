@@ -29,6 +29,12 @@ function compareVersions(a, b) {
   return 0;
 }
 
+/** Records the version the Chrome Web Store serves: { version, checked, source }. */
+function writeStoreVersion(store, file = STORE_VERSION) {
+  if (!VERSION.test(store.version || '')) throw new Error(`store-version: bad version ${JSON.stringify(store.version)}`);
+  fs.writeFileSync(file, JSON.stringify(store, null, 2) + '\n');
+}
+
 /** The claims list, checked: each claim has an id, the version it needs, and its HTML. */
 function loadClaims(file = CLAIMS) {
   const { claims } = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -120,4 +126,4 @@ if (require.main === module) {
   console.log(changed.length ? `${check ? 'Out of date' : 'Wrote'}: ${changed.join(', ')}` : `Up to date for store version ${version}.`);
 }
 
-module.exports = { compareVersions, loadClaims, storeVersion, claimFor, text, render, pages, run };
+module.exports = { STORE_VERSION, compareVersions, loadClaims, storeVersion, writeStoreVersion, claimFor, text, render, pages, run };
