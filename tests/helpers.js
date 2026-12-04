@@ -110,7 +110,12 @@ const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
  */
 const ANSWER_PAGES = [
   { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' },
-  { path: '/gems-moving-to-skills', carrier: 'gems-moving-to-skills', experiment: 'hub-pages' }
+  { path: '/gems-moving-to-skills', carrier: 'gems-moving-to-skills', experiment: 'hub-pages' },
+  // "Save prompts in AI chats": the hub and one page per chat (ghostype-chrome #153).
+  { path: '/save-prompts', carrier: 'save-prompts', experiment: 'hub-pages' },
+  { path: '/save-prompts-claude', carrier: 'save-prompts-claude', experiment: 'hub-pages' },
+  { path: '/save-prompts-gemini', carrier: 'save-prompts-gemini', experiment: 'hub-pages' },
+  { path: '/save-prompts-chatgpt', carrier: 'save-prompts-chatgpt', experiment: 'hub-pages' }
 ];
 
 /**
