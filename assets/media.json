@@ -1,20 +1,20 @@
 {
-  "version": "0.3.3",
+  "version": "0.5.0",
   "promo": {
     "youtubeId": "2C4WSsdkaPU",
-    "seconds": 41,
-    "label": "0:41",
+    "seconds": 48,
+    "label": "0:48",
     "chapters": [
       {
         "seconds": 0,
         "title": "Type /rew, press Tab, get the full prompt"
       },
       {
-        "seconds": 13,
+        "seconds": 15,
         "title": "Quickprompt buttons and Placeholders"
       },
       {
-        "seconds": 24,
+        "seconds": 26,
         "title": "Import Agent Skills, Undo mistakes"
       }
     ],
@@ -22,8 +22,8 @@
   },
   "tutorial": {
     "youtubeId": "fVaxd65NPG4",
-    "seconds": 108,
-    "label": "1:48",
+    "seconds": 128,
+    "label": "2:08",
     "chapters": [
       {
         "seconds": 0,
@@ -31,22 +31,22 @@
         "id": "what"
       },
       {
-        "seconds": 13,
+        "seconds": 19,
         "title": "Triggers, hotkeys and buttons",
         "id": "triggers"
       },
       {
-        "seconds": 41,
+        "seconds": 61,
         "title": "Create a Quickprompt",
         "id": "create"
       },
       {
-        "seconds": 68,
+        "seconds": 87,
         "title": "Organise and Undo",
         "id": "organise"
       },
       {
-        "seconds": 82,
+        "seconds": 102,
         "title": "Agent Skills and privacy",
         "id": "skills"
       }
