@@ -91,7 +91,7 @@ test.describe('claims', () => {
     await page.goto(PATH);
     // Gemini is the page's subject, so the check is on the Ghostype way and on where the FAQ says Ghostype works.
     const ghostype = await page.locator('#ghostype').innerText();
-    const sites = await page.locator('#faq div').filter({ hasText: 'Which chats does Ghostype work in?' }).innerText();
+    const sites = await page.locator('#faq div').filter({ hasText: 'Which chats does Ghostype work in?' }).last().innerText();
     for (const site of SUPPORTED_SITES.filter(s => s !== 'ChatGPT')) {
       expect(ghostype).not.toContain(site);
       expect(sites).not.toContain(site);
