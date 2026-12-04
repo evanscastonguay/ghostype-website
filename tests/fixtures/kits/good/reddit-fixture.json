@@ -1,0 +1,20 @@
+{
+  "carrier": "reddit-fixture",
+  "place": "r/Fixture",
+  "site": "reddit",
+  "form": "post",
+  "account": "reddit",
+  "where": { "url": "https://www.reddit.com/r/Fixture/submit", "how": "A text post." },
+  "when": { "text": "Thu Dec 10, 14:00 UTC", "why": "A fixture.", "sources": ["https://redship.io/free-tools/best-time-to-post-on-reddit"] },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [{ "rule": "Self-promotional direct link posts are not allowed.", "source": "https://rankhog.com/subreddits/openai" }]
+  },
+  "disclosure": "Disclosure: I made Ghostype.",
+  "post": {
+    "title": "A free converter for your GPT's instructions",
+    "body": "Custom GPTs retire on Dec 11. {{claim:trust}}\n\nhttps://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-fixture&utm_campaign=launch-fixture#converter\n\nDisclosure: I made Ghostype."
+  },
+  "checklist": ["Reply to comments for the first hours."],
+  "links": [{ "label": "The converter", "url": "https://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-fixture&utm_campaign=launch-fixture#converter" }]
+}
