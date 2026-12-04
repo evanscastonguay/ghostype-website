@@ -22,6 +22,18 @@ An **answer page** answers one search question, for example `/custom-gpts-retiri
 
 Store links on an answer page are tagged `utm_source=<page slug>&utm_campaign=hub-pages&utm_content=<place>`: the page is the **Carrier**, `hub-pages` is the **Growth experiment** all answer pages share, and the place is `header` or `final`. Add each page to `ANSWER_PAGES` in `tests/helpers.js` (which also adds it to `tests/site.spec.js`'s checks) and to `sitemap.xml`. At most 2 new pages a week.
 
+### Which pages go live in which week
+
+At most 2 new pages go live in any week (Monday to Sunday), so the site stays within Google's guidance on scaled content (ghostype-chrome #145). The owner keeps to it when merging: a page is built ahead of time, but it goes live only in its week and after the owner approves it.
+
+| Week of | New pages | Ticket |
+|---|---|---|
+| Dec 7, 2026 | `/custom-gpts-retiring` (live by Dec 9, with its converter); `/gems-moving-to-skills` (live by Dec 14, so merged by Sunday Dec 13) | #148, #152, #154 |
+| Dec 14, 2026 | `/save-prompts` (the "Save prompts in AI chats" hub) and `/save-prompts-claude` | #153 |
+| Dec 21, 2026 | `/save-prompts-gemini` and `/save-prompts-chatgpt` | #153 |
+
+The "Save prompts in AI chats" pages come in two commits, one per week: the first adds the hub and the Claude page, and the second adds the Gemini and ChatGPT pages and the hub's links to them. The hub links to the Gems page only once the site has it (`tests/save-prompts.spec.js` checks both ways). Each chat's page answers from that chat's own help pages (Claude Help Center, Gemini Apps Help, OpenAI Help Center); the Claude and Gemini pages show the Ghostype way only from store version 0.4.0, when Ghostype works there, so that part is one claim (`claude-way`, `gemini-way`). If a week slips, move the rest down a week rather than doubling up.
+
 ## Claims
 
 Every statement the site's answer pages make about Ghostype, and what the Home page says about the sites it works on and the Dock (its title and description, hero line, hero Loop, "Works on" row and buttons benefit: the `home-*` claims), comes from one **claims list**, `claims/claims.json`, and each claim records the store version it needs:
