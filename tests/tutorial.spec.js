@@ -16,6 +16,18 @@ test('/tutorial shows the Media record\'s Chapters as steps, titled and timed as
   expect(await steps.evaluateAll(els => els.map(e => e.id))).toEqual(YOUTUBE_CHAPTERS.map(c => c.anchor));
 });
 
+test.describe('with JavaScript off', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('/tutorial\'s served HTML holds every step\'s heading and time', async ({ page }) => {
+    await page.goto('/tutorial');
+    const steps = page.locator('.chapter');
+    await expect(steps).toHaveCount(YOUTUBE_CHAPTERS.length);
+    await expect(steps.locator('h2')).toHaveText(YOUTUBE_CHAPTERS.map(c => c.title));
+    await expect(steps.locator('.chapter-time')).toHaveText(YOUTUBE_CHAPTERS.map(c => c.time));
+  });
+});
+
 /** The iframe's embed URL once the Tutorial player has loaded. */
 async function embedUrl(page) {
   const iframe = page.locator('#tutorial iframe');

@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ghostype: your prompts in ChatGPT, Gemini, Claude and Grok, one keystroke away</title>
+  <title>Ghostype: stop retyping prompts in ChatGPT, Gemini, Claude and Grok</title>
   <meta name="description" content="Ghostype is a Chrome extension for ChatGPT, Gemini, Claude and Grok. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="preload" as="image" href="assets/loop-tab.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/loop-sites.webp" fetchpriority="high">
   <script src="assets/player.js" defer></script>
   <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
 </head>
 <body>
   <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
@@ -18,48 +19,68 @@
       <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
       <nav aria-label="Site">
         <a class="nav-link" href="tutorial">Tutorial</a>
-        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa">Add to Chrome</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=site&amp;utm_campaign=home&amp;utm_content=header">Add to Chrome</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero wrap">
-      <h1><span class="phrase">Type <code>/rew</code>.</span> <span class="phrase">Press <kbd>Tab</kbd>.</span> <span class="phrase">Done.</span></h1>
-      <p class="sub">Ghostype turns short commands into your full prompts in ChatGPT, Gemini, Claude and Grok.</p>
-      <!-- Silent loop (assets/loops.js), cut from a raw chatgpt.com capture. -->
+      <h1>Stop retyping prompts.</h1>
+      <p class="sub">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT, Gemini, Claude and Grok.</p>
+      <!-- The 4-site hero Loop (assets/loops.js), made by ghostype-chrome's npm run media: loop-sites in the Media record. -->
       <figure class="loop hero-media">
-        <video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32"
-               aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the box with the full rewrite prompt">
-          <source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
-          <source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'>
+        <video muted loop playsinline preload="none" width="1080" height="640" poster="assets/loop-sites.webp" data-text-px="32"
+               aria-label="Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box">
+          <source src="assets/loop-sites.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+          <source src="assets/loop-sites.mp4" type='video/mp4; codecs="avc1.640032"'>
         </video>
         <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
       </figure>
-      <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa">Add to Chrome</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=site&amp;utm_campaign=home&amp;utm_content=hero">Add to Chrome</a>
+      <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
+      <p class="trust">Free · No account · Your prompts never leave your browser</p>
     </section>
 
-    <section class="soft">
+    <section class="works-on">
+      <p class="wrap center">Works on <strong>ChatGPT</strong> · <strong>Gemini</strong> · <strong>Claude</strong> · <strong>Grok</strong></p>
+    </section>
+
+    <section class="soft" aria-labelledby="benefits">
       <div class="wrap">
-        <h2 class="center">Three things it does</h2>
-        <ol class="steps">
+        <h2 class="center" id="benefits">What you get</h2>
+        <ul class="steps">
           <li class="step">
             <img src="assets/step-trigger.png" width="792" height="528" loading="lazy" data-text-px="32" alt="ChatGPT's message box: typing /rew shows a grey suggestion, /rewrite">
-            <h3><span class="n" aria-hidden="true">1</span>Type a short command, press <kbd>Tab</kbd></h3>
-            <p>That command is a <dfn>Trigger</dfn>, like <code>/rew</code>. Your <dfn>Quickprompt</dfn>, the saved prompt, fills the message box.</p>
+            <h3>Your long prompts, in one keystroke.</h3>
+            <p>Save a prompt once. Type its short command and press <kbd>Tab</kbd> to get it in full, with your copied text inside.</p>
           </li>
           <li class="step">
-            <img src="assets/step-buttons.png" width="540" height="360" loading="lazy" data-text-px="24" alt="Ghostype's Dock beside the message box: a List of Quickprompt buttons, /rewrite, /reply-email and /tldr">
-            <h3><span class="n" aria-hidden="true">2</span>Click instead of typing</h3>
-            <p>A <dfn>Quickprompt button</dfn> in the <dfn>Dock</dfn>, beside the message box, inserts its prompt in one click. <dfn>Placeholders</dfn> add your copied text or today's date.</p>
+            <img src="assets/step-buttons.png" width="540" height="360" loading="lazy" data-text-px="24" alt="Ghostype's buttons beside ChatGPT's message box: /rewrite, /reply-email and /tldr">
+            <h3>Or one click.</h3>
+            <p>The <dfn>Dock</dfn> beside the message box holds your <dfn>Quickprompts</dfn>, your saved prompts, as buttons. <a class="more" href="tutorial">How to use it →</a></p>
           </li>
           <li class="step">
-            <img src="assets/step-skills.png" width="780" height="520" loading="lazy" data-text-px="26" alt="Ready-made Plugins in Anthropic's Marketplace, each with its Skills to import">
-            <h3><span class="n" aria-hidden="true">3</span>Add ready-made prompts</h3>
-            <p><dfn>Skills</dfn> are prompt files you can import from GitHub. <dfn>Undo</dfn> reverses your last 20 changes.</p>
+            <img src="assets/step-skills.png" width="780" height="520" loading="lazy" data-text-px="26" alt="Ready-made prompts in Anthropic's Marketplace, ready to import">
+            <h3>Ready-made prompts.</h3>
+            <p>Import Agent Skills from GitHub or Anthropic's Marketplace, or start from the built-in ones.</p>
           </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="real-task" aria-labelledby="real-task">
+      <div class="wrap center">
+        <h2 id="real-task">See it on a real task</h2>
+        <ol class="task-steps">
+          <li>Explore</li>
+          <li>Clarify</li>
+          <li>Define</li>
+          <li>Compare</li>
+          <li>Plan</li>
+          <li>Implement and verify</li>
         </ol>
-        <p class="see-example"><a href="example">See an example: six Quickprompts on one real task →</a></p>
+        <p class="see-example"><a href="example">See the example: six prompts, one real ChatGPT conversation →</a></p>
       </div>
     </section>
 
@@ -80,19 +101,28 @@
       </div>
     </section>
 
-    <section class="privacy-note soft">
-      <p class="wrap"><span aria-hidden="true">🔒 </span><strong>Your prompts stay on your device.</strong> No account, no tracking. <a href="privacy.html">Privacy policy</a></p>
+    <section class="faq soft" aria-labelledby="faq">
+      <div class="wrap">
+        <h2 class="center" id="faq">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Is it free?</h3><p>Yes. No account, no paid tier.</p></div>
+          <div><h3>Which browsers?</h3><p>Chrome on a computer. Edge and Brave can install it from the Chrome Web Store, but we test on Chrome.</p></div>
+          <div><h3>Does it read my chats?</h3><p>Ghostype only watches the message box so it can put your prompt there. It never sends your chats or prompts anywhere; the only time it goes online is when you import Agent Skills from GitHub. <a href="privacy.html">Privacy policy</a></p></div>
+          <div><h3>Phones?</h3><p>Not yet. Chrome on phones doesn't run extensions.</p></div>
+        </div>
+      </div>
     </section>
 
     <section class="final wrap">
-      <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa">Add to Chrome</a>
+      <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=site&amp;utm_campaign=home&amp;utm_content=final">Add to Chrome</a>
+      <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
     </section>
   </main>
 
   <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 Ghostype · Not affiliated with OpenAI or Anthropic.</span>
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
       <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
     </div>
   </footer>

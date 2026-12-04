@@ -4,13 +4,15 @@
 //   <script type="application/json" id="chapters">[{ "id": "what", "title": "...", "start": 0 }, ...]</script>
 //   <div class="chapters" data-player="PLAYER-ELEMENT-ID">
 //     <article class="chapter" data-chapter="what">
-//       <p class="chapter-time"></p> <h2></h2> <p class="chapter-text">...</p> <a class="watch">▶ Watch this part</a>
+//       <p class="chapter-time">0:19</p> <h2>Title</h2> <p class="chapter-text">...</p> <a class="watch">▶ Watch this part</a>
 //       <figure class="chapter-picture">...</figure>
 //     </article>
 //   </div>
 //
-// For each Chapter it sets the step's anchor (id), heading, time and "Watch this part" link. The link
-// plays the player from that Chapter. Opening the page at #<id> makes the player start at that Chapter.
+// The heading and time are already in the HTML (written from the Media record by ghostype-chrome's
+// npm run media, so they show without JavaScript); the script sets them again from the Chapter list,
+// which stays the one source. For each Chapter it sets the step's anchor (id), heading, time and
+// "Watch this part" link. The link plays the player from that Chapter. Opening the page at #<id> makes the player start at that Chapter.
 (() => {
   const chapterList = document.getElementById('chapters');
   const stepsContainer = document.querySelector('.chapters[data-player]');

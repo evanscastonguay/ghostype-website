@@ -1,12 +1,14 @@
 # docs.ghostype.ca
 
-The website for the Ghostype Chrome extension. It is plain static HTML and CSS, published by GitHub Pages from the `main` branch (root folder). There is no build step: edit the `.html` files and `assets/style.css` directly. The only JavaScript is `assets/player.js`, the click-to-play video player, `assets/chapters.js`, which wires the Tutorial steps to it, and `assets/loops.js`, which runs the silent loops.
+The website for the Ghostype Chrome extension. It is plain static HTML and CSS, published by GitHub Pages from the `main` branch (root folder). There is no build step: edit the `.html` files and `assets/style.css` directly. The only JavaScript is `assets/player.js`, the click-to-play video player, `assets/chapters.js`, which wires the Tutorial steps to it, `assets/loops.js`, which runs the silent loops, and `assets/copy-link.js`, the phone's "Copy link" button (see "On a phone").
 
 Keep `CNAME` and `google59dce9526b6c6ca1.html`: they hold the custom domain and the Search Console check.
 
 ## Shared parts
 
 - **Header and footer**: copied into every page. Change them on all pages at once; a test checks that they match.
+- **On a phone**: Chrome on phones runs no extensions, so below 640 px every "Add to Chrome" button gives way. The header's just hides; each one in the page's body is followed by `<div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>`, which shows instead (`assets/style.css`). `assets/copy-link.js` puts the page's address on the clipboard and says "Link copied" (French on `lang="fr"` pages); nothing is sent anywhere. Load it with `<script src="assets/copy-link.js" defer>` on every page with an install button.
+- **Install tags**: every "Add to Chrome" link on the site's own pages goes to the store listing tagged `?utm_source=site&utm_campaign=<page>&utm_content=<place>`, so the Chrome Web Store dashboard counts installs per page and place. `<page>` is `home`, `tutorial` or `privacy`; `<place>` is `header`, `hero` or `final`. The header is otherwise the same on every page (its campaign aside). The Walkthroughs keep their own talk tag (see below).
 - **Video player**: a `<div class="player" data-youtube-id="...">` holding a `<button class="player-play">` with our own thumbnail. Nothing loads from Google or YouTube until a visitor clicks. Then the youtube-nocookie player loads with autoplay and captions on. Put a "Plays from YouTube" note and an "Open on YouTube" link next to it. To start a player at a given second from another script, call `ghostypePlayer.play(playerElement, seconds)`, or set `data-start="seconds"` on the player so that clicking it starts there. `player.js` owns the YouTube URLs: `ghostypePlayer.watchUrl(playerElement, seconds)` gives the video's YouTube link at that second.
 
 ## The Media record and its markers
@@ -24,6 +26,7 @@ It copies the record, the video thumbnails, and the Loops, posters and step imag
 | `<!-- media:promo-player -->` … `<!-- /media:promo-player -->` | `index.html` | the Promo player, its "41-second" heading and its length label |
 | `<!-- media:tutorial-player -->` … `<!-- /media:tutorial-player -->` | `tutorial.html` | the Tutorial player and its length label |
 | `<!-- media:tutorial-chapters -->` … `<!-- /media:tutorial-chapters -->` | `tutorial.html` | the Chapter list |
+| `<!-- media:tutorial-step-<id> -->` … `<!-- /media:tutorial-step-<id> -->` | `tutorial.html` | each Chapter step's time (`.chapter-time`) and heading, so they are in the served HTML without JavaScript; one block per Chapter id |
 
 Edit text inside a marked block in ghostype-chrome (`tests/e2e/store/website.js`), not here: the next run would undo it. A missing marker makes the run fail before it writes anything; a second run changes nothing. The tests read `assets/media.json` instead of repeating IDs and Chapters, so a run needs no test edits.
 
@@ -49,7 +52,7 @@ Edit text inside a marked block in ghostype-chrome (`tests/e2e/store/website.js`
 
 Do not edit it by hand: it is a marked block that ghostype-chrome writes (see "The Media record and its markers").
 
-Each step is an `<article class="chapter" data-chapter="<id>">` and holds the site-side part: the step text (`.chapter-text`, at most 25 words) and its picture (`.chapter-picture`). `assets/chapters.js` joins the steps to the list by id and fills in each step's anchor, heading, time and "▶ Watch this part" link (which plays the Tutorial from that Chapter). Opening `/tutorial#<id>` scrolls to the step and makes the player start at that Chapter. Adding a Chapter means adding both a list entry and a step with the same id; a mismatch is logged in the browser console and fails the tests.
+Each step is an `<article class="chapter" data-chapter="<id>">` and holds the site-side part: the step text (`.chapter-text`, at most 25 words) and its picture (`.chapter-picture`). Its time and heading are already in the HTML, in the step's `media:tutorial-step-<id>` block (written from the Media record, so visitors without JavaScript and search engines see them). `assets/chapters.js` joins the steps to the list by id, sets each step's anchor, heading and time again from the list, and fills in its "▶ Watch this part" link (which plays the Tutorial from that Chapter). Opening `/tutorial#<id>` scrolls to the step and makes the player start at that Chapter. Adding a Chapter means adding both a list entry and a step with the same id; a mismatch is logged in the browser console and fails the tests.
 
 Step screenshots (on the Tutorial and the home page's three steps) are crops of real captures. Each `<img>` carries `data-text-px`: the size of its UI text in image pixels. The tests use it to check the text shows at 10 CSS px or more on desktop and phone, so crop tightly: at most about 1000 image pixels wide for a 2x capture with 13 px text (see Silent loops for the sources).
 
@@ -67,13 +70,14 @@ The **Walkthrough** shows one real ChatGPT conversation that applies the six Def
 
 ## Silent loops
 
-The home page and the Tutorial's motion steps (Tab, hotkey, Undo) show short muted loops of the real gesture instead of a screenshot. Each is a `<figure class="loop">` holding a `<video muted loop playsinline preload="none">` with an AV1 source first, an H.264 fallback, a poster (the loop's last frame, so the still shows the result) and a `.loop-toggle` pause button; see the comment at the top of `assets/loops.js`. A loop plays while it is on screen. Visitors who prefer reduced motion see only the poster, and nothing downloads until they press play. `data-text-px` works as for screenshots, measured against the video's `width`.
+The home page's hero, the Tutorial's motion steps (what it does, hotkey, Undo) and the Walkthroughs show short muted loops of the real gesture instead of a screenshot. Each is a `<figure class="loop">` holding a `<video muted loop playsinline preload="none">` with an AV1 source first, an H.264 fallback, a poster (the loop's last frame, so the still shows the result) and a `.loop-toggle` pause button; see the comment at the top of `assets/loops.js`. A loop plays while it is on screen. Visitors who prefer reduced motion see only the poster, and nothing downloads until they press play. `data-text-px` works as for screenshots, measured against the video's `width`.
 
 The loops and step pictures are cut from captures made at a narrow window, so the whole message box or panel fits at a size that stays readable on a 390 px phone. chatgpt.com is captured signed out, at 540×860 CSS px at 2x (its message box then spans the frame); the popup at 800×600 at 2x, and at a 500 px wide window for the editor and the Marketplace (their dialogs take 90% of the window). The capture scripts reuse ghostype-chrome's `tests/e2e/store` helpers (`launch`, `showcaseQuickprompts`, `CURSOR`, `KEYCAPS`, `pressOption`), recording with Playwright screenshots at 2x.
 
 | Picture | Used on | Source and cut |
 | --- | --- | --- |
-| `loop-tab` | home, `#what` | chatgpt.com, `/rew` typed, then <kbd>Tab</kbd>: 1.1–7.7 s, crop 1080×540+0+520 |
+| `loop-sites` | home hero, Tutorial `#what` | the 4-site hero Loop: `/rew` typed, then <kbd>Tab</kbd>, the full `/rewrite` prompt held about 1 s, on ChatGPT, then Gemini, Claude and Grok, each captioned with its site's name (about 12 s, 1080×640). Made only by ghostype-chrome's `npm run media -- --step loops` (`--loop loop-sites` for it alone), named `loop-sites` in the Media record |
+| `loop-tab` | the Walkthroughs | chatgpt.com, `/rew` typed, then <kbd>Tab</kbd>: 1.1–7.7 s, crop 1080×540+0+520 |
 | `loop-hotkey` | `#triggers` | chatgpt.com, the ⌥ R hotkey shown as keycaps: 0.8–6.5 s, crop 1080×542+0+506 |
 | `loop-undo` | `#organise` | the popup: delete /reply-email, then Undo above the list. Two bands stacked: the toolbar's buttons (crop 676×84+870+162, padded white on the left to 1014) over the first two rows (crop 1014×236+76+390). The popup's title (its old name) and the toast sit above the bands, so they are not shown. |
 | `tutorial-create.png` | `#create` | the editor at a 500 px window, its top 900×580 |
@@ -96,7 +100,7 @@ Budgets (checked by `tests/loops.spec.js`): each loop file at most 400 KB, each 
 
 ## Tests
 
-Playwright checks the rendered pages in Chromium, at desktop (1280 px) and phone sizes. They cover the single "Add to Chrome" call to action, the word budgets, the Tutorial's Chapter steps, anchors and "Watch this part" links, no Google or YouTube request before play, the player, wording and keycaps, the shared header and footer, and layout.
+Playwright checks the rendered pages in Chromium, at desktop (1280 px) and phone sizes. They cover the single "Add to Chrome" call to action and its install tags (`utm_source=site`, the page's `utm_campaign` and the place's `utm_content`; the Walkthroughs' talk tag), the phone's "Copy link" button and computer line standing in for the install buttons (and copying the address, sending nothing), the word budgets, the Tutorial's Chapter steps, anchors and "Watch this part" links, no Google or YouTube request before play, the player, wording and keycaps, the shared header and footer, and layout.
 
 ```sh
 npm ci
@@ -106,8 +110,8 @@ npm test
 
 - `tests/serve.js` serves the folder the way GitHub Pages does (`/tutorial` serves `tutorial.html`, `/exemple` serves `exemple.html`). Run `npm run serve` to browse it at http://localhost:4173.
 - `playwright.config.js` starts that server and defines the desktop and phone projects.
-- `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`, `walkthrough`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops).
-- `tests/helpers.js` holds the few helpers the specs share: the store `LISTING` address, `WALKTHROUGHS` (the Walkthrough pages and their per-language wording, the one list of them), the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
+- `tests/site.spec.js` holds checks for every page (the call to action, no Google request before play, wording, keycaps, header and footer, glossary terms, width); add new pages to its `PAGES` list. Page-specific checks go in their own `tests/<page>.spec.js` (`home`, `tutorial`, `privacy`, `walkthrough`). The shared parts have theirs: `tests/player.spec.js` (the video player) and `tests/loops.spec.js` (the silent loops, and that the hero places play the 4-site hero Loop).
+- `tests/helpers.js` holds the few helpers the specs share: the store `LISTING` address, `SUPPORTED_SITES` (the four site names), `PHONE` (the phone's line and "Copy link" wording), `HERO_PLACES` (where the 4-site hero Loop plays), `WALKTHROUGHS` (the Walkthrough pages and their per-language wording, the one list of them), the word counter, `offline()` (blocks and records requests that leave localhost), `shownTextPx()` (the legibility maths for `data-text-px`) and `currentTime()`.
 - `.github/workflows/site-checks.yml` runs the tests on every push and pull request.
 
 `package.json` holds development tools only; the site never loads anything from `node_modules`.

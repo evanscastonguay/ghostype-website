@@ -23,13 +23,20 @@ code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-si
 /* Keycaps: raised key look. */
 kbd { font-family: inherit; font-weight: 600; background: #fff; border-color: #c9cdd4; border-bottom-width: 3px; padding: 0 .4em; white-space: nowrap; }
 h1 code, h1 kbd { font-size: .82em; }
-/* Headline phrases never break inside, so a line never starts with a full stop. */
-h1 .phrase { white-space: nowrap; }
 
 /* Call to action: "Add to Chrome" only. */
 .cta { display: inline-block; background: var(--g); color: #fff; font-weight: 600; padding: 14px 26px; border-radius: 10px; text-decoration: none; font-size: 1.05rem; }
 .cta:hover, .cta:focus-visible { background: var(--gd); }
 .cta.sm { padding: 9px 16px; font-size: .92rem; }
+/* Phones run no extensions: the install buttons give way to a line and a "Copy link" button
+   (assets/copy-link.js). A Walkthrough's talk button gives way too, in its page's language. */
+.on-phone { display: none; }
+.on-phone p { margin: 0 0 12px; font-weight: 600; }
+.copy-link { font: inherit; font-weight: 600; color: var(--gd); background: #fff; border: 2px solid var(--g); border-radius: 10px; padding: 11px 24px; cursor: pointer; }
+@media (max-width: 640px) {
+  .site-header .cta, .hero > .cta, .final > .cta, .pitch .cta { display: none; }
+  .on-phone { display: block; }
+}
 
 /* Shared header and footer. */
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 18px; }
@@ -62,8 +69,20 @@ section { padding: 64px 0; }
 .step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; font-size: .9rem; margin-right: 8px; vertical-align: 2px; }
 .step p { margin: 0; color: var(--muted); }
 dfn { font-style: normal; font-weight: 700; color: var(--ink); }
-.privacy-note { padding: 40px 0; text-align: center; }
-.privacy-note p { margin: 0 auto; font-size: 1.1rem; }
+/* Home: the trust line under the hero's install button, the "Works on" row, the Walkthrough strip, the FAQ. */
+.trust { margin: 12px 0 0; color: var(--muted); font-size: .95rem; }
+.works-on { padding: 20px 0; border-top: 1px solid var(--line); }
+.works-on p { margin: 0 auto; color: var(--muted); }
+.works-on strong { color: var(--ink); }
+.step .more { font-weight: 600; white-space: nowrap; }
+.task-steps { list-style: none; counter-reset: task; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; margin: 0; padding: 0; }
+.task-steps li { counter-increment: task; padding: 6px 14px; border-radius: 999px; background: var(--mint); border: 1px solid var(--mint-edge); color: var(--gd); font-weight: 600; }
+.task-steps li::before { content: counter(task) ". "; }
+.faq-list { max-width: 760px; margin: 0 auto; }
+.faq-list > div { padding: 16px 0; border-top: 1px solid var(--line); }
+.faq-list > div:first-child { border-top: 0; }
+.faq-list h3 { margin: 0 0 4px; }
+.faq-list p { margin: 0; color: var(--muted); }
 .final { text-align: center; padding: 56px 24px 64px; }
 
 /* Shared click-to-play video player (assets/player.js). At least 960 CSS px wide on desktop. */

@@ -1,7 +1,7 @@
 // @ts-check
 // Checks that apply to every page. Add new pages to PAGES.
 const { test, expect } = require('@playwright/test');
-const { offline, LISTING, WALKTHROUGHS } = require('./helpers');
+const { offline, LISTING, PHONE, WALKTHROUGHS } = require('./helpers');
 
 const STORE = 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa';
 const GOOGLE = /(^|\.)(google|googleapis|gstatic|googlevideo|googleusercontent|doubleclick|youtube|youtube-nocookie|ytimg|ggpht)\.[a-z.]+$/;
@@ -13,35 +13,86 @@ const SITE_INSTALL = { text: 'Add to Chrome', href: STORE };
  * - wording: the part whose wording the site owns (checked for old or banned terms);
  * - prose: where its prose starts, for the glossary check (null: no glossary terms to explain);
  * - install: the text and address of its call to action;
+ * - phone: on a phone, the line and the "Copy link" button standing in for its install buttons;
+ * - campaign: the utm_campaign its "Add to Chrome" links carry, naming the page (a Walkthrough keeps the talk's);
  * - talk: a Walkthrough page, opened from the talk's QR code. It has exactly one install button,
  *   tagged for the talk, so its header leaves out the shared "Add to Chrome" button.
  * The privacy policy's own wording is out of scope here (#72 rewrites it), so only its header and
  * footer are checked. On the Tutorial page the Chapter titles are headings, not prose.
  */
 const PAGES = [
-  { path: '/', wording: 'body', prose: 'main', install: SITE_INSTALL, talk: false },
-  { path: '/tutorial', wording: 'body', prose: '.chapter-text', install: SITE_INSTALL, talk: false },
-  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null, install: SITE_INSTALL, talk: false },
+  { path: '/', wording: 'body', prose: 'main', install: SITE_INSTALL, phone: PHONE, campaign: 'home', talk: false },
+  { path: '/tutorial', wording: 'body', prose: '.chapter-text', install: SITE_INSTALL, phone: PHONE, campaign: 'tutorial', talk: false },
+  { path: '/privacy.html', wording: '.site-header, .site-footer', prose: null, install: SITE_INSTALL, phone: PHONE, campaign: 'privacy', talk: false },
   ...WALKTHROUGHS.map(w => ({
-    path: w.path, wording: 'body', prose: 'main', install: { text: w.install, href: `${LISTING}?utm_source=talk&utm_campaign=${w.lang}` }, talk: true
+    path: w.path, wording: 'body', prose: 'main', install: { text: w.install, href: `${LISTING}?utm_source=talk&utm_campaign=${w.lang}` }, phone: w.phone, talk: true
   }))
 ];
 
-/** An element's HTML with the whitespace between tags dropped. */
-const html = el => el.evaluate(e => e.innerHTML.replace(/>\s+</g, '><').trim());
+/** An element's HTML with the whitespace between tags dropped, and its install link's page tag (utm_campaign) left out. */
+const html = el => el.evaluate(e => e.innerHTML.replace(/>\s+</g, '><').replace(/utm_campaign=\w+&amp;/g, '').trim());
 
-for (const { path, wording, prose, install, talk } of PAGES) {
+for (const { path, wording, prose, install, phone, campaign, talk } of PAGES) {
   test(`${path}: "${install.text}" is the only call to action`, async ({ page }) => {
     await page.goto(path);
     // A call to action is anything styled as a button, plus any real <button> outside the video
-    // player and the loops' pause controls.
-    const ctas = page.locator('.cta, button:not(.player *, .loop *), [role="button"]');
+    // player and the loops' pause controls. "Copy link" stands in for the install button on a phone
+    // (checked below).
+    const ctas = page.locator('.cta, button:not(.player *, .loop *), [role="button"]').filter({ hasNotText: new RegExp(`^${phone.copy}$`) });
     const count = await ctas.count();
     expect(count).toBeGreaterThan(0);
     for (let i = 0; i < count; i++) {
       await expect(ctas.nth(i)).toHaveText(install.text);
-      await expect(ctas.nth(i)).toHaveAttribute('href', install.href);
+      // A site page's install links also carry a tag naming their place (checked below).
+      const href = await ctas.nth(i).getAttribute('href') || '';
+      expect(talk ? href : href.split('?')[0]).toBe(install.href);
     }
+  });
+
+  test(`${path}: every "Add to Chrome" link is tagged with its page and its place`, async ({ page }) => {
+    test.skip(talk, 'a Walkthrough keeps its own tag, for the talk');
+    await page.goto(path);
+    const links = page.getByRole('link', { name: 'Add to Chrome', includeHidden: true });
+    const count = await links.count();
+    expect(count).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      // Its place: the header, the hero or the final section.
+      const place = await link.evaluate(a => ['site-header', 'hero', 'final'].find(c => a.closest(`.${c}`))?.replace('site-', ''));
+      const href = new URL(await link.getAttribute('href') || '');
+      expect(href.origin + href.pathname).toBe(STORE);
+      expect(href.searchParams.get('utm_source')).toBe('site');
+      expect(href.searchParams.get('utm_campaign'), 'the page the install came from').toBe(campaign);
+      expect(href.searchParams.get('utm_content'), 'an install link outside the header, hero and final section').toBe(place);
+    }
+  });
+
+  test(`${path}: on a phone, "${phone.copy}" and the computer line replace the install buttons`, async ({ page, context }, testInfo) => {
+    await page.goto(path);
+    const installs = page.getByRole('link', { name: install.text });
+    const inMain = page.locator('main').getByRole('link', { name: install.text, includeHidden: true });
+    const copy = page.getByRole('button', { name: phone.copy });
+    const line = page.getByText(phone.line);
+    if (testInfo.project.name === 'desktop') {
+      for (const install of await installs.all()) await expect(install).toBeVisible();
+      expect(await installs.count()).toBeGreaterThan(0);
+      // A Walkthrough's install button keeps its talk tag on desktop.
+      if (talk) await expect(inMain).toHaveAttribute('href', install.href);
+      await expect(copy.filter({ visible: true })).toHaveCount(0);
+      await expect(line.filter({ visible: true })).toHaveCount(0);
+      return;
+    }
+    for (const install of await installs.all()) await expect(install).toBeHidden();
+    // Each install button in the page's body gives way to the line and the button; the header's just goes.
+    const places = await inMain.count();
+    if (talk) expect(places).toBe(1);
+    await expect(copy.filter({ visible: true })).toHaveCount(places);
+    await expect(line.filter({ visible: true })).toHaveCount(places);
+    if (!places) return;
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const hosts = await offline(page);
+    await copy.first().click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+    expect(hosts, `${phone.copy} sends nothing`).toEqual([]);
   });
 
   test(`${path} makes no Google or YouTube request until a player is clicked`, async ({ page }) => {
@@ -86,7 +137,13 @@ for (const { path, wording, prose, install, talk } of PAGES) {
     expect(await html(page.locator('.site-header'))).toBe(header);
     expect(await html(page.locator('.site-footer'))).toBe(footer);
     await expect(page.locator('.site-header').getByRole('link', { name: 'Ghostype' })).toBeVisible();
-    if (!talk) await expect(page.locator('.site-header').getByRole('link', { name: 'Add to Chrome' })).toBeVisible();
+    // On a phone the header's install button gives way (see "Copy link" above).
+    if (!talk && test.info().project.name === 'desktop') await expect(page.locator('.site-header').getByRole('link', { name: 'Add to Chrome' })).toBeVisible();
+  });
+
+  test(`${path}: the footer says Ghostype is not affiliated with the four chat sites' makers`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('.site-footer')).toContainText('Not affiliated with OpenAI, Anthropic, Google or xAI.');
   });
 
   test(`${path} fits the screen without sideways scrolling`, async ({ page }) => {
@@ -107,7 +164,8 @@ for (const { path, wording, prose, install, talk } of PAGES) {
         for (let n = walker.nextNode(); n; n = walker.nextNode()) {
           for (const term of terms) {
             if (result[term] !== undefined) continue;
-            if (new RegExp(`\\b${term}`).test(n.textContent || '')) result[term] = n.parentElement?.closest('dfn')?.textContent || null;
+            // "Agent Skills" is plain wording, not the glossary term.
+            if (new RegExp(`(?<!Agent )\\b${term}`).test(n.textContent || '')) result[term] = n.parentElement?.closest('dfn')?.textContent || null;
           }
         }
       }

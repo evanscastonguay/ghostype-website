@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { currentTime, WALKTHROUGHS, MEDIA } = require('./helpers');
+const { currentTime, SUPPORTED_SITES, HERO_PLACES, WALKTHROUGHS, MEDIA } = require('./helpers');
 
 const ROOT = path.resolve(__dirname, '..');
 const KB = 1024;
@@ -147,3 +147,47 @@ test('every Loop file, poster and step image in the Media record is in assets/',
   const files = [...MEDIA.loops.flatMap(l => [...l.files, l.poster]), ...MEDIA.images, MEDIA.promo.thumbnail, MEDIA.tutorial.thumbnail];
   for (const file of files) expect(fs.existsSync(path.join(ROOT, 'assets', file)), file).toBe(true);
 });
+
+// The 4-site hero Loop (spec #133): the same /rew + Tab on ChatGPT, Gemini, Claude and Grok. It is the
+// Home page's hero and the Tutorial's first step, named in the markup by its Media record name.
+const HERO_LOOP = MEDIA.loops.find(l => l.name === 'loop-sites');
+
+test('the Media record lists the 4-site hero Loop', () => {
+  expect(HERO_LOOP).toBeTruthy();
+});
+
+for (const [pagePath, place] of HERO_PLACES) {
+  test(`${pagePath} ${place}: plays the 4-site hero Loop, naming the four Supported sites`, async ({ page }) => {
+    await page.goto(pagePath);
+    const video = page.locator(`${place} .loop video`);
+    await expect(video).toHaveAttribute('poster', `assets/${HERO_LOOP.poster}`);
+    const sources = await video.locator('source').evaluateAll(ss => ss.map(s => s.getAttribute('src')));
+    expect(sources).toEqual(HERO_LOOP.files.map(f => `assets/${f}`));
+    for (const site of SUPPORTED_SITES) await expect(video).toHaveAttribute('aria-label', new RegExp(site));
+  });
+
+  test(`${pagePath} ${place}: the hero Loop plays without a click at desktop width`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'desktop width only');
+    await page.goto(pagePath);
+    const video = page.locator(`${place} .loop video`);
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(() => currentTime(video)).toBeGreaterThan(0.3);
+    expect(new URL(await video.evaluate(v => /** @type {HTMLVideoElement} */ (v).currentSrc)).pathname).toBe(`/assets/${HERO_LOOP.files[0]}`);
+    await expect(page.locator(`${place} .loop`).getByRole('button', { name: 'Pause the animation' })).toBeVisible();
+  });
+
+  test(`${pagePath} ${place}: with reduced motion the hero Loop stays on its poster, with a button to play it`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const fetched = recordVideo(page);
+    await page.goto(pagePath);
+    const loop = page.locator(`${place} .loop`);
+    await loop.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    const video = loop.locator('video');
+    await expect(video).toHaveAttribute('poster', `assets/${HERO_LOOP.poster}`);
+    await expect(video).toHaveJSProperty('paused', true);
+    expect(await currentTime(video)).toBe(0);
+    expect([...fetched].filter(u => u.includes(HERO_LOOP.name))).toEqual([]);
+    await expect(loop.getByRole('button', { name: 'Play the animation' })).toBeVisible();
+  });
+}
