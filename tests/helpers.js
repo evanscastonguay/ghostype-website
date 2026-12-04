@@ -35,6 +35,18 @@ const currentTime = video => video.evaluate(v => /** @type {HTMLVideoElement} */
 /** The extension's Chrome Web Store listing (the long form, with its name slug). */
 const LISTING = 'https://chromewebstore.google.com/detail/ghostype-quickprompts-for/oigaibkppeamhdagigbnleokjolbdmfa';
 
+/** The four Supported sites, in the order the site names them. */
+const SUPPORTED_SITES = ['ChatGPT', 'Gemini', 'Claude', 'Grok'];
+
+/**
+ * On a phone, the line and the "Copy link" button that stand in for the site's install buttons
+ * (assets/copy-link.js). A Walkthrough has its own, in its language (WALKTHROUGHS).
+ */
+const PHONE = { line: 'Ghostype runs in Chrome on a computer', copy: 'Copy link' };
+
+/** Where the 4-site hero Loop plays: [page, the part of it holding the Loop]. */
+const HERO_PLACES = [['/', '.hero'], ['/tutorial', '#what']];
+
 /**
  * The Walkthrough pages, the one list of them: tests/site.spec.js, loops.spec.js and
  * walkthrough.spec.js all read it. Each entry holds the page's per-language wording.
@@ -58,7 +70,9 @@ const WALKTHROUGHS = [
     answer: '1B 2C 3C 4A 5B 6B',
     // Step 6: the run's own validation and the doubt it flagged.
     check: [/valide/, /doute/],
-    loop: { pause: "Mettre l'animation en pause", play: "Lire l'animation" }
+    loop: { pause: "Mettre l'animation en pause", play: "Lire l'animation" },
+    // On a phone: the line and button that replace the install button.
+    phone: { line: 'Ghostype fonctionne dans Chrome sur un ordinateur', copy: 'Copier le lien' }
   },
   {
     path: '/example', lang: 'en', other: { path: '/exemple', lang: 'fr' },
@@ -74,7 +88,8 @@ const WALKTHROUGHS = [
     clarify: [/What is the sheet's main goal/, /What final format/],
     answer: '1B 2C 3C 4A 5B 6B',
     check: [/validates/, /doubt/],
-    loop: { pause: 'Pause the animation', play: 'Play the animation' }
+    loop: { pause: 'Pause the animation', play: 'Play the animation' },
+    phone: PHONE
   }
 ];
 
@@ -88,4 +103,4 @@ const MEDIA = JSON.parse(require('fs').readFileSync(require('path').join(__dirna
 /** m:ss, as the site and YouTube show a time in seconds. */
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-module.exports = { words, offline, shownTextPx, currentTime, LISTING, WALKTHROUGHS, MEDIA, clock };
+module.exports = { words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };

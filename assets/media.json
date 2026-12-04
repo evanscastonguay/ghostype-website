@@ -79,6 +79,14 @@
         "loop-undo.mp4"
       ],
       "poster": "loop-undo.webp"
+    },
+    {
+      "name": "loop-sites",
+      "files": [
+        "loop-sites.av1.mp4",
+        "loop-sites.mp4"
+      ],
+      "poster": "loop-sites.webp"
     }
   ],
   "images": [
