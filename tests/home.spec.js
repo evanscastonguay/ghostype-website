@@ -1,7 +1,8 @@
 // @ts-check
 // The Home page: why to install Ghostype, for a visitor who has never used it (spec #133).
 const { test, expect } = require('@playwright/test');
-const { words, shownTextPx, SUPPORTED_SITES, PHONE, HERO_PLACES } = require('./helpers');
+const { words, shownTextPx, asStoreServes, SUPPORTED_SITES, PHONE, HERO_PLACES } = require('./helpers');
+const claims = require('../scripts/claims');
 
 const BENEFITS = ['Your long prompts, in one keystroke.', 'Or one click.', 'Ready-made prompts.'];
 const WALKTHROUGH_STEPS = ['Explore', 'Clarify', 'Define', 'Compare', 'Plan', 'Implement and verify'];
@@ -15,6 +16,7 @@ const heroComputerLine = page => page.locator('.hero').getByText(PHONE.line);
 const top = locator => locator.evaluate(e => e.getBoundingClientRect().top + window.scrollY);
 
 test('home page leads with the benefit headline, the four Supported sites and a loop of /rew', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // as it will be once the store serves 0.5.1 (claims below)
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Stop retyping prompts.');
   await expect(page.locator('.hero')).toContainText('Type /rew, press Tab: your full prompt, in ChatGPT, Gemini, Claude and Grok.');
@@ -52,6 +54,7 @@ test('at most 40 words appear above the hero\'s install button (on a phone, abov
 });
 
 test('the sections come in order: hero, works on, benefits, real task, tour, FAQ, final install', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // with the Dock's picture, from 0.5.0 (claims below)
   await page.goto('/');
   const main = page.locator('main');
   const marks = [
@@ -76,6 +79,7 @@ test('the sections come in order: hero, works on, benefits, real task, tour, FAQ
 });
 
 test('"Works on" names the four Supported sites, as text', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // as it will be once the store serves 0.5.1 (claims below)
   await page.goto('/');
   const row = page.locator('main').getByText(/^Works on/);
   for (const site of SUPPORTED_SITES) await expect(row).toContainText(site);
@@ -90,6 +94,7 @@ test('the Dock benefit links to the Tutorial page with "How to use it →"', asy
 });
 
 test('the only glossary terms are Quickprompt and Dock, each explained on first use', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // as it will be once the store serves 0.5.1 (claims below)
   await page.goto('/');
   const text = await page.locator('main').innerText();
   for (const term of ['Trigger', 'Placeholder', 'Undo', 'Description', 'Quickprompt button', 'Loop', 'Walkthrough', 'Supported site']) {
@@ -165,6 +170,7 @@ for (const width of [390, 1280]) {
   test(`the hero Loop is legible at ${width} px, on the Home page and the Tutorial's first step`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== (width < 640 ? 'phone' : 'desktop'), 'once, in the matching project');
     await page.setViewportSize({ width, height: 844 });
+    await asStoreServes(page, '0.5.1'); // the Home page's 4-site hero Loop is a claim (see below)
     for (const [path, place] of HERO_PLACES) {
       await page.goto(path);
       const video = page.locator(`${place} .loop video`);
@@ -176,6 +182,7 @@ for (const width of [390, 1280]) {
 
 // Each step picture records the size of its UI text, in image pixels, as data-text-px.
 test('the three benefit pictures are legible at this screen size', async ({ page }) => {
+  await asStoreServes(page, '0.5.1'); // with the Dock's picture, from 0.5.0 (claims below)
   await page.goto('/');
   const pictures = page.locator('.step img');
   await expect(pictures).toHaveCount(3);
@@ -184,4 +191,53 @@ test('the three benefit pictures are legible at this screen size', async ({ page
     await expect.poll(() => picture.evaluate(i => /** @type {HTMLImageElement} */ (i).naturalWidth)).toBeGreaterThan(0);
     expect(await shownTextPx(picture), `UI text size in ${await picture.getAttribute('src')}`).toBeGreaterThanOrEqual(10);
   }
+});
+
+// Claims (README, "Claims"): what the Home page says Ghostype does follows the version the Chrome Web
+// Store serves. asStoreServes() shows the page as scripts/claims.js writes it for a version.
+test.describe('claims', () => {
+  const OTHER_SITES = SUPPORTED_SITES.filter(s => s !== 'ChatGPT');
+  const seen = async page => ({
+    head: `${await page.title()} ${await page.locator('meta[name="description"]').getAttribute('content')}`,
+    main: await page.locator('main').innerText(),
+    hero: await page.locator('.hero .loop video').getAttribute('aria-label')
+  });
+
+  test('with the store serving 0.3.3, the page names ChatGPT only and no Dock', async ({ page }) => {
+    await asStoreServes(page, '0.3.3');
+    await page.goto('/');
+    const { head, main, hero } = await seen(page);
+    for (const text of [head, main, hero]) expect(text).toContain('ChatGPT');
+    for (const site of OTHER_SITES) for (const text of [head, main, hero]) expect(text).not.toContain(site);
+    await expect(page.locator('.hero')).toContainText('Type /rew, press Tab: your full prompt, in ChatGPT.');
+    await expect(page.locator('main').getByText(/^Works on/)).toHaveText('Works on ChatGPT');
+    expect(main).not.toContain('Dock');
+    await expect(page.locator('main dfn')).toHaveText(['Quickprompts']);
+    // The buttons picture is a capture of the Dock (0.5.0): no picture of it before then.
+    await expect(page.locator('main img[src*="step-buttons"]')).toHaveCount(0);
+  });
+
+  test('with the store serving 0.5.1, the page names all four Supported sites and the Dock', async ({ page }) => {
+    await asStoreServes(page, '0.5.1');
+    await page.goto('/');
+    const { head, main, hero } = await seen(page);
+    for (const site of SUPPORTED_SITES) for (const text of [head, main, hero]) expect(text).toContain(site);
+    await expect(page.locator('main dfn')).toHaveText(['Dock', 'Quickprompts']);
+    await expect(page.locator('main img[src="assets/step-buttons.png"]')).toHaveAttribute('alt', /buttons beside ChatGPT's message box/);
+  });
+
+  for (const version of ['0.3.3', '0.5.1']) {
+    test(`with the store serving ${version}, the page preloads the poster of the hero Loop it shows`, async ({ page }) => {
+      await asStoreServes(page, version);
+      await page.goto('/');
+      const poster = await page.locator('.hero .loop video').getAttribute('poster');
+      await expect(page.locator('link[rel="preload"][as="image"]')).toHaveAttribute('href', String(poster));
+    });
+  }
+
+  test('the published page carries the claims for the version the store serves', async ({ page }) => {
+    const served = await (await page.request.get('/')).text();
+    expect(served).toContain('<!-- claim:home-sites -->');
+    expect(served).toBe(claims.render(served, claims.storeVersion().version));
+  });
 });

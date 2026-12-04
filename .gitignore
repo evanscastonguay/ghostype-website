@@ -1,3 +1,5 @@
 node_modules/
 test-results/
 playwright-report/
+# Each week's thread answers are made on the owner's Mac and never committed (ghostype-chrome #159)
+/kits/thread-answers/

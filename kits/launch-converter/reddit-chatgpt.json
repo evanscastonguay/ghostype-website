@@ -1,0 +1,42 @@
+{
+  "carrier": "reddit-chatgpt",
+  "place": "r/ChatGPT (its weekly self-promotion thread only)",
+  "site": "reddit",
+  "form": "comment",
+  "account": "reddit",
+  "where": {
+    "url": "https://www.reddit.com/r/ChatGPT/",
+    "how": "A comment in the pinned weekly self-promotion megathread. If no such thread is pinned this week, skip this place: r/ChatGPT sends promotion to that thread only."
+  },
+  "when": {
+    "text": "Wednesday Dec 9 or Thursday Dec 10, 2026, in the morning US Eastern (about 12:00–15:00 UTC), in that week's thread",
+    "why": "Weekday mornings, US Eastern, do best on Reddit; a comment in a weekly thread is read most while the thread is new, and it must be up before custom GPTs retire on Dec 11.",
+    "sources": [
+      "https://redship.io/free-tools/best-time-to-post-on-reddit",
+      "https://www.rankcow.com/blog/best-time-to-post-on-reddit"
+    ]
+  },
+  "rules": {
+    "checked": "2026-12-04",
+    "list": [
+      { "rule": "Self Advertising: posts must be about ChatGPT or AI; promotional posts go to the pinned weekly self-promotional megathread.", "source": "https://rankhog.com/subreddits/chatgpt" },
+      { "rule": "Rule trackers disagree on whether the weekly thread still runs (one found no such rule in Aug 2026): look for it, and skip if there is none.", "source": "https://www.threadotter.com/subreddit-rules/chatgpt" },
+      { "rule": "Self-promotion only in a dedicated thread (checked 2026-09-26).", "source": "https://threadfox.org/rules" },
+      { "rule": "Reddit's rules: take part authentically, don't spam, don't manipulate votes; no near-identical posts across subreddits.", "source": "https://redditinc.com/policies/reddit-rules" }
+    ]
+  },
+  "disclosure": "(I made it, and Ghostype, the Chrome extension on that page.)",
+  "post": {
+    "body": "Custom GPTs go away on Dec 11 (Feb 28, 2027 for FedRAMP and deferred Enterprise workspaces). If you made one, OpenAI's \"Migrate to plugin\" in My GPTs is the official way out: https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq\n\nTo keep your own copy of a GPT's instructions as well, I put a free converter on the page below. {{claim:kit-converter-what}} {{claim:kit-converter-private}}\n\nhttps://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-chatgpt&utm_campaign=launch-converter#converter\n\n(I made it, and Ghostype, the Chrome extension on that page.)"
+  },
+  "checklist": [
+    "Find this week's pinned self-promotion megathread on r/ChatGPT. If there is none, skip this place and say so on this issue.",
+    "Read the thread's own rules at its top (format, one comment per person) and follow them.",
+    "Edit the words so they sound like you; keep the dates, the source and the disclosure.",
+    "Don't post it as its own post in the subreddit, and don't reuse the r/OpenAI text.",
+    "After posting, record the comment's link on this issue with the prefilled Posted line."
+  ],
+  "links": [
+    { "label": "The converter", "url": "https://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-chatgpt&utm_campaign=launch-converter#converter" }
+  ]
+}

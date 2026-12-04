@@ -1,0 +1,18 @@
+{
+  "carrier": "futuretools",
+  "needs": "0.5.1",
+  "fields": [
+    { "label": "Your Name", "value": "" },
+    { "label": "Tool Name", "value": "Ghostype" },
+    { "label": "Tool URL", "value": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=futuretools&utm_campaign=directories" },
+    { "label": "Short Description", "value": "{{claim:dir-ghostype-short}}" },
+    { "label": "Category", "value": "Productivity" },
+    { "label": "Pricing type", "value": "Free" },
+    { "label": "Your Email", "value": "{{owner:email}}" },
+    { "label": "Newsletter", "value": "leave unticked" }
+  ],
+  "checklist": [
+    "If the CAPTCHA blocks muse.ai, stop: the owner fills the form by hand from these values.",
+    "Don't tick the newsletter box."
+  ]
+}

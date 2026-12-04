@@ -1,0 +1,9 @@
+{
+  "experiment": "launch-extension",
+  "title": "Extension launch: r/ClaudeAI, r/chrome_extensions, r/PromptEngineering and Product Hunt (the first full week after the store serves 0.5.1)",
+  "needs": "0.5.1",
+  "littleHistory": "wait",
+  "landing": "https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa",
+  "summary": "Launch the extension itself, now that the Chrome Web Store serves 0.5.1 (ChatGPT, Claude, Gemini and Grok, and the Dock). One post per community, each with its own text and its own tagged link, spread over one week so you can reply to each: r/ClaudeAI on Tuesday, r/chrome_extensions on Wednesday, r/PromptEngineering on Thursday, and Product Hunt on Saturday. Every link leads straight to the store listing, tagged with its place's Carrier: one click from the post to Add to Chrome, and the store's own analytics count each place's installs. You post each one yourself, as yourself; then record its link on this issue.",
+  "places": ["reddit-claudeai", "reddit-chrome-extensions", "reddit-promptengineering", "product-hunt"]
+}

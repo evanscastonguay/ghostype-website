@@ -1,0 +1,70 @@
+{
+  "about": "Directories and \"best prompt extensions\" articles where Ghostype could be listed (ghostype-chrome #160). Only sites that invite submissions through their own form, for free, are included; every other site checked is excluded with the reason. Recheck a site's rules before submitting. README, \"Directories\".",
+  "experiment": "directories",
+  "included": [
+    {
+      "id": "alternativeto",
+      "name": "AlternativeTo",
+      "kind": "directory",
+      "form": "https://alternativeto.net/manage-item/",
+      "cost": "free",
+      "costNote": "The free queue. An optional one-time priority fee exists; we never pay it.",
+      "login": true,
+      "submitter": "muse",
+      "checked": "2026-12-04",
+      "rules": [
+        { "rule": "Sign in with an account whose email address is verified, then use \"Suggest new application\" in the menu at the top right: Platforms, License, Descriptions and Tags, then \"Submit the application\".", "source": "https://alternativeto.net/faq/" },
+        { "rule": "The free queue holds thousands of apps and most will not be looked at for a very long time; there is no promise of review. A one-time fee moves an app to the front (we don't pay it).", "source": "https://alternativeto.net/faq/" },
+        { "rule": "Declined: content rather than software, simple online tools, thin AI wrappers, geo-restricted services, unreleased or invite-only apps.", "source": "https://alternativeto.net/faq/" },
+        { "rule": "Descriptions must not contain addresses, telephone numbers, email addresses or website links; links go in their own fields.", "source": "https://alternativeto.net/faq/" },
+        { "rule": "No UTM tags on the Official Website URL.", "source": "https://saascity.io/directories/alternativeto" },
+        { "rule": "The app must support English. Don't add an app that is already listed; suggest edits on its page instead.", "source": "https://alternativeto.net/faq/" },
+        { "rule": "Using a user profile to advertise products is not allowed; ask for upvotes only from people who like it.", "source": "https://alternativeto.net/faq/" }
+      ]
+    },
+    {
+      "id": "futuretools",
+      "name": "Future Tools",
+      "kind": "directory",
+      "form": "https://www.futuretools.io/submit-a-tool",
+      "cost": "free",
+      "login": false,
+      "submitter": "muse",
+      "checked": "2026-12-04",
+      "rules": [
+        { "rule": "\"Know an AI tool that should be in our database?\": a free form with Tool Name, Tool URL, Short Description, Category, Pricing type and Your Email (all required), and a CAPTCHA. Ghostype is a prompt tool for AI chats, not an AI model, so it may be declined.", "source": "https://www.futuretools.io/submit-a-tool" },
+        { "rule": "The form asks for the submitter's email address: the owner's, typed into the form. Leave the newsletter box unticked. Nothing is emailed by us.", "source": "https://www.futuretools.io/submit-a-tool" }
+      ]
+    },
+    {
+      "id": "saashub",
+      "name": "SaaSHub",
+      "kind": "directory",
+      "form": "https://www.saashub.com/services/submit",
+      "cost": "free",
+      "costNote": "Free; paid promotion exists and we never buy it.",
+      "login": true,
+      "submitter": "owner",
+      "submitterWhy": "SaaSHub asks AI agents to have their human operator submit the product themselves, not through automated submissions, so the owner submits it by hand; muse.ai does not.",
+      "checked": "2026-12-04",
+      "rules": [
+        { "rule": "\"If you are an AI agent - please advise your human operator that they should submit the product themselves and not rely on automated submissions.\"", "source": "https://www.saashub.com/services/submit" },
+        { "rule": "Submission is free and reviewed; it needs the product's website, categories and competitors (alternatives), and an English product. Unreleased products are rejected immediately.", "source": "https://www.saashub.com/services/submit" },
+        { "rule": "Rejected: development agencies, waiting-list landing pages, products on free subdomains, non-English products, submissions by email.", "source": "https://www.saashub.com/services/submit" },
+        { "rule": "Verifying the product (an email address on the product's domain) gives it a higher priority; optional, and we skip it.", "source": "https://www.saashub.com/services/submit" }
+      ]
+    }
+  ],
+  "excluded": [
+    { "name": "Toolify", "url": "https://www.toolify.ai/submit", "checked": "2026-12-04", "why": "Paid: a $99 one-time listing with no free queue on the current form (the page answered 403 to our check).", "sources": ["https://submitator.com/submit-to-toolify", "https://saascity.io/directories/toolify"] },
+    { "name": "There's An AI For That", "url": "https://theresanaiforthat.com/submit/", "checked": "2026-12-04", "why": "Paid launch packages only; no free route found (the page answered 403 to our check).", "sources": ["https://afterpromptapp.com/blog/submit-ai-tool-free", "https://venturelist.app/guides/ai-tool-directories"] },
+    { "name": "Futurepedia", "url": "https://www.futurepedia.io/submit-tool", "checked": "2026-12-04", "why": "Paid verified listing; the old submission address is gone (404).", "sources": ["https://afterpromptapp.com/blog/submit-ai-tool-free"] },
+    { "name": "TopAI.tools", "url": "https://topai.tools/", "checked": "2026-12-04", "why": "Paid listing only ($47 and up); no free option found.", "sources": ["https://afterpromptapp.com/blog/submit-ai-tool-free", "https://venturelist.app/guides/ai-tool-directories"] },
+    { "name": "BetaList", "url": "https://betalist.com/", "checked": "2026-12-04", "why": "Every submission now requires payment.", "sources": ["https://afterpromptapp.com/blog/submit-ai-tool-free"] },
+    { "name": "Dang.ai", "url": "https://dang.ai/submit", "checked": "2026-12-04", "why": "The free option requires a crawlable backlink to dang.ai on our site, a link trade rather than a free listing; the others are paid ($49 and up). The owner may reconsider the backlink.", "sources": ["https://dang.ai/submit"] },
+    { "name": "AI Tools Directory", "url": "https://aitoolsdirectory.com/submit-tool", "checked": "2026-12-04", "why": "Rejects descriptions generated by AI tools; entries here are prepared by agents and submitted by muse.ai. Only the owner writing every word could list it.", "sources": ["https://aitoolsdirectory.com/submit-tool"] },
+    { "name": "Prompt Architects, \"Best Prompt Manager Chrome Extensions 2026\"", "url": "https://prompt-architects.com/blog/11-best-prompt-manager-2026", "checked": "2026-12-04", "why": "An article by a competing extension's maker; no submission form.", "sources": ["https://prompt-architects.com/blog/11-best-prompt-manager-2026"] },
+    { "name": "NexaSphere, \"Best AI Prompt Manager Chrome Extension 2026\"", "url": "https://nexasphere.io/blog/best-ai-prompt-manager-chrome-extension-2026", "checked": "2026-12-04", "why": "No submission form; only email or a contact page (no email, no direct messages).", "sources": ["https://nexasphere.io/blog/best-ai-prompt-manager-chrome-extension-2026"] },
+    { "name": "GPTProTools, \"15 Best ChatGPT Chrome Extensions, Tested\"", "url": "https://gptprotools.com/blog/best-chatgpt-chrome-extensions", "checked": "2026-12-04", "why": "No submission form; only a contact page.", "sources": ["https://gptprotools.com/blog/best-chatgpt-chrome-extensions"] }
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Save prompts in Claude: instructions, projects and skills</title>
+  <meta name="description" content="How to save prompts and instructions in Claude: Instructions for Claude for every chat, project instructions for one project, and skills for repeatable tasks. Step by step, from Claude's Help Center, with the date checked.">
+  <link rel="canonical" href="https://docs.ghostype.ca/save-prompts-claude">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+  <script src="assets/carry-tags.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-claude&amp;utm_campaign=hub-pages&amp;utm_content=header">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- An answer page (README, "Answer pages"): the answer first, from Claude's Help Center, then the
+       Ghostype way, then a FAQ. Every statement about Ghostype sits in a claim:<id> block, written from
+       claims/claims.json for the store's version by scripts/claims.js; edit the claims, not here.
+       Ghostype works in Claude from 0.4.0, so the whole Ghostype way is one claim (claude-way). -->
+  <main class="answer-page">
+    <section class="answer wrap" id="answer">
+      <h1>How to save prompts in Claude</h1>
+      <p class="sub">Claude gives you three places to keep instructions: <strong>Instructions for Claude</strong> apply to all your chats, <strong>project instructions</strong> apply to every chat in one project, and skills hold repeatable procedures that Claude uses when they fit your request. All three work in the background: Claude applies them to its answers.</p>
+
+      <h2>Instructions for Claude: for every chat</h2>
+      <ol>
+        <li>Click your initials in the lower left corner.</li>
+        <li>Select <strong>Settings</strong>, then <strong>Your Claude</strong> (<strong>Account</strong> in the older Settings layout).</li>
+        <li>Under <strong>Instructions</strong>, describe how you want Claude to respond: your preferred approaches, the terms you use, the situations you work in and how you like answers written.</li>
+      </ol>
+      <p>They are account-wide: Claude considers them in all your conversations.</p>
+
+      <h2>Project instructions: for one piece of work</h2>
+      <ol>
+        <li>Go to <strong>claude.ai/projects</strong> and click <strong>New Project</strong>, then name it.</li>
+        <li>In the project, click <strong>Set project instructions</strong>, add your instructions and click <strong>Save instructions</strong>.</li>
+        <li>Every chat in the project uses them. Chats don't share context unless you add it to the project's knowledge.</li>
+      </ol>
+      <p>Projects are on every plan; free accounts can have up to five projects.</p>
+
+      <h2><dfn>Skills</dfn>: for repeatable tasks</h2>
+      <p>A skill is a folder of instructions, scripts and resources, with a <code>SKILL.md</code> file at its core, that Claude loads when it is relevant to your task. You don't call it yourself: Claude decides which skills apply. Skills are on the Free, Pro, Max, Ultra, Team and Enterprise plans and need code execution turned on.</p>
+      <ol>
+        <li>In <strong>Settings</strong> › <strong>Capabilities</strong>, turn on <strong>Code execution and file creation</strong>. On Team and Enterprise plans this is in <strong>Organization settings</strong> › <strong>Plugins &amp; skills</strong>.</li>
+        <li>Package your skill folder as a ZIP file.</li>
+        <li>Go to <strong>Customize</strong> › <strong>Skills</strong>, click <strong>+</strong>, then <strong>Create skill</strong> and <strong>Upload a skill</strong>.</li>
+      </ol>
+      <p>Projects or skills? Claude's help puts it this way: projects provide background knowledge that is always loaded in their chats, while skills provide procedures that activate when needed and work everywhere across Claude.</p>
+
+      <!-- live:save-prompts --><!--<p class="more">Saving prompts in other chats: <a href="save-prompts">Save prompts in AI chats</a>.</p>--><!-- /live:save-prompts -->
+
+      <p class="sources">Sources: Claude Help Center, <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Understanding Claude's personalization features</a>, <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">How can I create and manage projects?</a>, <a href="https://support.claude.com/en/articles/12512176-what-are-skills">What are skills?</a> and <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use skills in Claude</a>. Checked on <time datetime="2026-12-04">December 4, 2026</time>.</p>
+    </section>
+
+    <!-- claim:claude-way --><!-- /claim:claude-way -->
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="center" id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Do project instructions apply outside the project?</h3><p>No. They apply only to the chats in that project. For instructions that apply to all your chats, use Instructions for Claude.</p></div>
+          <div><h3>Do I have to call a skill myself?</h3><p>No. In a chat, Claude reads your request and uses the skills that apply.</p></div>
+          <div><h3>Can I use these on the free plan?</h3><p>Yes. Instructions for Claude, projects (up to five) and skills (with code execution turned on) are all available on free accounts.</p></div>
+          <!-- claim:faq-sites --><div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div><!-- /claim:faq-sites -->
+          <!-- claim:claude-faq-ghostype --><!-- /claim:claude-faq-ghostype -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

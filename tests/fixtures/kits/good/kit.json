@@ -1,0 +1,8 @@
+{
+  "experiment": "launch-fixture",
+  "title": "Fixture launch",
+  "window": { "from": "2026-12-09", "to": "2026-12-11" },
+  "landing": "https://docs.ghostype.ca/custom-gpts-retiring",
+  "summary": "A good kit: every rule of the kit check holds.",
+  "places": ["hn-fixture", "reddit-fixture"]
+}

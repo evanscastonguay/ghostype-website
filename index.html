@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ghostype: stop retyping prompts in ChatGPT, Gemini, Claude and Grok</title>
-  <meta name="description" content="Ghostype is a Chrome extension for ChatGPT, Gemini, Claude and Grok. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.">
+  <!-- The claim blocks hold claims/claims.json for the store's version; node scripts/claims.js writes them (README, "Claims"). -->
+  <!-- claim:home-head --><title>Ghostype: stop retyping prompts in ChatGPT</title><meta name="description" content="Ghostype is a Chrome extension for ChatGPT. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser."><link rel="preload" as="image" href="assets/loop-tab.webp" fetchpriority="high"><!-- /claim:home-head -->
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="preload" as="image" href="assets/loop-sites.webp" fetchpriority="high">
   <script src="assets/player.js" defer></script>
   <script src="assets/loops.js" defer></script>
   <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+  <script src="assets/carry-tags.js" defer></script>
 </head>
 <body>
   <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
@@ -27,23 +28,16 @@
   <main>
     <section class="hero wrap">
       <h1>Stop retyping prompts.</h1>
-      <p class="sub">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT, Gemini, Claude and Grok.</p>
-      <!-- The 4-site hero Loop (assets/loops.js), made by ghostype-chrome's npm run media: loop-sites in the Media record. -->
-      <figure class="loop hero-media">
-        <video muted loop playsinline preload="none" width="1080" height="640" poster="assets/loop-sites.webp" data-text-px="32"
-               aria-label="Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box">
-          <source src="assets/loop-sites.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-          <source src="assets/loop-sites.mp4" type='video/mp4; codecs="avc1.640032"'>
-        </video>
-        <button class="loop-toggle" type="button" aria-label="Pause the animation"></button>
-      </figure>
+      <!-- claim:home-sites --><p class="sub">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT.</p><!-- /claim:home-sites -->
+      <!-- The hero Loop (assets/loops.js), made by ghostype-chrome's npm run media: loop-tab (ChatGPT) or the 4-site loop-sites in the Media record. -->
+      <!-- claim:home-hero-loop --><figure class="loop hero-media"><video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32" aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt"><source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'></video><button class="loop-toggle" type="button" aria-label="Pause the animation"></button></figure><!-- /claim:home-hero-loop -->
       <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=site&amp;utm_campaign=home&amp;utm_content=hero">Add to Chrome</a>
       <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
       <p class="trust">Free · No account · Your prompts never leave your browser</p>
     </section>
 
     <section class="works-on">
-      <p class="wrap center">Works on <strong>ChatGPT</strong> · <strong>Gemini</strong> · <strong>Claude</strong> · <strong>Grok</strong></p>
+      <!-- claim:home-works-on --><p class="wrap center">Works on <strong>ChatGPT</strong></p><!-- /claim:home-works-on -->
     </section>
 
     <section class="soft" aria-labelledby="benefits">
@@ -56,9 +50,9 @@
             <p>Save a prompt once. Type its short command and press <kbd>Tab</kbd> to get it in full, with your copied text inside.</p>
           </li>
           <li class="step">
-            <img src="assets/step-buttons.png" width="540" height="360" loading="lazy" data-text-px="24" alt="Ghostype's buttons beside ChatGPT's message box: /rewrite, /reply-email and /tldr">
+            <!-- claim:home-buttons-picture --><!-- /claim:home-buttons-picture -->
             <h3>Or one click.</h3>
-            <p>The <dfn>Dock</dfn> beside the message box holds your <dfn>Quickprompts</dfn>, your saved prompts, as buttons. <a class="more" href="tutorial">How to use it →</a></p>
+            <!-- claim:home-buttons --><p>Your <dfn>Quickprompts</dfn>, your saved prompts, can also show as buttons on the chat page: one click puts the prompt in the message box. <a class="more" href="tutorial">How to use it →</a></p><!-- /claim:home-buttons -->
           </li>
           <li class="step">
             <img src="assets/step-skills.png" width="780" height="520" loading="lazy" data-text-px="26" alt="Ready-made prompts in Anthropic's Marketplace, ready to import">

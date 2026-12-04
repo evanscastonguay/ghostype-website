@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Save prompts in AI chats: Claude, Gemini and ChatGPT</title>
+  <meta name="description" content="How to save prompts and instructions in Claude, Gemini and ChatGPT: each chat's own instructions, projects and skills, what happens to custom GPTs and Gems, and how to keep a prompt you reuse. From each chat's help pages, with the date checked.">
+  <link rel="canonical" href="https://docs.ghostype.ca/save-prompts">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+  <script src="assets/carry-tags.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts&amp;utm_campaign=hub-pages&amp;utm_content=header">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- The "Save prompts in AI chats" hub, an answer page (README, "Answer pages"): each chat's own
+       options first, from its help pages, with links to the page for each chat; then the Ghostype way,
+       then a FAQ. Every statement about Ghostype sits in a claim:<id> block, written from
+       claims/claims.json for the store's version by scripts/claims.js; edit the claims, not here. -->
+  <main class="answer-page">
+    <section class="answer wrap" id="answer">
+      <h1>How to save prompts in AI chats</h1>
+      <p class="sub">Claude, Gemini and ChatGPT each let you save instructions that shape every answer, and each now has skills for repeatable tasks. Custom GPTs retire on Dec 11, 2026, and Gemini's Gems are removed on Dec 17, 2026. Here is what each chat offers, from its own help pages.</p>
+
+      <h2>Claude</h2>
+      <ul>
+        <li><strong>Instructions for Claude</strong>, in <strong>Settings</strong>: account-wide, for all your conversations.</li>
+        <li><strong>Project instructions</strong>: for every chat in one project. Free accounts can have up to five projects.</li>
+        <li><strong><dfn>Skills</dfn></strong>: folders of instructions with a <code>SKILL.md</code> file, which Claude uses when they are relevant. They need code execution turned on.</li>
+      </ul>
+      <!-- live:save-prompts-claude --><!--<p><a href="save-prompts-claude">How to save prompts in Claude, step by step</a></p>--><!-- /live:save-prompts-claude -->
+
+      <h2>Gemini</h2>
+      <ul>
+        <li><strong>Instructions for Gemini</strong>, in <strong>Settings</strong> › <strong>Personal Intelligence</strong>: how Gemini responds to you in all your chats. Personal Google Accounts only.</li>
+        <li><strong>Skills</strong>: saved instructions you add to a chat by typing <code>/</code> (or <code>@</code>) and picking one; Gemini also uses them when they are relevant. For people 18 or over.</li>
+        <li><strong>Gems</strong>: read-only since Nov 17, 2026 and removed on Dec 17, 2026, for personal accounts. Google moves them to skills automatically; Workspace accounts follow in 2027.<!-- live:gems-moving-to-skills --> <a href="gems-moving-to-skills">What to do before your Gems go</a>.<!-- /live:gems-moving-to-skills --></li>
+      </ul>
+      <!-- live:save-prompts-gemini --><!--<p><a href="save-prompts-gemini">How to save prompts in Gemini, step by step</a></p>--><!-- /live:save-prompts-gemini -->
+
+      <h2>ChatGPT</h2>
+      <ul>
+        <li><strong>Custom instructions</strong>, in <strong>Settings</strong> › <strong>Personalization</strong>: for all new chats. Up to 1,500 characters on the Free and Go plans, 5,000 on the others.</li>
+        <li><strong>Project instructions</strong>: for the chats in one project; they override your custom instructions there. Projects are on every plan.</li>
+        <li><strong>Skills</strong>: reusable workflows ChatGPT can use when they help, for eligible Business, Enterprise, Healthcare and Edu users.</li>
+        <li><strong>Custom GPTs</strong> retire on Dec 11, 2026, on every plan.<!-- live:custom-gpts-retiring --> <a href="custom-gpts-retiring">What to do with yours</a>, and a <a href="custom-gpts-retiring#converter">converter that turns a GPT's instructions into a skill</a>.<!-- /live:custom-gpts-retiring --></li>
+      </ul>
+      <!-- live:save-prompts-chatgpt --><!--<p><a href="save-prompts-chatgpt">How to save prompts in ChatGPT, step by step</a></p>--><!-- /live:save-prompts-chatgpt -->
+
+      <h2>A prompt you send as written</h2>
+      <p>All of these work in the background: the chat applies them to its answers. To reuse a prompt word for word, in any of these chats, keep it yourself and paste it in. <a href="#ghostype">One way to do that is below.</a></p>
+
+      <p class="sources">Sources: Claude Help Center, <a href="https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features">Understanding Claude's personalization features</a>; Gemini Apps Help, <a href="https://support.google.com/gemini/answer/16598625">Manage what Gemini remembers about you and customize responses</a>, <a href="https://support.google.com/gemini/answer/17094296">Create &amp; manage skills for Gemini Apps</a> and <a href="https://support.google.com/gemini/answer/18560919">About the transition from Gems to skills</a>; OpenAI Help Center, <a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">ChatGPT Custom Instructions</a>, <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">Projects in ChatGPT</a>, <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">Skills in ChatGPT</a> and <a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq">Custom GPT retirement and migration FAQ</a>. Checked on <time datetime="2026-12-04">December 4, 2026</time>.</p>
+    </section>
+
+    <section class="soft" id="ghostype">
+      <div class="answer wrap">
+        <!-- claim:save-way-intro --><h2>The Ghostype way: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p><!-- /claim:save-way-intro -->
+        <!-- claim:way-picture --><figure class="loop answer-media"><video muted loop playsinline preload="none" width="1080" height="540" poster="assets/loop-tab.webp" data-text-px="32" aria-label="Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt"><source src="assets/loop-tab.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'><source src="assets/loop-tab.mp4" type='video/mp4; codecs="avc1.640032"'></video><button class="loop-toggle" type="button" aria-label="Pause the animation"></button></figure><!-- /claim:way-picture -->
+        <!-- claim:save-way-steps --><ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In ChatGPT, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol><!-- /claim:save-way-steps -->
+        <div class="final">
+          <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts&amp;utm_campaign=hub-pages&amp;utm_content=final">Add to Chrome</a>
+          <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
+          <!-- claim:trust --><p class="trust">Free · No account · Your Quickprompts stay on your device</p><!-- /claim:trust -->
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="center" id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Instructions, a project or a skill: which one?</h3><p>Instructions apply to all your chats, project instructions to the chats in one project, and a skill to the tasks it fits. Each chat's help pages describe them this way.</p></div>
+          <div><h3>What happens to my custom GPTs and Gems?</h3><p>Custom GPTs retire on Dec 11, 2026; if you made one, OpenAI lets you migrate it to a plugin. Gems are removed on Dec 17, 2026 for personal Google Accounts, and Google moves them to skills for you.</p></div>
+          <!-- claim:faq-sites --><div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div><!-- /claim:faq-sites -->
+          <!-- claim:faq-free --><div><h3>Is Ghostype free?</h3><p>Yes. No account, no paid tier, and your Quickprompts stay on your device.</p></div><!-- /claim:faq-free -->
+          <!-- claim:faq-skill-file --><div><h3>Can Ghostype import a Skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div><!-- /claim:faq-skill-file -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

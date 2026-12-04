@@ -103,4 +103,93 @@ const MEDIA = JSON.parse(require('fs').readFileSync(require('path').join(__dirna
 /** m:ss, as the site and YouTube show a time in seconds. */
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
-module.exports = { words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };
+/**
+ * The answer pages (README, "Answer pages"), the one list of them. Each install link on one is
+ * tagged utm_source=<carrier>&utm_campaign=<experiment>&utm_content=<place>: the Carrier is the page
+ * itself and the Growth experiment is "hub-pages", the one experiment id for all of them.
+ */
+const ANSWER_PAGES = [
+  { path: '/custom-gpts-retiring', carrier: 'custom-gpts-retiring', experiment: 'hub-pages' },
+  { path: '/gems-moving-to-skills', carrier: 'gems-moving-to-skills', experiment: 'hub-pages' },
+  // "Save prompts in AI chats": the hub and one page per chat (ghostype-chrome #153).
+  { path: '/save-prompts', carrier: 'save-prompts', experiment: 'hub-pages' },
+  { path: '/save-prompts-claude', carrier: 'save-prompts-claude', experiment: 'hub-pages' },
+  { path: '/save-prompts-gemini', carrier: 'save-prompts-gemini', experiment: 'hub-pages' },
+  { path: '/save-prompts-chatgpt', carrier: 'save-prompts-chatgpt', experiment: 'hub-pages' }
+];
+
+/**
+ * Serves every page as scripts/claims.js writes it for the given store version, so a test can see
+ * a page as it will be once the store serves that version (README, "Claims"). With `today`, also as
+ * scripts/live-from.js writes it on that day: a page not live yet is noindex and links to it hidden.
+ */
+async function asStoreServes(page, version, { today } = {}) {
+  const claims = require('../scripts/claims');
+  const live = require('../scripts/live-from');
+  await page.route(url => url.hostname === 'localhost', async route => {
+    // Only pages: videos and images load untouched (a video's range requests need the real server).
+    if (route.request().resourceType() !== 'document') return route.fallback();
+    const response = await route.fetch();
+    if (!(response.headers()['content-type'] || '').startsWith('text/html')) return route.fulfill({ response });
+    let body = claims.render(await response.text(), version);
+    if (today) {
+      const slug = new URL(route.request().url()).pathname.replace(/^\/$/, '/index').slice(1).replace(/\.html$/, '');
+      body = live.render(body, slug, today, live.loadSchedule());
+    }
+    return route.fulfill({ response, body });
+  });
+}
+
+/**
+ * The text in <main> that names Ghostype outside a claim block (<!-- claim:id --> … <!-- /claim:id -->).
+ * The phone's shared "runs in Chrome on a computer" line is the site's, not a claim.
+ */
+const ghostypeOutsideClaims = page => page.evaluate(() => {
+  const loose = [];
+  let open = 0;
+  const walker = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_COMMENT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const text = n.textContent || '';
+    if (n.nodeType === Node.COMMENT_NODE) {
+      if (/^\s*claim:/.test(text)) open++;
+      if (/^\s*\/claim:/.test(text)) open--;
+    } else if (!open && /Ghostype/.test(text) && !n.parentElement?.closest('.on-phone')) {
+      loose.push(text.trim());
+    }
+  }
+  return loose;
+});
+
+/**
+ * Every page of the site, as its address: scripts/live-from.js's sitePages(), the one definition of
+ * a page (each .html file at the root, except Google's Search Console check and pages that only
+ * redirect elsewhere). A page added later is in this list without a test edit. SITE_PAGE_FILE gives a page's file.
+ */
+const SITE_PAGES = require('../scripts/live-from').sitePages().map(p => p.path);
+const SITE_PAGE_FILE = page => page === '/' ? 'index.html' : `${page.slice(1)}.html`;
+
+/**
+ * A copy of the site in a temporary folder, for running its scripts without touching the checkout:
+ * its pages, sitemap, live-from dates, claims, scripts, kits and directory entries. With `version`,
+ * the copy's store serves that version and its pages carry that version's claims.
+ */
+function siteCopy({ version } = {}) {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { execFileSync } = require('child_process');
+  const root = path.join(__dirname, '..');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+  for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html') || f.endsWith('.xml') || f.endsWith('.json'))) {
+    fs.copyFileSync(path.join(root, f), path.join(dir, f));
+  }
+  for (const d of ['claims', 'scripts', 'kits', 'directories']) fs.cpSync(path.join(root, d), path.join(dir, d), { recursive: true });
+  if (version) {
+    const store = path.join(dir, 'claims', 'store-version.json');
+    fs.writeFileSync(store, JSON.stringify({ ...JSON.parse(fs.readFileSync(store, 'utf8')), version }, null, 2) + '\n');
+    execFileSync('node', ['scripts/claims.js'], { cwd: dir });
+  }
+  return dir;
+}
+
+module.exports = { siteCopy, SITE_PAGES, SITE_PAGE_FILE, ANSWER_PAGES, asStoreServes, ghostypeOutsideClaims, words, offline, shownTextPx, currentTime, LISTING, SUPPORTED_SITES, PHONE, HERO_PLACES, WALKTHROUGHS, MEDIA, clock };

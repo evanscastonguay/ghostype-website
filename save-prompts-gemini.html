@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Save prompts in Gemini: instructions, skills, and what happens to Gems</title>
+  <meta name="description" content="How to save prompts and instructions in Gemini: Instructions for Gemini for every chat, skills you pick with / or @, and Gems, removed on Dec 17, 2026 and moved to skills. Step by step, from Gemini Apps Help, with the date checked.">
+  <link rel="canonical" href="https://docs.ghostype.ca/save-prompts-gemini">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/loops.js" defer></script>
+  <script src="assets/copy-link.js" defer></script>
+  <script src="assets/counter.js" defer></script>
+  <script src="assets/carry-tags.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Ghostype</a>
+      <nav aria-label="Site">
+        <a class="nav-link" href="tutorial">Tutorial</a>
+        <a class="cta sm" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-gemini&amp;utm_campaign=hub-pages&amp;utm_content=header">Add to Chrome</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- An answer page (README, "Answer pages"): the answer first, from Gemini Apps Help, then the
+       Ghostype way, then a FAQ. Every statement about Ghostype sits in a claim:<id> block, written from
+       claims/claims.json for the store's version by scripts/claims.js; edit the claims, not here.
+       Ghostype works in Gemini from 0.4.0, so the whole Ghostype way is one claim (gemini-way). -->
+  <main class="answer-page">
+    <section class="answer wrap" id="answer">
+      <h1>How to save prompts in Gemini</h1>
+      <p class="sub">Gemini gives you two places to keep instructions: <strong>Instructions for Gemini</strong> apply to every chat, and skills hold saved instructions for a task, which you add to a chat or Gemini uses when they fit. Gems are going away: they became read-only on Nov 17, 2026 and are removed on Dec 17, 2026, and Google moves them to skills.</p>
+
+      <h2>Instructions for Gemini: for every chat</h2>
+      <ol>
+        <li>Go to <strong>gemini.google.com</strong>. At the bottom, click <strong>Settings</strong> › <strong>Personal Intelligence</strong> › <strong>Instructions for Gemini</strong> (<strong>Personal context</strong> on some older versions).</li>
+        <li>Click <strong>Add</strong>, enter the instructions you want Gemini to apply to every chat, and click <strong>Submit</strong>.</li>
+      </ol>
+      <p>Instructions need a personal Google Account: they aren't available when you sign in with a work, school or supervised account.</p>
+
+      <h2><dfn>Skills</dfn>: for a task you repeat</h2>
+      <p>A skill is a set of instructions that teaches Gemini how to do one task. Instead of retyping a prompt, save it as a skill.</p>
+      <ol>
+        <li>On the sidebar, click <strong>Customize</strong> (under <strong>More</strong> if you don't see it), then <strong>Skills</strong> at the top.</li>
+        <li>Create a skill with Gemini's help, from a template, or by uploading a folder with a <code>SKILL.md</code> file. Uploading works on gemini.google.com and in the Gemini app on Mac.</li>
+        <li>In a chat, type <code>/</code> (or <code>@</code>, with the updated shortcut) and select the skill. Gemini also uses your turned-on skills automatically when they are relevant.</li>
+      </ol>
+      <p>To create and use skills you must be 18 or over. They are in the Gemini mobile app, the Gemini app on Mac and gemini.google.com.</p>
+
+      <h2>Gems: moving to skills</h2>
+      <ul>
+        <li><strong>Nov 17, 2026:</strong> Gems became read-only for personal accounts. You can still see them, but you can't use or edit them, or create new ones.</li>
+        <li><strong>Dec 17, 2026:</strong> Gems are removed. Google moves your Gems to skills automatically, with their sharing settings. Some files don't move (GitHub files, audio and video, older Office formats and compressed archives): download them before Dec 17.<!-- live:gems-moving-to-skills --> <a href="gems-moving-to-skills">What to do before your Gems go</a>.<!-- /live:gems-moving-to-skills --></li>
+        <li><strong>Workspace accounts:</strong> Gems stop working no sooner than March 1, 2027 for business and enterprise accounts, and no sooner than June 1, 2027 for education accounts. Google's help lists non-profit accounts with business and enterprise, in March 2027.</li>
+      </ul>
+
+      <!-- live:save-prompts --><!--<p class="more">Saving prompts in other chats: <a href="save-prompts">Save prompts in AI chats</a>.</p>--><!-- /live:save-prompts -->
+
+      <p class="sources">Sources: Gemini Apps Help, <a href="https://support.google.com/gemini/answer/16598625">Manage what Gemini remembers about you and customize responses</a>, <a href="https://support.google.com/gemini/answer/17094296">Create &amp; manage skills for Gemini Apps</a> and <a href="https://support.google.com/gemini/answer/18560919">About the transition from Gems to skills</a>; Google Workspace Updates, <a href="https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html">Introducing skills in the Gemini app and Workspace, plus what's next for Gems</a> (September 30, 2026). Checked on <time datetime="2026-12-04">December 4, 2026</time>.</p>
+    </section>
+
+    <!-- claim:gemini-way --><!-- /claim:gemini-way -->
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="center" id="faq-title">Questions</h2>
+        <div class="faq-list">
+          <div><h3>Do I need to move my Gems myself?</h3><p>No. Google moves your Gems to skills automatically. Download any files that won't move before Dec 17, 2026.</p></div>
+          <div><h3>Can I use a skill from another chat in Gemini?</h3><p>Yes, if it is a folder with a <code>SKILL.md</code> file: upload it on the Skills page, on gemini.google.com or in the Gemini app on Mac.</p></div>
+          <div><h3>Can I use instructions with a work or school account?</h3><p>No. Instructions for Gemini need a personal Google Account.</p></div>
+          <!-- claim:faq-sites --><div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div><!-- /claim:faq-sites -->
+          <!-- claim:gemini-faq-ghostype --><!-- /claim:gemini-faq-ghostype -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer: keep identical on every page (tests/site.spec.js checks it). -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Ghostype · Not affiliated with OpenAI, Anthropic, Google or xAI.</span>
+      <nav aria-label="Footer"><a href="tutorial">Tutorial</a><a href="privacy.html">Privacy</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

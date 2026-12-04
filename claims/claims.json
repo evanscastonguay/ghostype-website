@@ -1,0 +1,340 @@
+{
+  "about": "Every statement the site makes about Ghostype. Each claim records the store version it needs. Pages hold claim blocks (<!-- claim:id --> … <!-- /claim:id -->); node scripts/claims.js writes into each the claim with that id needing the highest version not above the one the store serves (claims/store-version.json), or nothing. Sources: 0.3.3 is ghostype-chrome v0.3.3 (src/manifest.json, docs/chrome-web-store.md); 0.4.0 added Gemini, Claude and Grok. See README, Claims.",
+  "claims": [
+    {
+      "id": "way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: keep the instructions yourself</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Save your GPT's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: keep the instructions yourself</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Save your GPT's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "way-picture",
+      "needs": "0.3.3",
+      "html": "<figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"540\" poster=\"assets/loop-tab.webp\" data-text-px=\"32\" aria-label=\"Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt\"><source src=\"assets/loop-tab.av1.mp4\" type='video/mp4; codecs=\"av01.0.04M.08\"'><source src=\"assets/loop-tab.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "way-picture",
+      "needs": "0.4.0",
+      "html": "<figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Copy your GPT's instructions before Dec 11.</li><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Copy your GPT's instructions before Dec 11.</li><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste the instructions and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "way-limits",
+      "needs": "0.3.3",
+      "html": "<p>A Quickprompt is text only: it doesn't bring your GPT's knowledge files, apps or actions, and it doesn't choose a model. For those, migrate the GPT to a plugin.</p>"
+    },
+    {
+      "id": "converter-intro",
+      "needs": "0.3.3",
+      "html": "<h2 id=\"converter-title\">Convert your GPT's instructions</h2><p>Paste your GPT's name and instructions to get a <dfn>Skill</dfn>, a <code>SKILL.md</code> file in the Agent Skills format, which Ghostype imports as a Quickprompt. You also get a suggested Trigger and the text to save as a Quickprompt yourself. It all happens in this page: nothing you paste is sent anywhere.</p>"
+    },
+    {
+      "id": "converter-import",
+      "needs": "0.3.3",
+      "html": "<p>To import it, open Ghostype from the toolbar, click <strong>Import Skills</strong>, then <strong>or choose a file…</strong>, and pick the <code>SKILL.md</code> you downloaded. Or add a Quickprompt yourself: paste the text below and type the Trigger without its <code>/</code>. No Ghostype yet? <a href=\"https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=custom-gpts-retiring&amp;utm_campaign=converter&amp;utm_content=converter\">Add it to Chrome</a>, for free.</p>"
+    },
+    {
+      "id": "trust",
+      "needs": "0.3.3",
+      "html": "<p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p>"
+    },
+    {
+      "id": "faq-sites",
+      "needs": "0.3.3",
+      "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, on chatgpt.com, in Chrome on a computer.</p></div>"
+    },
+    {
+      "id": "faq-sites",
+      "needs": "0.4.0",
+      "html": "<div><h3>Which chats does Ghostype work in?</h3><p>ChatGPT, Gemini, Claude and Grok, in Chrome on a computer.</p></div>"
+    },
+    {
+      "id": "faq-free",
+      "needs": "0.3.3",
+      "html": "<div><h3>Is Ghostype free?</h3><p>Yes. No account, no paid tier, and your Quickprompts stay on your device.</p></div>"
+    },
+    {
+      "id": "faq-skill-file",
+      "needs": "0.3.3",
+      "html": "<div><h3>Can Ghostype import a Skill file?</h3><p>Yes. It imports Agent Skills (<code>SKILL.md</code> files) as Quickprompts, from a file or from a public GitHub link.</p></div>"
+    },
+    {
+      "id": "gems-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: take your Gem's instructions to ChatGPT</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in ChatGPT's message box for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "gems-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: take your Gem's instructions to any chat</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Keep your Gem's instructions as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/editor</code>. In any of those chats, type the Trigger and press <kbd>Tab</kbd>: the full instructions appear, ready to send with your request.</p>"
+    },
+    {
+      "id": "gems-way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the <dfn>Skill</dfn> (its <code>SKILL.md</code>: a name and instructions) becomes a Quickprompt whose Trigger is the Skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "gems-way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Download the skill Google made from your Gem: next to it, click More options, then Download. You get a <code>.zip</code> holding its <code>SKILL.md</code>. Or copy your Gem's instructions.</li><li>Add Ghostype to Chrome, open it from the toolbar and import the <code>.zip</code>: the <dfn>Skill</dfn> (its <code>SKILL.md</code>: a name and instructions) becomes a Quickprompt whose Trigger is the Skill's name. Or add a Quickprompt, paste the instructions and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger, press <kbd>Tab</kbd>, then add your request.</li></ol>"
+    },
+    {
+      "id": "gems-way-limits",
+      "needs": "0.3.3",
+      "html": "<p>A Quickprompt is text only: it doesn't bring your Gem's files or tools. For those, use the skill Google made from your Gem.</p>"
+    },
+    {
+      "id": "gems-faq-import",
+      "needs": "0.3.3",
+      "html": "<div><h3>Can Ghostype import the skill Google made from my Gem?</h3><p>Yes. Download the skill's <code>.zip</code> and import it in Ghostype as a Skill: its <code>SKILL.md</code> becomes a Quickprompt. Its other files stay out; a Quickprompt is text only.</p></div>"
+    },
+    {
+      "id": "home-head",
+      "needs": "0.3.3",
+      "html": "<title>Ghostype: stop retyping prompts in ChatGPT</title><meta name=\"description\" content=\"Ghostype is a Chrome extension for ChatGPT. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.\"><link rel=\"preload\" as=\"image\" href=\"assets/loop-tab.webp\" fetchpriority=\"high\">"
+    },
+    {
+      "id": "home-head",
+      "needs": "0.4.0",
+      "html": "<title>Ghostype: stop retyping prompts in ChatGPT, Gemini, Claude and Grok</title><meta name=\"description\" content=\"Ghostype is a Chrome extension for ChatGPT, Gemini, Claude and Grok. Type a short command like /rew, press Tab, and your full saved prompt appears. Everything stays in your browser.\"><link rel=\"preload\" as=\"image\" href=\"assets/loop-sites.webp\" fetchpriority=\"high\">"
+    },
+    {
+      "id": "home-sites",
+      "needs": "0.3.3",
+      "html": "<p class=\"sub\">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT.</p>"
+    },
+    {
+      "id": "home-sites",
+      "needs": "0.4.0",
+      "html": "<p class=\"sub\">Type <code>/rew</code>, press <kbd>Tab</kbd>: your full prompt, in ChatGPT, Gemini, Claude and Grok.</p>"
+    },
+    {
+      "id": "home-hero-loop",
+      "needs": "0.3.3",
+      "html": "<figure class=\"loop hero-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"540\" poster=\"assets/loop-tab.webp\" data-text-px=\"32\" aria-label=\"Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt\"><source src=\"assets/loop-tab.av1.mp4\" type='video/mp4; codecs=\"av01.0.04M.08\"'><source src=\"assets/loop-tab.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "home-hero-loop",
+      "needs": "0.4.0",
+      "html": "<figure class=\"loop hero-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "home-works-on",
+      "needs": "0.3.3",
+      "html": "<p class=\"wrap center\">Works on <strong>ChatGPT</strong></p>"
+    },
+    {
+      "id": "home-works-on",
+      "needs": "0.4.0",
+      "html": "<p class=\"wrap center\">Works on <strong>ChatGPT</strong> · <strong>Gemini</strong> · <strong>Claude</strong> · <strong>Grok</strong></p>"
+    },
+    {
+      "id": "home-buttons-picture",
+      "needs": "0.5.0",
+      "html": "<img src=\"assets/step-buttons.png\" width=\"540\" height=\"360\" loading=\"lazy\" data-text-px=\"24\" alt=\"Ghostype's buttons beside ChatGPT's message box: /rewrite, /reply-email and /tldr\">"
+    },
+    {
+      "id": "home-buttons",
+      "needs": "0.3.3",
+      "html": "<p>Your <dfn>Quickprompts</dfn>, your saved prompts, can also show as buttons on the chat page: one click puts the prompt in the message box. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
+    },
+    {
+      "id": "home-buttons",
+      "needs": "0.5.0",
+      "html": "<p>The <dfn>Dock</dfn> beside the message box holds your <dfn>Quickprompts</dfn>, your saved prompts, as buttons. <a class=\"more\" href=\"tutorial\">How to use it →</a></p>"
+    },
+    {
+      "id": "save-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "save-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any of those chats, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "save-way-steps",
+      "needs": "0.3.3",
+      "html": "<ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In ChatGPT, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol>"
+    },
+    {
+      "id": "save-way-steps",
+      "needs": "0.4.0",
+      "html": "<ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In ChatGPT, Gemini, Claude or Grok, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol>"
+    },
+    {
+      "id": "claude-way",
+      "needs": "0.4.0",
+      "html": "<section class=\"soft\" id=\"ghostype\"><div class=\"answer wrap\"><h2>The Ghostype way in Claude: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of Claude, ChatGPT, Gemini and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In a Claude chat on claude.ai, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p><figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure><ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In Claude, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol><p>A Quickprompt works next to Claude's own options: keep standing preferences in your instructions, and keep the prompts you send as written in Quickprompts, the same in each of those chats. Ghostype also imports a skill's <code>SKILL.md</code> as a Quickprompt.</p><div class=\"final\"><a class=\"cta\" href=\"https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-claude&amp;utm_campaign=hub-pages&amp;utm_content=final\">Add to Chrome</a><div class=\"on-phone\"><p>Ghostype runs in Chrome on a computer.</p><button class=\"copy-link\" type=\"button\">Copy link</button></div><p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p></div></div></section>"
+    },
+    {
+      "id": "claude-faq-ghostype",
+      "needs": "0.4.0",
+      "html": "<div><h3>How is a Quickprompt different from a Claude skill?</h3><p>You choose when a Quickprompt is used: you type its Trigger and see the full text in the message box before you send it. Claude decides when to use a skill, from your request. Ghostype can import a skill's <code>SKILL.md</code> as a Quickprompt.</p></div>"
+    },
+    {
+      "id": "gemini-way",
+      "needs": "0.4.0",
+      "html": "<section class=\"soft\" id=\"ghostype\"><div class=\"answer wrap\"><h2>The Ghostype way in Gemini: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of Gemini, ChatGPT, Claude and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In a Gemini chat on gemini.google.com, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p><figure class=\"loop answer-media\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure><ol><li>Add Ghostype to Chrome, open it from the toolbar and add a Quickprompt: paste your prompt and choose its Trigger.</li><li>In Gemini, type the Trigger and press <kbd>Tab</kbd>.</li><li>Edit the prompt if you need to, then send it.</li></ol><p>A Quickprompt works next to Gemini's own options: keep standing preferences in your instructions, and keep the prompts you send as written in Quickprompts, the same in each of those chats. Ghostype also imports a skill's <code>SKILL.md</code> as a Quickprompt.</p><div class=\"final\"><a class=\"cta\" href=\"https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=save-prompts-gemini&amp;utm_campaign=hub-pages&amp;utm_content=final\">Add to Chrome</a><div class=\"on-phone\"><p>Ghostype runs in Chrome on a computer.</p><button class=\"copy-link\" type=\"button\">Copy link</button></div><p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p></div></div></section>"
+    },
+    {
+      "id": "gemini-faq-ghostype",
+      "needs": "0.4.0",
+      "html": "<div><h3>How is a Quickprompt different from a Gemini skill?</h3><p>You choose when a Quickprompt is used: you type its Trigger and see the full text in the message box before you send it. Gemini uses a skill when you pick it with / or @, or on its own when it finds the skill relevant. Ghostype can import a skill's <code>SKILL.md</code> as a Quickprompt.</p></div>"
+    },
+    {
+      "id": "chatgpt-way-intro",
+      "needs": "0.3.3",
+      "html": "<h2>The Ghostype way in ChatGPT: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In any ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "chatgpt-way-intro",
+      "needs": "0.4.0",
+      "html": "<h2>The Ghostype way in ChatGPT: your prompts, a keystroke away</h2><p>Ghostype is a free Chrome extension that saves your prompts on your computer and puts them in the message box of ChatGPT, Gemini, Claude and Grok for you. Save a prompt as a <dfn>Quickprompt</dfn>, a saved prompt, with a short <dfn>Trigger</dfn> such as <code>/rewrite</code>. In a ChatGPT chat, type the Trigger and press <kbd>Tab</kbd>: the full prompt appears in the message box, ready to edit and send.</p>"
+    },
+    {
+      "id": "chatgpt-faq-ghostype",
+      "needs": "0.3.3",
+      "html": "<div><h3>How is a Quickprompt different from custom instructions?</h3><p>Custom instructions apply to every new chat. A Quickprompt is used only when you type its Trigger, and you see its full text in the message box before you send it.</p></div>"
+    },
+    {
+      "id": "kit-ghostype-what",
+      "needs": "0.3.3",
+      "html": "Ghostype is a free Chrome extension that saves your prompts on your computer: type a prompt's short Trigger in ChatGPT and press Tab, and the full prompt appears in the message box."
+    },
+    {
+      "id": "kit-ghostype-what",
+      "needs": "0.4.0",
+      "html": "Ghostype is a free Chrome extension that saves your prompts on your computer: type a prompt's short Trigger in ChatGPT, Gemini, Claude or Grok and press Tab, and the full prompt appears in the message box."
+    },
+    {
+      "id": "kit-converter-what",
+      "needs": "0.3.3",
+      "html": "The converter turns a GPT's name and instructions into a SKILL.md file in the Agent Skills format, with a suggested Trigger and the text to save as a Ghostype Quickprompt."
+    },
+    {
+      "id": "kit-converter-private",
+      "needs": "0.3.3",
+      "html": "It runs in the web page: nothing you paste is sent anywhere. It is free, with no account and nothing to install."
+    },
+    {
+      "id": "kit-try-rewrite",
+      "needs": "0.4.0",
+      "html": "Copy some text, type <code>/rew</code> in Claude, press <kbd>Tab</kbd>, and <code>{clipboard}</code> becomes what you copied:"
+    },
+    {
+      "id": "kit-extension-what",
+      "needs": "0.5.1",
+      "html": "Ghostype is a free Chrome extension that gives you prompt shortcuts in ChatGPT, Claude, Gemini and Grok: type a saved prompt's short Trigger, such as /rew, press Tab, and the full prompt replaces it in the message box."
+    },
+    {
+      "id": "kit-extension-dock",
+      "needs": "0.5.1",
+      "html": "The Dock beside the message box shows your Quickprompts as one-click buttons, on all four sites; Dock mode shows it as a List or a Launcher (one button that opens a searchable list), or turns it off."
+    },
+    {
+      "id": "kit-extension-extras",
+      "needs": "0.5.1",
+      "html": "Ghost suggestions complete a Trigger as you type; each Quickprompt can have its own hotkey; {clipboard}, {cursor} and {timestamp} are filled in when it expands; Undo reverses your last 20 changes."
+    },
+    {
+      "id": "kit-extension-skills",
+      "needs": "0.5.1",
+      "html": "It imports Agent Skills (SKILL.md files) as Quickprompts, from a file, a public GitHub link or a plugin Marketplace such as Anthropic's public one, and exports yours as Skills."
+    },
+    {
+      "id": "kit-extension-private",
+      "needs": "0.5.1",
+      "html": "Free and unlimited, with no account: your Quickprompts stay on your device, and Ghostype has no analytics or tracking."
+    },
+    {
+      "id": "kit-extension-tagline",
+      "needs": "0.5.1",
+      "html": "Prompt shortcuts for ChatGPT, Claude, Gemini and Grok"
+    },
+    {
+      "id": "kit-extension-description",
+      "needs": "0.5.1",
+      "html": "Stop retyping the prompts you use every day. Save each one as a Quickprompt with a short Trigger; type it in ChatGPT, Claude, Gemini or Grok, press Tab, and the full prompt appears in the message box. Or click it in the Dock beside the message box. Import Agent Skills (SKILL.md) from GitHub or Anthropic's Marketplace. Free, no account, and everything stays on your device."
+    },
+    {
+      "id": "dir-ghostype-short",
+      "needs": "0.4.0",
+      "html": "Save your prompts once, then type a short Trigger and press Tab in ChatGPT, Gemini, Claude or Grok."
+    },
+    {
+      "id": "dir-ghostype-long",
+      "needs": "0.5.0",
+      "html": "Ghostype is a free Chrome extension for people who reuse the same prompts in AI chats. Save a prompt once as a Quickprompt with a short Trigger, such as /rew. Then, in ChatGPT, Gemini, Claude or Grok, type the Trigger and press Tab: the full prompt appears in the message box, ready to edit before you send it. The Dock beside the message box holds your Quickprompts as buttons, and Ghostype imports Agent Skills (SKILL.md files) as Quickprompts, from a file or a public GitHub link. No account, no paid tier, and your Quickprompts stay on your device."
+    },
+    {
+      "id": "tutorial-what",
+      "needs": "0.3.3",
+      "html": "<p class=\"chapter-text\">Type a short command in ChatGPT, press <kbd>Tab</kbd>: your <dfn>Quickprompt</dfn>, a saved prompt, appears in full, with your copied text inside.</p>"
+    },
+    {
+      "id": "tutorial-what",
+      "needs": "0.4.0",
+      "html": "<p class=\"chapter-text\">Type a short command in ChatGPT, Gemini, Claude or Grok, press <kbd>Tab</kbd>: your <dfn>Quickprompt</dfn>, a saved prompt, appears in full, with your copied text inside.</p>"
+    },
+    {
+      "id": "tutorial-what-picture",
+      "needs": "0.3.3",
+      "html": "<figure class=\"loop chapter-picture\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"540\" poster=\"assets/loop-tab.webp\" data-text-px=\"32\" aria-label=\"Typing /rew in ChatGPT, a grey hint completes it to /rewrite; pressing Tab fills the message box with the full prompt\"><source src=\"assets/loop-tab.av1.mp4\" type='video/mp4; codecs=\"av01.0.04M.08\"'><source src=\"assets/loop-tab.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "tutorial-what-picture",
+      "needs": "0.4.0",
+      "html": "<figure class=\"loop chapter-picture\"><video muted loop playsinline preload=\"none\" width=\"1080\" height=\"640\" poster=\"assets/loop-sites.webp\" data-text-px=\"32\" aria-label=\"Typing /rew and pressing Tab in ChatGPT, then Gemini, Claude and Grok: each time the full rewrite prompt appears in the message box\"><source src=\"assets/loop-sites.av1.mp4\" type='video/mp4; codecs=\"av01.0.05M.08\"'><source src=\"assets/loop-sites.mp4\" type='video/mp4; codecs=\"avc1.640032\"'></video><button class=\"loop-toggle\" type=\"button\" aria-label=\"Pause the animation\"></button></figure>"
+    },
+    {
+      "id": "tutorial-triggers",
+      "needs": "0.3.3",
+      "html": "<p class=\"chapter-text\">Grey hints finish a <dfn>Trigger</dfn>. Hotkeys (<kbd>⌥</kbd><kbd>R</kbd> on a Mac, <kbd>Alt</kbd>+<kbd>R</kbd> on Windows) and <dfn>Quickprompt buttons</dfn> beside ChatGPT's message box skip typing.</p>"
+    },
+    {
+      "id": "tutorial-triggers",
+      "needs": "0.5.0",
+      "html": "<p class=\"chapter-text\">Grey hints finish a <dfn>Trigger</dfn>. Hotkeys (<kbd>⌥</kbd><kbd>R</kbd> on a Mac, <kbd>Alt</kbd>+<kbd>R</kbd> on Windows) and the <dfn>Dock</dfn>'s <dfn>Quickprompt buttons</dfn>, a List or Launcher, skip typing.</p>"
+    },
+    {
+      "id": "tutorial-also",
+      "needs": "0.3.3",
+      "html": "<p class=\"wrap\"><strong>Also in Ghostype:</strong> on ChatGPT, the ↑ and ↓ buttons on the page jump between your messages in a long chat.</p>"
+    },
+    {
+      "id": "tutorial-also",
+      "needs": "0.5.0",
+      "html": "<p class=\"wrap\"><strong>Also in Ghostype:</strong> on ChatGPT only, the ↑ and ↓ buttons in the Dock jump between your messages in a long chat.</p>"
+    },
+    {
+      "id": "privacy-name",
+      "needs": "0.3.3",
+      "html": "Ghostype: QuickPrompts for ChatGPT"
+    },
+    {
+      "id": "privacy-name",
+      "needs": "0.4.0",
+      "html": "Ghostype: QuickPrompts for ChatGPT, Gemini &amp; Claude"
+    },
+    {
+      "id": "privacy-name",
+      "needs": "0.5.1",
+      "html": "Ghostype: Prompt Shortcuts for ChatGPT, Claude, Gemini &amp; Grok"
+    }
+  ]
+}
