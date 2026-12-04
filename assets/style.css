@@ -191,3 +191,17 @@ dfn { font-style: normal; font-weight: 700; color: var(--ink); }
   .decide { padding: 14px 16px; font-size: 1.08rem; }
   .answer-body { padding: 12px 14px; }
 }
+
+/* The Custom GPT converter (/custom-gpts-retiring#converter, assets/converter.js). Its buttons are
+   a tool, not calls to action: plain outlined buttons, never .cta. */
+.converter { padding-bottom: 32px; scroll-margin-top: 16px; }
+.converter form, .converter-result { display: grid; gap: 6px; margin: 16px 0; }
+.converter label { font-weight: 600; margin-top: 8px; }
+.converter input, .converter textarea { width: 100%; font: inherit; font-size: .95rem; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.converter textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.converter button { justify-self: start; margin-top: 8px; font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--gd); background: #fff; color: var(--gd); cursor: pointer; }
+.converter button:hover, .converter button:focus-visible { background: var(--mint); }
+.converter-error { margin: 8px 0 0; color: #b42318; font-weight: 600; }
+.converter-result p { margin: 8px 0 0; }
+.converter-trigger { background: var(--mint); border: 1px solid var(--mint-edge); border-radius: 6px; padding: 1px 6px; }
+.converter [hidden] { display: none; }

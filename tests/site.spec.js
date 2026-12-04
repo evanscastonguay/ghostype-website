@@ -41,9 +41,9 @@ for (const { path, wording, prose, install, phone, tag, talk } of PAGES) {
   test(`${path}: "${install.text}" is the only call to action`, async ({ page }) => {
     await page.goto(path);
     // A call to action is anything styled as a button, plus any real <button> outside the video
-    // player and the loops' pause controls. "Copy link" stands in for the install button on a phone
-    // (checked below).
-    const ctas = page.locator('.cta, button:not(.player *, .loop *), [role="button"]').filter({ hasNotText: new RegExp(`^${phone.copy}$`) });
+    // player, the loops' pause controls and a tool such as the converter. "Copy link" stands in for
+    // the install button on a phone (checked below).
+    const ctas = page.locator('.cta, button:not(.player *, .loop *, .converter *), [role="button"]').filter({ hasNotText: new RegExp(`^${phone.copy}$`) });
     const count = await ctas.count();
     expect(count).toBeGreaterThan(0);
     for (let i = 0; i < count; i++) {
