@@ -11,6 +11,7 @@
   <script src="assets/loops.js" defer></script>
   <script src="assets/copy-link.js" defer></script>
   <script src="assets/counter.js" defer></script>
+  <script src="assets/converter.js" defer></script>
 </head>
 <body>
   <!-- Shared header: keep identical on every page (tests/site.spec.js checks it). -->
@@ -69,6 +70,32 @@
           <a class="cta" href="https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=custom-gpts-retiring&amp;utm_campaign=hub-pages&amp;utm_content=final">Add to Chrome</a>
           <div class="on-phone"><p>Ghostype runs in Chrome on a computer.</p><button class="copy-link" type="button">Copy link</button></div>
           <!-- claim:trust --><p class="trust">Free · No account · Your Quickprompts stay on your device</p><!-- /claim:trust -->
+        </div>
+      </div>
+    </section>
+
+    <!-- The converter (assets/converter.js): runs in the visitor's browser, sends nothing. Its own
+         buttons are a tool, not calls to action (tests/site.spec.js leaves .converter out). -->
+    <section class="converter" id="converter" aria-labelledby="converter-title">
+      <div class="answer wrap">
+        <!-- claim:converter-intro --><h2 id="converter-title">Convert your GPT's instructions</h2><p>Paste your GPT's name and instructions to get a <dfn>Skill</dfn>, a <code>SKILL.md</code> file in the Agent Skills format, which Ghostype imports as a Quickprompt. You also get a suggested Trigger and the text to save as a Quickprompt yourself. It all happens in this page: nothing you paste is sent anywhere.</p><!-- /claim:converter-intro -->
+        <form novalidate>
+          <label for="gpt-name">Name</label>
+          <input id="gpt-name" name="name" type="text" autocomplete="off" spellcheck="false" placeholder="Plain English Editor">
+          <label for="gpt-description">What it does (optional)</label>
+          <input id="gpt-description" name="description" type="text" autocomplete="off" placeholder="Rewrites any text in plain English">
+          <label for="gpt-instructions">Instructions</label>
+          <textarea id="gpt-instructions" name="instructions" rows="8" spellcheck="false" placeholder="Paste the instructions from your GPT's Configure tab"></textarea>
+          <p class="converter-error" role="alert" hidden></p>
+          <button type="submit">Make the Skill</button>
+        </form>
+        <div class="converter-result" hidden>
+          <p>Suggested Trigger: <code class="converter-trigger"></code></p>
+          <button class="converter-download" type="button">Download the Skill</button>
+          <!-- claim:converter-import --><p>To import it, open Ghostype from the toolbar, click <strong>Import Skills</strong>, then <strong>or choose a file…</strong>, and pick the <code>SKILL.md</code> you downloaded. Or add a Quickprompt yourself: paste the text below and type the Trigger without its <code>/</code>.</p><!-- /claim:converter-import -->
+          <label for="quickprompt-text">Quickprompt text</label>
+          <textarea id="quickprompt-text" rows="8" readonly></textarea>
+          <button class="converter-copy" type="button">Copy the text</button>
         </div>
       </div>
     </section>

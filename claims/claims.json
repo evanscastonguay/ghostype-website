@@ -37,6 +37,16 @@
       "html": "<p>A Quickprompt is text only: it doesn't bring your GPT's knowledge files, apps or actions, and it doesn't choose a model. For those, migrate the GPT to a plugin.</p>"
     },
     {
+      "id": "converter-intro",
+      "needs": "0.3.3",
+      "html": "<h2 id=\"converter-title\">Convert your GPT's instructions</h2><p>Paste your GPT's name and instructions to get a <dfn>Skill</dfn>, a <code>SKILL.md</code> file in the Agent Skills format, which Ghostype imports as a Quickprompt. You also get a suggested Trigger and the text to save as a Quickprompt yourself. It all happens in this page: nothing you paste is sent anywhere.</p>"
+    },
+    {
+      "id": "converter-import",
+      "needs": "0.3.3",
+      "html": "<p>To import it, open Ghostype from the toolbar, click <strong>Import Skills</strong>, then <strong>or choose a file…</strong>, and pick the <code>SKILL.md</code> you downloaded. Or add a Quickprompt yourself: paste the text below and type the Trigger without its <code>/</code>.</p>"
+    },
+    {
       "id": "trust",
       "needs": "0.3.3",
       "html": "<p class=\"trust\">Free · No account · Your Quickprompts stay on your device</p>"
