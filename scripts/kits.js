@@ -241,6 +241,9 @@ function withClaims(t, version, list) {
   });
 }
 
+/** The kit's folder under kits/: the experiment's, or for a week of thread answers, thread-answers/<date>. */
+const kitFolder = kit => (kit.experiment === THREAD_ANSWERS ? `${THREAD_ANSWERS}/${path.basename(kit.dir)}` : path.basename(kit.dir));
+
 const PLACEHOLDER = '<paste the link here>';
 const postedLine = (kit, place) => `Posted: ${PLACEHOLDER} (utm_source=${place.carrier}, utm_campaign=${kit.experiment})`;
 
@@ -290,7 +293,7 @@ function renderIssue(kit, { version = storeVersion().version, claims = loadClaim
   const dropped = placed.filter(p => p.readiness.drop);
   const out = [
     kit.summary, '',
-    `**When:** ${kit.window.from} to ${kit.window.to}. Claims are worded for the version the Chrome Web Store serves, ${version}. Made from \`kits/${path.basename(kit.dir)}/\` on ${today}.`, '',
+    `**When:** ${kit.window.from} to ${kit.window.to}. Claims are worded for the version the Chrome Web Store serves, ${version}. Made from \`kits/${kitFolder(kit)}/\` on ${today}.`, '',
     '**Nothing here has been posted.** You post each place yourself, from your own account, and reply yourself. Agents never post.', '',
     `**Recording a post:** comment on this issue with the place's Posted line, the link pasted in place of \`${PLACEHOLDER}\`. The weekly Growth report reads those lines (from the owner, members or collaborators only) and follows each post's installs. Close the issue when every place is posted or skipped.`, ''
   ];

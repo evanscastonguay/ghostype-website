@@ -210,7 +210,8 @@ test('a thread in a community that bans promotion or AI-written text fails the k
 
 test('the week\'s issue gives each answer its thread\'s link and date, the community\'s rule on disclosed answers, the answer, its expiry and a Posted line', () => {
   const body = renderIssue(WEEK(), ISSUE);
-  const answer = body.slice(body.indexOf('## r/ChatGPT: Where do you keep'));
+  expect(body).toContain('Made from `kits/thread-answers/2026-12-07/`');
+  const answer =body.slice(body.indexOf('## r/ChatGPT: Where do you keep'));
   expect(answer).toContain('**Thread:** [Where do you keep the prompts you reuse every day?](https://www.reddit.com/r/ChatGPT/comments/abc123/where_do_you_keep_the_prompts_you_reuse/), asked on 2026-12-03');
   expect(answer).toContain('**Rule on disclosed answers:** Self-promotion is allowed in a reply that answers the question and says you made the tool. Promotion: disclosed; AI-written text: not stated.');
   expect(answer).toContain('**Expires on 2026-12-14:** not posted by then, it is marked expired; don\'t post it after that.');
