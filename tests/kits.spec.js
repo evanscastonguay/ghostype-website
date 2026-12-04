@@ -3,9 +3,13 @@
 // The kit check (scripts/kits.js) runs here on every kit, and on one fixture per rule
 // (tests/fixtures/kits/). Nothing here reaches the network, and nothing is posted anywhere.
 const { test, expect } = require('@playwright/test');
+const { spawnSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const { loadKit, listKits, checkKit, checkKits } = require('../scripts/kits.js');
+const { loadKit, listKits, checkKit, checkKits, renderIssue } = require('../scripts/kits.js');
 
+const ROOT = path.resolve(__dirname, '..');
 const FIXTURE = name => loadKit(path.join(__dirname, 'fixtures', 'kits', name));
 
 test.skip(() => test.info().project.name === 'phone', 'runs once: no browser involved');
@@ -77,6 +81,89 @@ test('a link to Ghostype outside the kit\'s landing page fails the kit check', (
   const kit = FIXTURE('good');
   kit.places[1].links.push({ label: 'Store', url: 'https://chromewebstore.google.com/detail/oigaibkppeamhdagigbnleokjolbdmfa?utm_source=reddit-fixture&utm_campaign=launch-fixture' });
   expect(checkKit(kit, { version: '0.3.3' })).toEqual([expect.stringMatching(/reddit-fixture.*chromewebstore.*not .*custom-gpts-retiring/)]);
+});
+
+// The issue the owner posts from (renderIssue, and `node scripts/kits.js issue <kit folder>`).
+// The line the weekly Growth report reads from the issue's comments (ghostype-chrome
+// scripts/growth/posted.js, LINE): the owner pastes the link in place of the placeholder.
+const POSTED = /^[ \t]*Posted:[ \t]*(https?:\/\/\S+)[ \t]*\(utm_source=([^,\s)]+),[ \t]*utm_campaign=([^,\s)]+)\)/gm;
+const pasted = body => body.replace(/<paste the link here>/g, 'https://example.com/post/1');
+const RECORDED = '2026-12-05';
+const accounts = reddit => ({ about: 'fixture', accounts: { reddit: { recorded: RECORDED, history: '', ...reddit } } });
+const ISSUE = { version: '0.3.3', today: '2026-12-08' };
+
+test('the issue body says where, when, the rules with their sources, the words or facts, and the tagged links of every place', () => {
+  const body = renderIssue(loadKit(path.join(ROOT, 'kits', 'launch-converter')), ISSUE);
+  for (const place of ['Show HN', 'r/OpenAI', 'r/ChatGPT']) expect(body).toContain(`## ${place}`);
+  expect(body).toContain('https://news.ycombinator.com/submit');
+  expect(body).toContain('Wednesday Dec 9, 2026, at 15:00 UTC');
+  expect(body).toContain('checked on 2026-12-04');
+  expect(body).toContain('https://news.ycombinator.com/newsguidelines.html');
+  expect(body).toContain('https://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-openai&utm_campaign=launch-converter#converter');
+  // Claims are worded for the store's version: 0.3.3 is ChatGPT only.
+  expect(body).not.toContain('{{claim:');
+  expect(body).toContain('type a prompt\'s short Trigger in ChatGPT and press Tab');
+  expect(body).not.toContain('Gemini, Claude or Grok and press Tab');
+  // The Show HN gives no text to paste: the owner writes it.
+  const hn = body.slice(body.indexOf('## Show HN'), body.indexOf('## r/OpenAI'));
+  expect(hn).toContain('Write every word yourself');
+  expect(hn).not.toContain('```text');
+  expect(body.slice(body.indexOf('## r/OpenAI'))).toContain('```text');
+});
+
+test('the issue prefills one Posted line per place, which the Growth report reads once the link is pasted', () => {
+  const body = renderIssue(loadKit(path.join(ROOT, 'kits', 'launch-converter')), ISSUE);
+  expect([...body.matchAll(POSTED)]).toHaveLength(0);
+  const lines = [...pasted(body).matchAll(POSTED)].map(([, link, carrier, experiment]) => ({ link, carrier, experiment }));
+  expect(lines).toEqual(['hn-converter', 'reddit-openai', 'reddit-chatgpt'].map(carrier =>
+    ({ link: 'https://example.com/post/1', carrier, experiment: 'launch-converter' })));
+});
+
+test('with no record of the owner\'s accounts, the Reddit posts stay, with the account-history warning', () => {
+  const body = renderIssue(loadKit(path.join(ROOT, 'kits', 'launch-converter')), ISSUE);
+  expect(body).toContain('## r/OpenAI');
+  expect(body).toMatch(/Reddit account: not recorded/);
+  expect([...pasted(body).matchAll(POSTED)]).toHaveLength(3);
+});
+
+test('when the owner\'s Reddit account has little history, the kit drops the Reddit posts and says why', () => {
+  const body = renderIssue(loadKit(path.join(ROOT, 'kits', 'launch-converter')),
+    { ...ISSUE, accounts: accounts({ has: true, ageMonths: 0, karma: 3, active: false }) });
+  expect(body).toContain('## Show HN');
+  expect(body).not.toContain('## r/OpenAI');
+  expect(body).toMatch(/Dropped: r\/OpenAI.*little history.*karma 3/);
+  expect(body).toMatch(/Dropped: r\/ChatGPT/);
+  expect([...pasted(body).matchAll(POSTED)].map(m => m[2])).toEqual(['hn-converter']);
+
+  const none = renderIssue(loadKit(path.join(ROOT, 'kits', 'launch-converter')),
+    { ...ISSUE, accounts: accounts({ has: false, ageMonths: null, karma: null, active: false }) });
+  expect(none).toMatch(/Dropped: r\/OpenAI.*no Reddit account/);
+});
+
+test('when the owner\'s Reddit account has history, the Reddit posts stay with no warning', () => {
+  const body = renderIssue(loadKit(path.join(ROOT, 'kits', 'launch-converter')),
+    { ...ISSUE, accounts: accounts({ has: true, ageMonths: 30, karma: 2400, active: true, history: 'comments weekly' }) });
+  expect(body).toContain('## r/OpenAI');
+  expect(body).not.toMatch(/Dropped:/);
+  expect(body).not.toMatch(/Reddit account: not recorded/);
+});
+
+test('the issue script prints the body for a kit, reads the accounts file, and refuses a kit that fails the check', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kits-'));
+  const file = path.join(dir, 'community-accounts.json');
+  fs.writeFileSync(file, JSON.stringify(accounts({ has: true, ageMonths: 1, karma: 5, active: true })));
+  const run = (...args) => spawnSync('node', ['scripts/kits.js', ...args], { cwd: ROOT, encoding: 'utf8' });
+
+  const ok = run('issue', 'kits/launch-converter', '--accounts', file, '--version', '0.3.3');
+  expect(ok.status, ok.stderr).toBe(0);
+  expect(ok.stdout).toContain('## Show HN');
+  expect(ok.stdout).toMatch(/Dropped: r\/OpenAI/);
+
+  const bad = run('issue', 'tests/fixtures/kits/untagged-link', '--version', '0.3.3');
+  expect(bad.status).toBe(1);
+  expect(bad.stderr).toMatch(/not tagged/);
+
+  expect(run('--check').status).toBe(0);
 });
 
 test('a claim that is not in the claims list fails the kit check', () => {

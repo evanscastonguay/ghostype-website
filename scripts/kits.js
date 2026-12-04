@@ -148,4 +148,127 @@ function checkKits(kits, options = {}) {
   return problems;
 }
 
-module.exports = { loadKit, listKits, checkKit, checkKits };
+// ── The issue the owner posts from ────────────────────────────────────────────────────────────
+
+/**
+ * Account readiness. The owner's accounts come from ghostype-chrome's growth/community-accounts.json
+ * (the setup guide, #151; private, so it is passed in, never copied here):
+ *   { accounts: { reddit: { has, ageMonths, karma, active, history, recorded }, hackerNews: {…}, productHunt: {…}, quora: {…} } }
+ * Subreddits filter new and quiet accounts (AutoModerator), and r/OpenAI asks members to take part
+ * before they promote, so a Reddit place is dropped when the Reddit account has little history:
+ * no account, never posted or commented, karma under 100 or younger than a month (our threshold:
+ * no subreddit publishes its own). A place whose account is not recorded stays, with a warning.
+ */
+const ACCOUNT_NAMES = { reddit: 'Reddit', hackerNews: 'Hacker News', productHunt: 'Product Hunt', quora: 'Quora' };
+const HISTORY_NEEDED = { reddit: { karma: 100, ageMonths: 1 } };
+
+/** { drop } (the reason the place is left out), { warn } (a line to read first), or {} for a place's account. */
+function accountReadiness(account, record) {
+  if (!account) return {};
+  const name = ACCOUNT_NAMES[account] || account;
+  const entry = record?.accounts?.[account];
+  const needed = HISTORY_NEEDED[account];
+  if (!entry) {
+    return { warn: `${name} account: not recorded (ghostype-chrome growth/community-accounts.json, from the setup guide).`
+      + (needed ? ` Communities filter new or quiet accounts: post only from a ${name} account with ordinary history; otherwise skip this place and say why on this issue.` : '') };
+  }
+  if (!entry.has) {
+    return needed
+      ? { drop: `you have no ${name} account, and a new account's posts are filtered. Take part for about two weeks first.` }
+      : { warn: `${name} account: you have none yet; make one before posting.` };
+  }
+  if (!needed) return {};
+  const little = [];
+  if (!entry.active) little.push('no posts or comments yet');
+  if (entry.karma !== null && entry.karma < needed.karma) little.push(`karma ${entry.karma}`);
+  if (entry.ageMonths !== null && entry.ageMonths < needed.ageMonths) little.push(`${entry.ageMonths} months old`);
+  if (little.length) {
+    return { drop: `your ${name} account has little history (${little.join(', ')}; recorded ${entry.recorded}), so the post would likely be filtered or read as spam. Take part for about two weeks first.` };
+  }
+  if (entry.karma === null || entry.ageMonths === null) return { warn: `${name} account: its karma or age is not recorded; check it has ordinary history before posting.` };
+  return {};
+}
+
+/** The text with each {{claim:…}} replaced by the claim's words for the store's version. */
+const withClaims = (t, version, list) => t.replace(CLAIM_REF, (_, id, pinned) => text(resolveClaim(id, pinned, version, list).claim));
+
+const PLACEHOLDER = '<paste the link here>';
+const postedLine = (kit, place) => `Posted: ${PLACEHOLDER} (utm_source=${place.carrier}, utm_campaign=${kit.experiment})`;
+
+function placeSection(kit, place, readiness, version, list) {
+  const w = t => withClaims(t, version, list);
+  const out = [`## ${place.place}`, ''];
+  out.push(`**Where:** ${place.where.url} (${place.where.how})`, '');
+  out.push(`**When:** ${place.when.text}. ${place.when.why} Sources: ${place.when.sources.join(', ')}`, '');
+  if (readiness.warn) out.push(`> **Read first.** ${readiness.warn}`, '');
+  out.push(`**Rules of ${place.place}, checked on ${place.rules.checked}** (recheck them before posting):`, '');
+  for (const r of place.rules.list) out.push(`- ${r.rule} ([source](${r.source}))`);
+  out.push('');
+  if (factsOnly(place)) {
+    out.push(`**Write every word yourself:** ${SITE_NAMES[place.site]} forbids AI-written text, so this kit gives facts, links and a checklist only.`, '');
+    out.push('**Facts:**', '', ...place.facts.map(f => `- ${w(f)}`), '');
+  } else {
+    out.push('**The post** (make the words yours; keep the dates, the sources and the disclosure):', '');
+    if (place.post.title) out.push(`Title: ${w(place.post.title)}`, '');
+    out.push('```text', w(place.post.body), '```', '');
+    if (place.facts?.length) out.push('**Facts:**', '', ...place.facts.map(f => `- ${w(f)}`), '');
+  }
+  out.push(`**Disclosure:** ${place.disclosure}`, '');
+  out.push('**Checklist:**', '', ...place.checklist.map(c => `- [ ] ${c}`), '');
+  out.push('**Links** (each tagged with this place\'s Carrier):', '', ...place.links.map(l => `- ${l.label}: ${l.url}`), '');
+  out.push('**Record it:** after posting, comment on this issue with this line, your post\'s link in place of the placeholder:', '');
+  out.push('```', postedLine(kit, place), '```', '');
+  return out.join('\n');
+}
+
+/**
+ * The GitHub issue body (Markdown) the owner posts a kit from: where, when, the rules, the words or
+ * facts, the tagged links and a prefilled Posted line per place. `accounts` is the owner's community
+ * accounts record (or null: unknown); places whose account has too little history are dropped, with
+ * the reason. Throws when the kit fails the kit check. The issue's title is the kit's `title`.
+ */
+function renderIssue(kit, { version = storeVersion().version, claims = loadClaims(), accounts = null, today = new Date().toISOString().slice(0, 10) } = {}) {
+  const problems = checkKit(kit, { version, claims });
+  if (problems.length) throw new Error(`the kit fails the kit check:\n${problems.join('\n')}`);
+  const placed = kit.places.map(place => ({ place, readiness: accountReadiness(place.account, accounts) }));
+  const kept = placed.filter(p => !p.readiness.drop);
+  const dropped = placed.filter(p => p.readiness.drop);
+  const out = [
+    kit.summary, '',
+    `**When:** ${kit.window.from} to ${kit.window.to}. Claims are worded for the version the Chrome Web Store serves, ${version}. Made from \`kits/${path.basename(kit.dir)}/\` on ${today}.`, '',
+    '**Nothing here has been posted.** You post each place yourself, from your own account, and reply yourself. Agents never post.', '',
+    `**Recording a post:** comment on this issue with the place's Posted line, the link pasted in place of \`${PLACEHOLDER}\`. The weekly Growth report reads those lines (from the owner, members or collaborators only) and follows each post's installs. Close the issue when every place is posted or skipped.`, ''
+  ];
+  if (dropped.length) {
+    out.push('**Left out of this kit:**', '', ...dropped.map(({ place, readiness }) => `- Dropped: ${place.place}, because ${readiness.drop}`), '');
+  }
+  for (const { place, readiness } of kept) out.push(placeSection(kit, place, readiness, version, claims));
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+module.exports = { loadKit, listKits, checkKit, checkKits, renderIssue, accountReadiness };
+
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  const option = name => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+  const version = option('--version');
+  const fail = message => {
+    console.error(message);
+    process.exit(1);
+  };
+  if (args[0] === '--check') {
+    const problems = checkKits(listKits(), version ? { version } : {});
+    if (problems.length) fail(`Kit check failed:\n${problems.join('\n')}`);
+    console.log('Every kit passes the kit check.');
+  } else if (args[0] === 'issue' && args[1]) {
+    const file = option('--accounts');
+    try {
+      const accounts = file ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+      process.stdout.write(renderIssue(loadKit(path.resolve(args[1])), { accounts, ...(version ? { version } : {}) }));
+    } catch (e) {
+      fail(e.message);
+    }
+  } else {
+    fail('Usage: node scripts/kits.js --check | issue kits/<experiment> [--accounts <community-accounts.json>] [--version 0.5.1]');
+  }
+}

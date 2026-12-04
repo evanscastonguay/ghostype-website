@@ -27,7 +27,7 @@
   },
   "disclosure": "(I made it, and Ghostype, the Chrome extension on that page.)",
   "post": {
-    "body": "Custom GPTs go away on Dec 11 (Feb 28, 2027 for FedRAMP and deferred Enterprise workspaces). If you made one, OpenAI's \"Migrate to plugin\" in My GPTs is the official way out: https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq\n\nTo keep your own copy of a GPT's instructions too, there is a free converter: {{claim:kit-converter-what}} {{claim:kit-converter-private}}\n\nhttps://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-chatgpt&utm_campaign=launch-converter#converter\n\n(I made it, and Ghostype, the Chrome extension on that page.)"
+    "body": "Custom GPTs go away on Dec 11 (Feb 28, 2027 for FedRAMP and deferred Enterprise workspaces). If you made one, OpenAI's \"Migrate to plugin\" in My GPTs is the official way out: https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq\n\nTo keep your own copy of a GPT's instructions as well, I put a free converter on the page below. {{claim:kit-converter-what}} {{claim:kit-converter-private}}\n\nhttps://docs.ghostype.ca/custom-gpts-retiring?utm_source=reddit-chatgpt&utm_campaign=launch-converter#converter\n\n(I made it, and Ghostype, the Chrome extension on that page.)"
   },
   "checklist": [
     "Find this week's pinned self-promotion megathread on r/ChatGPT. If there is none, skip this place and say so on this issue.",

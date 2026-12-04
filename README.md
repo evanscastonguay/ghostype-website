@@ -51,6 +51,39 @@ The comment needs the repository secret **`GHOSTYPE_CHROME_ISSUES_TOKEN`**: a to
 
 `tests/store-version.spec.js` runs the script in a copy of the site on recorded store pages (`tests/fixtures/store/`: `0.3.3.html`, recorded 2026-12-04 and cut down to its Details; `0.5.1.html`, the same with the version changed; `no-version.html`) and on an unreachable address, never the real store. If the store changes its page and the check starts failing, record the new page there and fix `versionOnPage()`.
 
+## Kits
+
+A **kit** is what the owner posts for a launch (ghostype-chrome #145, ADR 0008): one folder per Growth experiment under `kits/`, for example `kits/launch-converter/`, holding `kit.json` and one file per place. Agents prepare kits; the owner posts each place themself, from their own account, and records the post's link on the kit's GitHub issue. Nothing in this repository posts anywhere.
+
+`kit.json`: `experiment` (the Growth experiment id, the folder's name, and every link's `utm_campaign`: `launch-<name>` for a launch kit), `title` (the issue's title), `window` (`from`, `to`), `landing` (optional: every link to Ghostype must lead to this page, for example the retirement page rather than the store), `summary`, and `places` (the place files, in order, by Carrier).
+
+`<carrier>.json`, one per place:
+
+| Field | Holds |
+|---|---|
+| `carrier` | the place's Carrier, the file's name and every link's `utm_source`, for example `hn-converter`, `reddit-openai`. Each place has its own, across all kits |
+| `place`, `site`, `form` | its name (`r/OpenAI`), its site (`hacker-news`, `product-hunt`, `reddit`, `quora` or `other`), and `post` or `comment` |
+| `account` | which of the owner's accounts it needs (`reddit`, `hackerNews`, `productHunt`, `quora`), if any |
+| `where` | `url` and `how` to post there |
+| `when` | the best time to post (`text`), `why`, and its `sources` |
+| `rules` | the place's rules as `checked` on a date: a `list` of `{ rule, source }` |
+| `disclosure` | the words that say the owner made Ghostype |
+| `post` | the written text, `{ title?, body }`; its body includes the `disclosure`. Never in a Hacker News kit or a Product Hunt comment kit |
+| `facts` | facts for the owner to write from (all a Hacker News or Product Hunt comment kit holds) |
+| `checklist`, `links` | what to do, and the tagged links (`{ label, url }`) |
+
+Any statement about Ghostype in `post` or `facts` is a claim from the claims list: `{{claim:<id>}}` is the claim's words for the store's version (`text(claimFor(id, version))`); `{{claim:<id>@<version>}}` pins one wording, which is true only while it is the store's. Claims written for kits have ids starting `kit-`.
+
+**The kit check**, `scripts/kits.js` (no dependencies; exports `loadKit(dir)`, `listKits()`, `checkKit(kit, { version, claims })`, `checkKits(kits, options)`, `renderIssue(kit, { version, accounts })`): a kit fails when a link to Ghostype (`docs.ghostype.ca`, the store) is not tagged `utm_source=<carrier>&utm_campaign=<experiment>` or leaves its `landing`; when a claim is unknown or not true for the store's version; when a place has no disclosure or its post does not include it; when a Hacker News kit or a Product Hunt comment kit holds written text (both sites forbid AI-written text); when a place lacks where, when, its sources or its dated rules; or when two places share a Carrier. Links to sources (OpenAI's help pages, the sites' rules) need no tag. `tests/kits.spec.js` runs it on every kit for the store's version, and on one bad fixture per rule (`tests/fixtures/kits/`). `node scripts/kits.js --check` runs it by hand.
+
+**The kit's issue**: `node scripts/kits.js issue kits/<experiment> --accounts <path to ghostype-chrome>/growth/community-accounts.json` prints the issue body: per place, where, when, the rules with their sources and date, the post (or, for Hacker News, the facts with "write every word yourself"), the checklist, the tagged links, and a prefilled line for the weekly Growth report:
+
+```
+Posted: <paste the link here> (utm_source=reddit-openai, utm_campaign=launch-converter)
+```
+
+The owner comments that line with the post's link pasted in. The accounts file is the owner's record from ghostype-chrome's setup guide (#151); it is private, so it is passed in, never copied here. A Reddit place is dropped, with the reason, when the Reddit account has little history (none, never posted or commented, karma under 100, or under a month old); with no record, the Reddit places stay with a warning to check the account first. A kit that fails the kit check gets no issue.
+
 ## The Media record and its markers
 
 `assets/media.json` is a copy of ghostype-chrome's Media record (`store-assets/video/media.json`): the Promo's and the Tutorial's YouTube IDs, lengths and Chapters, the Loop files and the step images. After a re-render or a re-upload, one run in ghostype-chrome updates this site:
